@@ -69,7 +69,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 150px; }
     body {
       font-family: var(--sans);
       color: var(--midnight);
@@ -101,7 +101,7 @@
       letter-spacing: -0.01em;
     }
     .title em { font-style: italic; font-weight: 400; }
-    .lead { font-size: clamp(17px, 1.6vw, 19px); color: inherit; opacity: 0.82; max-width: 60ch; }
+    .lead { font-size: clamp(17px, 1.6vw, 19px); opacity: 0.82; max-width: 60ch; }
 
     .section-dark { background: var(--midnight); color: var(--offwhite); }
     .section-dark .eyebrow { color: var(--grey); }
@@ -126,87 +126,71 @@
     .btn-ghost:hover { border-color: var(--offwhite); }
     .btn-dark { background: var(--midnight); color: var(--offwhite); }
     .btn-dark:hover { background: var(--midnight-soft); }
-    .btn-outline { border-color: var(--midnight); color: var(--midnight); }
-    .btn-outline:hover { background: var(--midnight); color: var(--offwhite); }
 
-    /* PROMO BANNER */
-    .promo-bar {
+    /* TOPO */
+    .top-strip {
       background: var(--midnight);
-      color: var(--offwhite);
-      border-bottom: 1px solid var(--line-dark);
-      font-size: 13px;
-    }
-    .promo-bar .wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px 18px;
-      min-height: 44px;
-      padding-block: 8px;
-      text-align: center;
-    }
-    .promo-bar strong { font-weight: 600; }
-    .promo-tag {
-      color: var(--midnight);
-      background: var(--lime);
-      border-radius: 999px;
-      padding: 3px 12px;
+      color: var(--lime);
       font-size: 11px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      font-weight: 600;
+      text-align: center;
+      padding: 11px var(--pad);
     }
-    .promo-bar a { color: var(--lime); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 
     /* HEADER */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--midnight);
-      transition: background .3s ease, box-shadow .3s ease;
+      background: var(--offwhite);
+      border-bottom: 1px solid var(--line-light);
     }
-    .site-header.scrolled {
-      background: rgba(244, 243, 238, 0.96);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 1px 0 var(--line-light);
-      color: var(--midnight);
-    }
-    .nav-inner {
+    .header-top {
+      position: relative;
       display: flex;
+      justify-content: center;
       align-items: center;
-      justify-content: space-between;
-      height: 72px;
+      height: 96px;
+      padding: 0 var(--pad);
     }
-    .brand img { height: 40px; width: auto; }
-    .brand .logo-on-dark { display: block; }
-    .brand .logo-on-light { display: none; }
-    .site-header.scrolled .brand .logo-on-dark { display: none; }
-    .site-header.scrolled .brand .logo-on-light { display: block; }
-    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .brand { display: block; }
+    .brand img { height: 62px; width: auto; }
+    .header-cta { position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); }
+    .header-cta .btn { padding: 13px 22px; font-size: 13px; letter-spacing: 0.04em; }
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 40px;
+      list-style: none;
+      height: 56px;
+      align-items: center;
+      border-top: 1px solid var(--line-light);
+      padding: 0 var(--pad);
+    }
     .nav-links a {
-      font-size: 14px;
-      color: var(--offwhite);
-      opacity: 0.85;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
       transition: opacity .2s ease;
     }
-    .site-header.scrolled .nav-links a { color: var(--midnight); }
-    .nav-links a:hover { opacity: 1; }
-    .nav-cta { padding: 11px 20px; font-size: 14px; }
-    .site-header.scrolled .nav-cta { background: var(--midnight); color: var(--offwhite); }
+    .nav-links a:hover { opacity: 0.6; }
 
     .hamburger {
       display: none;
+      position: absolute;
+      left: var(--pad);
+      top: 50%;
+      transform: translateY(-50%);
       background: none;
       border: 0;
       width: 44px;
       height: 44px;
       cursor: pointer;
-      position: relative;
-      color: var(--offwhite);
+      color: var(--midnight);
     }
-    .site-header.scrolled .hamburger { color: var(--midnight); }
     .hamburger span {
       position: absolute;
       left: 10px;
@@ -225,69 +209,133 @@
     .nav-mobile {
       display: none;
       list-style: none;
-      background: var(--midnight);
-      border-top: 1px solid var(--line-dark);
+      background: var(--offwhite);
+      border-top: 1px solid var(--line-light);
     }
     .nav-mobile.open { display: block; }
     .nav-mobile a {
       display: block;
       padding: 16px var(--pad);
-      color: var(--offwhite);
-      border-bottom: 1px solid var(--line-dark);
-      font-size: 16px;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--line-light);
     }
     .nav-mobile .btn { margin: 16px var(--pad) 20px; }
 
-    /* HERO */
-    .hero { background: var(--midnight); color: var(--offwhite); padding: clamp(64px, 9vw, 120px) 0 clamp(72px, 9vw, 120px); }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: clamp(40px, 6vw, 80px);
-      align-items: center;
+    /* HERO (CARROSSEL) */
+    .hero {
+      position: relative;
+      height: clamp(580px, 84vh, 880px);
+      background: var(--midnight);
+      color: var(--offwhite);
+      overflow: hidden;
     }
-    .hero-kicker {
-      font-size: 12px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--grey);
-      margin-bottom: 26px;
+    .slide {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease, visibility 1s;
     }
-    .hero-kicker::before { content: ""; width: 32px; height: 1px; background: var(--lime); }
-    .hero h1 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(46px, 6.4vw, 88px);
-      line-height: 1;
-      letter-spacing: -0.015em;
-      margin-bottom: 28px;
-    }
-    .hero h1 em { font-style: italic; font-weight: 400; color: var(--lime); }
-    .hero-sub { font-size: clamp(17px, 1.6vw, 20px); opacity: 0.82; max-width: 46ch; margin-bottom: 40px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-    .hero-media {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--line-dark);
-      aspect-ratio: 4 / 5;
-    }
-    .hero-media img { width: 100%; height: 100%; object-fit: cover; }
-    .hero-media::after {
+    .slide.active { opacity: 1; visibility: visible; }
+    .slide::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 55%, rgba(16, 25, 37, 0.6));
+      background: url('img/hero.webp') center / cover no-repeat;
+      transform: scale(1.04);
     }
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 25, 37, 0.55) 0%, rgba(16, 25, 37, 0.82) 70%, rgba(16, 25, 37, 0.94) 100%);
+    }
+    .slide-content {
+      position: relative;
+      z-index: 1;
+      max-width: 940px;
+      padding: 0 var(--pad) 40px;
+    }
+    .slide-eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lime);
+      font-weight: 500;
+      margin-bottom: 26px;
+    }
+    .slide h1,
+    .slide h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(46px, 6.6vw, 96px);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      margin-bottom: 30px;
+    }
+    .slide h1 em,
+    .slide h2 em { font-style: italic; font-weight: 400; color: var(--lime); }
+    .slide-sub { font-size: clamp(17px, 1.6vw, 20px); opacity: 0.85; max-width: 52ch; margin: 0 auto 40px; }
+    .slide-link {
+      display: inline-block;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--offwhite);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--offwhite);
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .slide-link:hover { color: var(--lime); border-color: var(--lime); }
+    .slide-seal { margin-top: 22px; font-size: 13px; color: var(--grey); letter-spacing: 0.04em; }
 
-    /* INTRO */
-    .intro { padding: var(--section) 0; text-align: center; }
-    .intro .title { max-width: 22ch; margin: 0 auto 28px; }
-    .intro .title em { font-style: italic; font-weight: 400; }
-    .intro .lead { margin: 0 auto; }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      background: none;
+      border: 0;
+      color: var(--offwhite);
+      opacity: 0.65;
+      width: 56px;
+      height: 56px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: opacity .2s ease;
+    }
+    .carousel-arrow:hover { opacity: 1; }
+    .carousel-prev { left: 12px; }
+    .carousel-next { right: 12px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      gap: 12px;
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      background: var(--grey);
+      opacity: 0.6;
+      cursor: pointer;
+      transition: background .25s ease, opacity .25s ease;
+    }
+    .carousel-dot.active { background: var(--offwhite); opacity: 1; }
 
     /* SOLUÇÕES */
     .solutions { padding: var(--section) 0; }
@@ -379,8 +427,8 @@
     .case-info p { opacity: 0.82; margin-bottom: 20px; max-width: 46ch; }
     .case-tags { font-size: 14px; color: var(--midnight); opacity: 0.72; margin-bottom: 32px; }
     .case-link { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; border-bottom: 1px solid var(--midnight); padding-bottom: 4px; }
-    .case-link:hover { color: var(--midnight); opacity: 0.7; }
-    .portfolio-closing { margin-top: clamp(48px, 6vw, 72px); font-family: var(--serif); font-style: italic; font-size: clamp(24px, 3vw, 34px); text-align: center; color: var(--midnight); }
+    .case-link:hover { opacity: 0.7; }
+    .portfolio-closing { margin-top: clamp(48px, 6vw, 72px); font-family: var(--serif); font-style: italic; font-size: clamp(24px, 3vw, 34px); text-align: center; }
 
     /* DIFERENCIAIS */
     .editorial { padding: var(--section) 0; border-top: 1px solid var(--line-light); }
@@ -404,7 +452,6 @@
       border: 1px solid var(--line-dark);
       border-radius: 24px;
       padding: clamp(36px, 6vw, 80px);
-      position: relative;
     }
     .offer-price {
       font-family: var(--serif);
@@ -445,7 +492,7 @@
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line-light); }
     .step { padding: 36px 28px 0 0; position: relative; }
     .step + .step { padding-left: 28px; border-left: 1px solid var(--line-light); }
-    .step-num { font-family: var(--serif); font-style: italic; font-size: 52px; line-height: 1; margin-bottom: 22px; color: var(--midnight); }
+    .step-num { font-family: var(--serif); font-style: italic; font-size: 52px; line-height: 1; margin-bottom: 22px; }
     .step h3 { font-weight: 600; font-size: 17px; margin-bottom: 10px; letter-spacing: 0.01em; }
     .step p { font-size: 15px; opacity: 0.78; }
     .step::before {
@@ -474,7 +521,7 @@
       padding: 14px 0;
       border-bottom: 1px solid var(--line-light);
     }
-    .contact-channels i { width: 20px; text-align: center; color: var(--midnight); }
+    .contact-channels i { width: 20px; text-align: center; }
     .contact-channels a:hover { opacity: 0.7; }
     .contact-note { font-size: 14px; color: var(--grey); }
     .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 22px; }
@@ -507,7 +554,7 @@
     .btn-submit { grid-column: 1 / -1; justify-self: start; }
     .btn-submit:disabled { opacity: 0.6; cursor: wait; }
 
-    /* FOOTER */
+    /* RODAPÉ */
     footer { background: var(--midnight); color: var(--offwhite); padding: 72px 0 36px; }
     .footer-top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line-dark); }
     .footer-brand img { height: 44px; width: auto; margin-bottom: 22px; }
@@ -528,7 +575,7 @@
     .footer-bottom a { color: var(--grey); text-decoration: underline; text-underline-offset: 3px; }
     .footer-bottom a:hover { color: var(--lime); }
 
-    /* WHATSAPP FLOAT */
+    /* WHATSAPP FLUTUANTE */
     .whatsapp-float {
       position: fixed;
       right: 22px;
@@ -591,16 +638,18 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
+      .slide { transition: none; }
       .btn:hover { transform: none; }
     }
 
     /* RESPONSIVO */
     @media (max-width: 1024px) {
-      .nav-links, .nav-cta { display: none; }
+      .nav-links, .header-cta { display: none; }
       .hamburger { display: block; }
-      .nav-mobile.open { display: block; }
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-media { aspect-ratio: 16 / 11; }
+      .header-top { height: 80px; }
+      .brand img { height: 52px; }
+      .hero { height: auto; min-height: 640px; }
+      .slide { position: absolute; }
       .section-head { grid-template-columns: 1fr; }
       .section-head .lead { justify-self: start; }
       .solution { grid-template-columns: 60px 1fr; }
@@ -624,10 +673,12 @@
     }
 
     @media (max-width: 680px) {
-      .promo-bar { font-size: 12px; }
-      .promo-bar .promo-text { display: none; }
-      .nav-inner { height: 64px; }
-      .brand img { height: 34px; }
+      .top-strip { font-size: 10px; letter-spacing: 0.14em; }
+      .header-top { height: 72px; }
+      .brand img { height: 44px; }
+      .hero { min-height: 600px; }
+      .carousel-arrow { display: none; }
+      .slide-content { padding-bottom: 64px; }
       .solution { grid-template-columns: 1fr; gap: 14px; }
       .solution > div:last-child { grid-column: auto; }
       .solution-num { font-size: 36px; }
@@ -635,9 +686,8 @@
       .extra { border-right: 0 !important; border-bottom: 1px solid var(--line-dark) !important; }
       .extra:last-child { border-bottom: 0 !important; }
       .pillars { grid-template-columns: 1fr; }
-      .case-media { min-height: 0; }
+      .case-media { min-height: 0; flex-direction: column; align-items: center; }
       .mock-mobile { position: relative; right: auto; bottom: auto; margin-top: 18px; width: 40%; }
-      .case-media { flex-direction: column; align-items: center; }
       .offer-card { padding: 32px 24px; }
       .steps { grid-template-columns: 1fr; }
       .step, .step + .step { padding: 28px 0 0 0; border-left: 0; }
@@ -647,42 +697,35 @@
       .contact-form { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; }
       .btn-submit { width: 100%; justify-content: center; }
-      .hero-actions .btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- BANNER DE PROMOÇÃO -->
-  <div class="promo-bar" role="region" aria-label="Oferta de lançamento">
-    <div class="wrap">
-      <span class="promo-tag">Oferta de lançamento</span>
-      <span class="promo-text"><strong>Sua empresa no digital por R$ 500</strong>, landing page com mensuração completa. Vagas limitadas até 31/12/2026.</span>
-      <a href="#oferta">Ver condição</a>
-    </div>
-  </div>
+  <div class="top-strip">Atendimento remoto em todo o Brasil · WhatsApp (11) 97833-2614</div>
 
   <header class="site-header" id="nav">
-    <div class="wrap nav-inner">
-      <a href="#inicio" class="brand" aria-label="LaZenith Studio, início">
-        <img class="logo-on-dark" src="img/logo-light.png" alt="LaZenith Studio">
-        <img class="logo-on-light" src="img/logo-dark.png" alt="">
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="#inicio">Início</a></li>
-        <li><a href="#solucoes">Soluções</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#como-funciona">Como funciona</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-
-      <a href="#contato" class="btn btn-lime nav-cta">Vamos conversar</a>
-
+    <div class="header-top">
       <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile">
         <span></span><span></span><span></span>
       </button>
+
+      <a href="#inicio" class="brand" aria-label="LaZenith Studio, início">
+        <img src="img/logo-dark.png" alt="LaZenith Studio">
+      </a>
+
+      <div class="header-cta">
+        <a href="#contato" class="btn btn-dark">Vamos conversar</a>
+      </div>
     </div>
+
+    <ul class="nav-links">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
 
     <ul class="nav-mobile" id="nav-mobile">
       <li><a href="#inicio">Início</a></li>
@@ -690,39 +733,46 @@
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
       <li><a href="#contato">Contato</a></li>
-      <li><a href="#contato" class="btn btn-lime">Vamos conversar</a></li>
+      <li><a href="#contato" class="btn btn-dark">Vamos conversar</a></li>
     </ul>
   </header>
 
   <main>
 
-    <!-- 01 · HERO -->
-    <section class="hero" id="inicio">
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <div class="hero-kicker">LaZenith Studio · Design &amp; Digital</div>
-          <h1>Presença digital <em>com propósito.</em><br>Design que transforma.</h1>
-          <p class="hero-sub">Criamos experiências digitais que conectam marcas, pessoas e oportunidades.</p>
-          <div class="hero-actions">
-            <a href="#solucoes" class="btn btn-lime">Conheça nossas soluções</a>
-            <a href="#contato" class="btn btn-ghost">Vamos conversar</a>
-          </div>
+    <!-- 01 · HERO (CARROSSEL) -->
+    <section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques">
+
+      <!-- Slide 1: promoção de lançamento -->
+      <div class="slide active" data-slide="0">
+        <div class="slide-content">
+          <div class="slide-eyebrow">Oferta de lançamento · até 31/12/2026</div>
+          <h1>Sua empresa no digital <em>por R$ 500</em></h1>
+          <p class="slide-sub">Landing page profissional + mapa de calor para entender quem visita seu site. Só até 31/12.</p>
+          <a href="#contato" class="slide-link">Quero minha landing page</a>
+          <p class="slide-seal">Vagas limitadas · até 31/12/2026</p>
         </div>
-        <div class="hero-media">
-          <img src="img/hero.webp" alt="Composição conceitual sobre design e interfaces digitais" width="1600" height="873" fetchpriority="high">
+      </div>
+
+      <!-- Slide 2: placeholder (conteúdo a definir) -->
+      <div class="slide" data-slide="1">
+        <div class="slide-content">
+          <div class="slide-eyebrow">LaZenith Studio · Design &amp; Digital</div>
+          <h2>Presença digital <em>com propósito.</em><br>Design que transforma.</h2>
+          <p class="slide-sub">Criamos experiências digitais que conectam marcas, pessoas e oportunidades.</p>
+          <a href="#solucoes" class="slide-link">Conheça nossas soluções</a>
         </div>
+      </div>
+
+      <button class="carousel-arrow carousel-prev" aria-label="Slide anterior"><i class="fas fa-chevron-left"></i></button>
+      <button class="carousel-arrow carousel-next" aria-label="Próximo slide"><i class="fas fa-chevron-right"></i></button>
+
+      <div class="carousel-dots" role="tablist" aria-label="Escolher slide">
+        <button class="carousel-dot active" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+        <button class="carousel-dot" role="tab" aria-selected="false" aria-label="Slide 2"></button>
       </div>
     </section>
 
-    <!-- 02 · INTRODUÇÃO -->
-    <section class="intro">
-      <div class="wrap reveal">
-        <h2 class="title">Mais do que estar presente no digital, é importante estar <em>presente da maneira certa.</em></h2>
-        <p class="lead">Unimos design, tecnologia e estratégia para desenvolver soluções digitais que ajudam negócios a se apresentar melhor, alcançar pessoas e tomar decisões mais inteligentes.</p>
-      </div>
-    </section>
-
-    <!-- 03 · SOLUÇÕES -->
+    <!-- 02 · SOLUÇÕES -->
     <section class="solutions section-dark" id="solucoes">
       <div class="wrap">
         <div class="section-head reveal">
@@ -786,7 +836,7 @@
       </div>
     </section>
 
-    <!-- 04 · PORTFÓLIO -->
+    <!-- 03 · PORTFÓLIO -->
     <section class="portfolio" id="projetos">
       <div class="wrap">
         <span class="eyebrow reveal">Projetos</span>
@@ -813,7 +863,7 @@
       </div>
     </section>
 
-    <!-- 05 · DIFERENCIAIS -->
+    <!-- 04 · DIFERENCIAIS -->
     <section class="editorial">
       <div class="wrap editorial-grid">
         <div class="editorial-media reveal">
@@ -833,7 +883,7 @@
       </div>
     </section>
 
-    <!-- 06 · OFERTA DE LANÇAMENTO -->
+    <!-- 05 · OFERTA DE LANÇAMENTO -->
     <section class="offer section-dark" id="oferta">
       <div class="wrap">
         <div class="offer-card reveal">
@@ -864,7 +914,7 @@
       </div>
     </section>
 
-    <!-- 07 · COMO FUNCIONA -->
+    <!-- 06 · COMO FUNCIONA -->
     <section class="process" id="como-funciona">
       <div class="wrap">
         <div class="process-head reveal">
@@ -897,7 +947,7 @@
       </div>
     </section>
 
-    <!-- 08 · CONTATO -->
+    <!-- 07 · CONTATO -->
     <section class="contact" id="contato">
       <div class="wrap contact-grid">
         <div class="contact-info reveal">
@@ -1020,12 +1070,6 @@
   </a>
 
   <script>
-    // Cabeçalho muda ao rolar
-    const nav = document.getElementById('nav');
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
     // Menu mobile
     const hamburger = document.getElementById('hamburger');
     const navMobile = document.getElementById('nav-mobile');
@@ -1041,6 +1085,40 @@
         hamburger.setAttribute('aria-expanded', 'false');
       });
     });
+
+    // Carrossel do topo
+    (function () {
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.carousel-dot');
+      const prev = document.querySelector('.carousel-prev');
+      const next = document.querySelector('.carousel-next');
+      const hero = document.getElementById('inicio');
+      let current = 0;
+      let timer = null;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        dots.forEach((d, i) => {
+          d.classList.toggle('active', i === current);
+          d.setAttribute('aria-selected', String(i === current));
+        });
+      }
+      function start() {
+        if (reduceMotion) return;
+        stop();
+        timer = setInterval(() => show(current + 1), 7000);
+      }
+      function stop() { if (timer) clearInterval(timer); }
+
+      prev.addEventListener('click', () => { show(current - 1); start(); });
+      next.addEventListener('click', () => { show(current + 1); start(); });
+      dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
+      hero.addEventListener('mouseenter', stop);
+      hero.addEventListener('mouseleave', start);
+      start();
+    })();
 
     // Animação de entrada
     const revealEls = document.querySelectorAll('.reveal');
