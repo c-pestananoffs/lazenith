@@ -921,7 +921,7 @@
         <div class="slide-content">
           <h1>Sua empresa no digital <em>por R$ 500</em></h1>
           <p class="slide-sub">Landing page profissional + mapa de calor para entender quem visita seu site. Só até 31/12.</p>
-          <a href="#contato" class="slide-link">Quero minha landing page</a>
+          <a href="#contato" class="slide-link" data-open-contact>Quero minha landing page</a>
           <p class="slide-seal">Oferta de lançamento · até 31/12/2026</p>
         </div>
       </div>
@@ -1056,7 +1056,7 @@
               <li><i class="fas fa-check"></i>Configuração de eventos de mensuração.</li>
               <li><i class="fas fa-check"></i>Microsoft Clarity com mapas de calor.</li>
             </ul>
-            <a href="#contato" class="btn btn-lime">Quero minha landing page</a>
+            <a href="#contato" class="btn btn-lime" data-open-contact>Quero minha landing page</a>
           </div>
 
           <aside class="offer-side">
@@ -1113,7 +1113,6 @@
 
           <div class="contact-icons">
             <a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            <a href="mailto:lazenithstudio@gmail.com" aria-label="E-mail" title="E-mail"><i class="fas fa-envelope"></i></a>
             <a href="https://www.instagram.com/lazenith.studio/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
             <button type="button" class="contact-icon-btn" id="open-contact" aria-haspopup="dialog" aria-controls="contact-modal" aria-label="Abrir formulário de contato" title="Formulário de contato"><i class="fas fa-comment-dots"></i></button>
           </div>
@@ -1352,7 +1351,9 @@
       contactModal.classList.remove('open');
       document.body.style.overflow = '';
     }
-    document.getElementById('open-contact').addEventListener('click', openContact);
+    document.querySelectorAll('#open-contact, [data-open-contact]').forEach(el => {
+      el.addEventListener('click', (e) => { e.preventDefault(); openContact(); });
+    });
     document.getElementById('close-contact').addEventListener('click', closeContact);
     contactModal.addEventListener('click', (e) => { if (e.target === contactModal) closeContact(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && contactModal.classList.contains('open')) closeContact(); });
