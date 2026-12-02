@@ -834,10 +834,10 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      padding: 28px var(--pad);
+      padding: 28px max(var(--pad), calc((100% - var(--wrap)) / 2));
     }
     .header-top { display: flex; align-items: center; height: auto; padding: 0; position: static; }
-    .brand img { height: 50px; width: auto; }
+    .brand img { height: 66px; width: auto; }
     .nav-links {
       display: flex;
       justify-content: flex-end;
@@ -866,11 +866,11 @@
     @media (max-width: 1024px) {
       .nav-links { display: none; }
       .hamburger { display: block; }
-      .site-header { padding: 22px var(--pad); }
+      .site-header { padding: 22px max(var(--pad), calc((100% - var(--wrap)) / 2)); }
       .hero { min-height: 600px; }
     }
     @media (max-width: 680px) {
-      .brand img { height: 40px; }
+      .brand img { height: 52px; }
       .site-header { padding: 18px var(--pad); }
       .hero { height: auto; min-height: 0; }
       .slide { padding-top: 104px; }
