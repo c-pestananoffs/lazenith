@@ -24,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -226,7 +226,7 @@
     /* HERO (CARROSSEL) */
     .hero {
       position: relative;
-      height: clamp(580px, 84vh, 880px);
+      height: clamp(600px, 88vh, 860px);
       background: var(--midnight);
       color: var(--offwhite);
       overflow: hidden;
@@ -236,65 +236,58 @@
       inset: 0;
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
       opacity: 0;
       visibility: hidden;
       transition: opacity 1s ease, visibility 1s;
     }
     .slide.active { opacity: 1; visibility: visible; }
-    .slide::before {
-      content: "";
+    .slide-media {
       position: absolute;
       inset: 0;
-      background: url('img/hero.webp') center / cover no-repeat;
-      transform: scale(1.04);
+      background: url('img/hero.webp') 72% center / cover no-repeat;
+      transform: scale(1.03);
     }
-    .slide::after {
+    .slide-media::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(16, 25, 37, 0.55) 0%, rgba(16, 25, 37, 0.82) 70%, rgba(16, 25, 37, 0.94) 100%);
+      background: linear-gradient(90deg, rgba(16, 25, 37, 0.94) 0%, rgba(16, 25, 37, 0.78) 36%, rgba(16, 25, 37, 0.08) 72%, rgba(16, 25, 37, 0) 100%);
     }
     .slide-content {
       position: relative;
       z-index: 1;
-      max-width: 940px;
-      padding: 0 var(--pad) 40px;
-    }
-    .slide-eyebrow {
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--lime);
-      font-weight: 500;
-      margin-bottom: 26px;
+      margin-left: max(var(--pad), calc((100% - var(--wrap)) / 2));
+      max-width: 620px;
+      padding-bottom: 64px;
     }
     .slide h1,
     .slide h2 {
-      font-family: var(--serif);
+      font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
       font-weight: 500;
-      font-size: clamp(46px, 6.6vw, 96px);
+      text-transform: uppercase;
+      font-size: clamp(42px, 5.4vw, 80px);
       line-height: 1.02;
       letter-spacing: -0.015em;
-      margin-bottom: 30px;
+      margin-bottom: 26px;
     }
     .slide h1 em,
-    .slide h2 em { font-style: italic; font-weight: 400; color: var(--lime); }
-    .slide-sub { font-size: clamp(17px, 1.6vw, 20px); opacity: 0.85; max-width: 52ch; margin: 0 auto 40px; }
+    .slide h2 em { font-style: normal; font-weight: 500; color: var(--lime); }
+    .slide-sub { font-size: clamp(15px, 1.3vw, 17px); opacity: 0.92; max-width: 40ch; margin-bottom: 30px; line-height: 1.55; }
     .slide-link {
-      display: inline-block;
-      font-size: 14px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 260px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--midnight);
+      font-size: 15px;
       font-weight: 500;
-      color: var(--offwhite);
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--offwhite);
-      transition: color .2s ease, border-color .2s ease;
+      transition: background .25s ease, transform .25s ease;
     }
-    .slide-link:hover { color: var(--lime); border-color: var(--lime); }
-    .slide-seal { margin-top: 22px; font-size: 13px; color: var(--grey); letter-spacing: 0.04em; }
+    .slide-link:hover { background: #e3f78f; transform: translateY(-2px); }
+    .slide-seal { margin-top: 16px; font-size: 13px; color: var(--grey); }
 
     .carousel-arrow {
       position: absolute;
@@ -317,9 +310,11 @@
 
     .carousel-dots {
       position: absolute;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 26px;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: max-content;
       z-index: 2;
       display: flex;
       gap: 12px;
@@ -648,8 +643,6 @@
       .hamburger { display: block; }
       .header-top { height: 80px; }
       .brand img { height: 52px; }
-      .hero { height: auto; min-height: 640px; }
-      .slide { position: absolute; }
       .section-head { grid-template-columns: 1fr; }
       .section-head .lead { justify-self: start; }
       .solution { grid-template-columns: 60px 1fr; }
@@ -676,9 +669,7 @@
       .top-strip { font-size: 10px; letter-spacing: 0.14em; }
       .header-top { height: 72px; }
       .brand img { height: 44px; }
-      .hero { min-height: 600px; }
       .carousel-arrow { display: none; }
-      .slide-content { padding-bottom: 64px; }
       .solution { grid-template-columns: 1fr; gap: 14px; }
       .solution > div:last-child { grid-column: auto; }
       .solution-num { font-size: 36px; }
@@ -697,6 +688,35 @@
       .contact-form { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; }
       .btn-submit { width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 680px) {
+      .hero { height: auto; }
+      .slide {
+        position: relative;
+        inset: auto;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px var(--pad) 84px;
+        visibility: visible;
+        opacity: 1;
+        transition: none;
+      }
+      .slide.active { display: flex; }
+      .slide-media {
+        position: relative;
+        inset: auto;
+        height: 250px;
+        border-radius: 16px;
+        overflow: hidden;
+        transform: none;
+      }
+      .slide-media::after { background: linear-gradient(180deg, rgba(16, 25, 37, 0) 55%, rgba(16, 25, 37, 0.35) 100%); }
+      .slide-content { margin: 0; max-width: none; padding-bottom: 0; padding-top: 28px; }
+      .slide h1, .slide h2 { font-size: clamp(34px, 9vw, 44px); margin-bottom: 18px; }
+      .slide-link { width: 100%; min-width: 0; }
+      .slide-seal { text-align: left; }
     }
   </style>
 </head>
@@ -744,19 +764,19 @@
 
       <!-- Slide 1: promoção de lançamento -->
       <div class="slide active" data-slide="0">
+        <div class="slide-media"></div>
         <div class="slide-content">
-          <div class="slide-eyebrow">Oferta de lançamento · até 31/12/2026</div>
           <h1>Sua empresa no digital <em>por R$ 500</em></h1>
           <p class="slide-sub">Landing page profissional + mapa de calor para entender quem visita seu site. Só até 31/12.</p>
           <a href="#contato" class="slide-link">Quero minha landing page</a>
-          <p class="slide-seal">Vagas limitadas · até 31/12/2026</p>
+          <p class="slide-seal">Oferta de lançamento · vagas limitadas · até 31/12/2026</p>
         </div>
       </div>
 
       <!-- Slide 2: placeholder (conteúdo a definir) -->
       <div class="slide" data-slide="1">
+        <div class="slide-media"></div>
         <div class="slide-content">
-          <div class="slide-eyebrow">LaZenith Studio · Design &amp; Digital</div>
           <h2>Presença digital <em>com propósito.</em><br>Design que transforma.</h2>
           <p class="slide-sub">Criamos experiências digitais que conectam marcas, pessoas e oportunidades.</p>
           <a href="#solucoes" class="slide-link">Conheça nossas soluções</a>
