@@ -819,12 +819,67 @@
       .slide-link { width: 100%; min-width: 0; }
       .slide-seal { text-align: left; }
     }
+
+    /* LAYOUT DO TOPO: imagem ocupa a tela toda, logo à esquerda e menu à direita */
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: transparent;
+      border-bottom: 0;
+      color: var(--offwhite);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px var(--pad);
+    }
+    .header-top { display: flex; align-items: center; height: auto; padding: 0; position: static; }
+    .brand img { height: 50px; width: auto; }
+    .nav-links {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 40px;
+      height: auto;
+      padding: 0;
+      border-top: 0;
+    }
+    .nav-links a {
+      font-size: 16px;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      font-weight: 400;
+      color: var(--offwhite);
+      opacity: 1;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.28);
+    }
+    .nav-links a:hover { opacity: 0.7; }
+    .hamburger { display: none; position: relative; left: auto; top: auto; transform: none; margin-left: auto; color: var(--offwhite); order: 2; }
+    .nav-mobile { order: 9; width: 100%; color: var(--midnight); background: var(--offwhite); }
+    .nav-mobile a { color: var(--midnight); }
+    .hero { height: 100vh; height: 100svh; min-height: 640px; }
+    .slide-content { padding-top: 96px; }
+
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .site-header { padding: 22px var(--pad); }
+      .hero { min-height: 600px; }
+    }
+    @media (max-width: 680px) {
+      .brand img { height: 40px; }
+      .site-header { padding: 18px var(--pad); }
+      .hero { height: auto; min-height: 0; }
+      .slide { padding-top: 104px; }
+      .slide-content { padding-top: 28px; }
+    }
   </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
-
-  <div class="top-strip">Atendimento remoto em todo o Brasil · WhatsApp (11) 97833-2614</div>
 
   <header class="site-header" id="nav">
     <div class="header-top">
@@ -833,7 +888,7 @@
       </button>
 
       <a href="#inicio" class="brand" aria-label="LaZenith Studio, início">
-        <img src="img/logo-dark.png" alt="LaZenith Studio">
+        <img src="img/logo-light.png" alt="LaZenith Studio">
       </a>
 
     </div>
