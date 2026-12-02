@@ -561,7 +561,22 @@
       font-size: 20px;
       transition: background .25s ease, color .25s ease, border-color .25s ease;
     }
-    .contact-icons a:hover { background: var(--midnight); color: var(--offwhite); border-color: var(--midnight); }
+    .contact-icons a:hover,
+    .contact-icons .contact-icon-btn:hover { background: var(--midnight); color: var(--offwhite); border-color: var(--midnight); }
+    .contact-icon-btn {
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border: 1px solid var(--line-light);
+      border-radius: 50%;
+      background: none;
+      color: inherit;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease, border-color .25s ease;
+    }
     .contact-open {
       display: inline-flex;
       align-items: center;
@@ -1048,11 +1063,10 @@
             <a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
             <a href="mailto:lazenithstudio@gmail.com" aria-label="E-mail" title="E-mail"><i class="fas fa-envelope"></i></a>
             <a href="https://www.instagram.com/lazenith.studio/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <button type="button" class="contact-icon-btn" id="open-contact" aria-haspopup="dialog" aria-controls="contact-modal" aria-label="Abrir formulário de contato" title="Formulário de contato"><i class="fas fa-comment-dots"></i></button>
           </div>
 
-          <button type="button" class="contact-open" id="open-contact" aria-haspopup="dialog" aria-controls="contact-modal">
-            Enviar uma mensagem <i class="fas fa-arrow-down" aria-hidden="true"></i>
-          </button>
+
           <p class="contact-note">Atendemos clientes de forma remota, em todo o Brasil.</p>
         </div>
 
