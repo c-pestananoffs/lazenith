@@ -549,6 +549,75 @@
     .btn-submit { grid-column: 1 / -1; justify-self: start; }
     .btn-submit:disabled { opacity: 0.6; cursor: wait; }
 
+    /* CONTATO: ícones, botão e modal do formulário */
+    .contact-icons { display: flex; gap: 14px; margin-bottom: 32px; }
+    .contact-icons a {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--line-light);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      transition: background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .contact-icons a:hover { background: var(--midnight); color: var(--offwhite); border-color: var(--midnight); }
+    .contact-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 30px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--midnight);
+      color: var(--offwhite);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .25s ease, transform .25s ease;
+    }
+    .contact-open:hover { background: var(--midnight-soft); transform: translateY(-2px); }
+    .contact-open i { font-size: 14px; animation: lz-bob 1.8s ease-in-out infinite; }
+    @keyframes lz-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+    .contact-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 25, 37, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 90;
+    }
+    .contact-modal.open { display: flex; }
+    .contact-modal-box {
+      position: relative;
+      background: var(--offwhite);
+      color: var(--midnight);
+      border-radius: 20px;
+      padding: clamp(28px, 4vw, 44px);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .contact-modal-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: none;
+      border: 0;
+      font-size: 34px;
+      line-height: 1;
+      color: var(--midnight);
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+    }
+    .contact-modal-title { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; margin-bottom: 26px; padding-right: 36px; }
+    .contact-modal-title em { font-style: italic; font-weight: 400; }
+
     /* RODAPÉ */
     footer { background: var(--midnight); color: var(--offwhite); padding: 72px 0 36px; }
     .footer-top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line-dark); }
@@ -975,15 +1044,23 @@
           <h2 class="title">Vamos criar algo <em>relevante?</em></h2>
           <p class="lead">Conte um pouco sobre seu projeto. Vamos entender suas necessidades e encontrar a solução mais adequada.</p>
 
-          <ul class="contact-channels">
-            <li><a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp (11) 97833-2614</a></li>
-            <li><a href="mailto:lazenithstudio@gmail.com"><i class="fas fa-envelope"></i>lazenithstudio@gmail.com</a></li>
-            <li><a href="https://www.instagram.com/lazenith.studio/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i>@lazenith.studio</a></li>
-          </ul>
+          <div class="contact-icons">
+            <a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:lazenithstudio@gmail.com" aria-label="E-mail" title="E-mail"><i class="fas fa-envelope"></i></a>
+            <a href="https://www.instagram.com/lazenith.studio/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+
+          <button type="button" class="contact-open" id="open-contact" aria-haspopup="dialog" aria-controls="contact-modal">
+            Enviar uma mensagem <i class="fas fa-arrow-down" aria-hidden="true"></i>
+          </button>
           <p class="contact-note">Atendemos clientes de forma remota, em todo o Brasil.</p>
         </div>
 
-        <form id="contact-form" class="contact-form reveal" novalidate>
+        <div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+          <div class="contact-modal-box">
+            <button type="button" class="contact-modal-close" id="close-contact" aria-label="Fechar formulário">&times;</button>
+            <h3 class="contact-modal-title" id="contact-modal-title">Vamos criar algo <em>relevante?</em></h3>
+                    <form id="contact-form" class="contact-form" novalidate>
           <div class="form-group">
             <label for="name">Seu nome</label>
             <input type="text" id="name" name="name" required placeholder="Como posso te chamar?">
@@ -1022,6 +1099,8 @@
 
           <button type="submit" id="btn-send" class="btn btn-dark btn-submit">Enviar mensagem</button>
         </form>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1215,6 +1294,7 @@
         });
         if (res.ok) {
           contactForm.reset();
+          closeContact();
           fields.forEach(input => input.parentElement.classList.remove('error'));
           document.getElementById('modal-confirm').classList.add('open');
           document.body.style.overflow = 'hidden';
@@ -1228,6 +1308,22 @@
       btn.textContent = 'Enviar mensagem';
       btn.disabled = false;
     });
+
+    // Formulário em modal
+    const contactModal = document.getElementById('contact-modal');
+    function openContact() {
+      contactModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => contactModal.querySelector('input, select, textarea').focus(), 50);
+    }
+    function closeContact() {
+      contactModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('open-contact').addEventListener('click', openContact);
+    document.getElementById('close-contact').addEventListener('click', closeContact);
+    contactModal.addEventListener('click', (e) => { if (e.target === contactModal) closeContact(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && contactModal.classList.contains('open')) closeContact(); });
 
     function closeConfirm() {
       document.getElementById('modal-confirm').classList.remove('open');
