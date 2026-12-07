@@ -900,6 +900,22 @@
     .service-price { color: var(--offwhite); opacity: 0.78; font-size: 14px; }
     .service-price small { color: var(--grey); }
     .extras .extra span { color: var(--grey); font-size: 14px; }
+  
+    .service-top { display:flex; justify-content:space-between; align-items:center; }
+    .service-badge { font-size:12px; border:1px solid var(--lime); color:var(--lime); border-radius:999px; padding:6px 12px; }
+    .service-card.featured { border-color:var(--lime); }
+    .service-btn.primary { background:var(--lime); color:var(--midnight); border-color:var(--lime); }
+    .service-btn.primary:hover { background:var(--offwhite); border-color:var(--offwhite); color:var(--midnight); }
+    .extras-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; margin:56px 0 22px; }
+    .extras-head h3 { font-family:var(--serif); font-weight:500; font-size:28px; }
+    .extras-head p { opacity:.7; font-size:15px; }
+    .extras-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+    .extra-card { border:1px solid var(--line-dark); border-radius:14px; padding:20px; display:flex; gap:14px; align-items:flex-start; }
+    .extra-plus { color:var(--lime); font-size:20px; line-height:1; }
+    .extra-card h4 { font-size:16px; font-weight:500; margin-bottom:4px; }
+    .extra-card span { color:var(--grey); font-size:14px; }
+    @media (max-width: 900px) { .extras-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .extras-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -965,36 +981,31 @@
         </div>
 
         <div class="service-grid">
-          <article class="service-card reveal">
-            <span class="service-num">01</span>
+          <article class="service-card reveal featured">
+            <div class="service-top"><span class="service-num">01</span><span class="service-badge">Ponto de partida</span></div>
             <h3>Sites &amp; Landing Pages</h3>
             <p>Uma página que apresenta você, explica o que você faz e facilita o contato. Pensada para o celular, porque é lá que a maioria das pessoas te encontra.</p>
+            <ul><li>Criação de páginas e seções</li><li>Otimização de layouts para celular</li><li>Integração de formulários</li></ul>
             <div class="service-foot">
               <span class="service-price">A partir de R$ 1.500<small>Valor conforme escopo e estrutura do projeto.</small></span>
-              <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20um%20site." target="_blank" rel="noopener">Pedir orçamento</a>
+              <a class="service-btn primary" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20um%20site." target="_blank" rel="noopener">Pedir orçamento</a>
             </div>
           </article>
-
           <article class="service-card reveal">
-            <span class="service-num">02</span>
+            <div class="service-top"><span class="service-num">02</span></div>
             <h3>Mensuração &amp; Inteligência Digital</h3>
-            <p>Quer saber quem visita o seu site e o que faz lá? A gente instala as ferramentas certas para você enxergar isso, sem precisar entender de planilha.</p>
-            <ul>
-              <li>Google Analytics 4 e Google Tag Manager</li>
-              <li>Meta Pixel e configuração de eventos e conversões</li>
-              <li>Microsoft Clarity com mapas de calor</li>
-              <li>Dashboards e relatórios</li>
-            </ul>
+            <p>Quer saber quem visita o seu site e o que faz lá? A gente instala as ferramentas certas para você enxergar isso.</p>
+            <ul><li>Google Analytics 4 e Tag Manager</li><li>Meta Pixel e eventos de conversão</li><li>Microsoft Clarity com mapas de calor</li><li>Dashboards e relatórios</li></ul>
             <div class="service-foot">
               <span class="service-price">A partir de R$ 400<small>Serviço conforme escopo.</small></span>
               <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20mensura%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir orçamento</a>
             </div>
           </article>
-
           <article class="service-card reveal">
-            <span class="service-num">03</span>
+            <div class="service-top"><span class="service-num">03</span></div>
             <h3>Tráfego Pago</h3>
-            <p>Às vezes o site precisa de gente chegando. A gente monta campanhas no Google e no Instagram para levar as pessoas certas até você. O investimento é conversado de acordo com o seu objetivo.</p>
+            <p>Às vezes o site precisa de gente chegando. A gente monta campanhas no Google e no Instagram para levar as pessoas certas até você.</p>
+            <ul><li>Planejamento e otimização de campanhas</li><li>Criação e monitoramento de campanhas</li><li>Monitoramento de públicos</li></ul>
             <div class="service-foot">
               <span class="service-price">Orçamento sob consulta<small>Varia conforme objetivo e verba de mídia.</small></span>
               <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20tr%C3%A1fego%20pago." target="_blank" rel="noopener">Pedir orçamento</a>
@@ -1002,15 +1013,15 @@
           </article>
         </div>
 
-        <div class="extras reveal" aria-label="Serviços complementares">
-          <div class="extra"><h4>SEO Local</h4><span>R$ 500</span></div>
-          <div class="extra"><h4>Perfil da Empresa no Google</h4><span>R$ 350</span></div>
-          <div class="extra"><h4>Conformidade LGPD</h4><span>R$ 400</span></div>
-          <div class="extra"><h4>Site bilíngue PT/EN</h4><span>R$ 500</span></div>
-          <div class="extra"><h4>Dashboard de métricas</h4><span>R$ 400</span></div>
-          <div class="extra"><h4>Relatório mensal</h4><span>A partir de R$ 250/mês</span></div>
+        <div class="extras-head reveal"><h3>Complemente seu projeto</h3><p>Estes são serviços de apoio. Se algum fizer sentido, a gente calcula junto.</p></div>
+        <div class="extras-grid reveal">
+            <div class="extra-card"><span class="extra-plus">+</span><div><h4>SEO Local</h4><span>R$ 500</span></div></div>
+            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Perfil da Empresa no Google</h4><span>R$ 350</span></div></div>
+            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Conformidade LGPD</h4><span>R$ 400</span></div></div>
+            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Site bilíngue PT/EN</h4><span>R$ 500</span></div></div>
+            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Dashboard de métricas</h4><span>R$ 400</span></div></div>
+            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Relatório mensal</h4><span>A partir de R$ 250/mês</span></div></div>
         </div>
-        <p class="extras-note">Estes são serviços de apoio. Se algum fizer sentido para você, a gente calcula junto.</p>
       </div>
     </section>
 
