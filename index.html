@@ -878,6 +878,24 @@
     }
   
     .slide-badge { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--lime); color:var(--lime); border-radius:999px; padding:8px 16px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:22px; }
+  
+    .service-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; margin-top:40px; }
+    .service-card { border:1px solid var(--line-dark); padding:30px; display:flex; flex-direction:column; gap:14px; }
+    .service-num { font-family:var(--serif); font-style:italic; font-size:40px; color:var(--lime); line-height:1; }
+    .service-card h3 { font-family:var(--serif); font-weight:500; font-size:28px; line-height:1.1; }
+    .service-card p, .service-card li { opacity:.82; line-height:1.6; font-size:15px; }
+    .service-card ul { list-style:none; display:grid; gap:6px; }
+    .service-card li { padding-left:18px; position:relative; }
+    .service-card li::before { content:""; position:absolute; left:0; top:0.7em; width:10px; height:1px; background:var(--lime); }
+    .service-foot { margin-top:auto; display:flex; flex-direction:column; gap:14px; padding-top:14px; }
+    .service-price { color:var(--lime); font-size:15px; }
+    .service-price small { display:block; color:var(--grey); font-size:13px; margin-top:4px; }
+    .service-btn { display:inline-block; text-align:center; padding:12px 18px; border:1px solid var(--lime); color:var(--lime); border-radius:999px; text-decoration:none; font-size:14px; }
+    .service-btn:hover { background:var(--lime); color:var(--midnight); }
+    @media (max-width: 900px) { .service-grid { grid-template-columns: 1fr; } }
+  
+    .solutions .section-head { grid-template-columns: 1fr; gap: 22px; align-items: start; }
+    .solutions .section-head .lead { justify-self: start; max-width: 56ch; }
   </style>
 </head>
 <body>
@@ -942,43 +960,40 @@
           <p class="lead">Cada serviço cuida de uma parte da sua presença digital. Você escolhe por onde quer começar e, se fizer sentido, vai somando depois.</p>
         </div>
 
-        <div class="solution-list">
-          <article class="solution reveal">
-            <div class="solution-num">01.</div>
-            <div>
-              <h3>Sites &amp; Landing Pages</h3>
-              <p>A gente cria uma página que apresenta você, explica o que você faz e facilita o contato. Tudo pensado para o celular, porque é lá que a maioria das pessoas vai te encontrar.</p>
-            </div>
-            <div>
-              <p class="solution-price">A partir de R$ 1.500<small>Valor conforme escopo e estrutura do projeto.</small></p>
-            </div>
-          </article>
-
-          <article class="solution reveal">
-            <div class="solution-num">02.</div>
-            <div>
-              <h3>Mensuração &amp; Inteligência Digital</h3>
-              <p>Quer saber quem visita o seu site e o que faz lá? A gente instala as ferramentas certas para você enxergar isso, sem precisar entender de planilha.</p>
-              <ul>
-                <li>Google Analytics 4 e Google Tag Manager</li>
-                <li>Meta Pixel e configuração de eventos e conversões</li>
-                <li>Microsoft Clarity com mapas de calor</li>
-                <li>Dashboards e relatórios</li>
-              </ul>
-            </div>
-            <div>
-              <p class="solution-price">A partir de R$ 400<small>Serviço conforme escopo.</small></p>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <span class="service-num">01</span>
+            <h3>Sites &amp; Landing Pages</h3>
+            <p>Uma página que apresenta você, explica o que você faz e facilita o contato. Pensada para o celular, porque é lá que a maioria das pessoas te encontra.</p>
+            <div class="service-foot">
+              <span class="service-price">A partir de R$ 1.500<small>Valor conforme escopo e estrutura do projeto.</small></span>
+              <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20um%20site." target="_blank" rel="noopener">Pedir orçamento</a>
             </div>
           </article>
 
-          <article class="solution reveal">
-            <div class="solution-num">03.</div>
-            <div>
-              <h3>Tráfego Pago</h3>
-              <p>Às vezes o site precisa de gente chegando. A gente monta campanhas no Google e no Instagram para levar as pessoas certas até você. O investimento é conversado de acordo com o seu objetivo.</p>
+          <article class="service-card reveal">
+            <span class="service-num">02</span>
+            <h3>Mensuração &amp; Inteligência Digital</h3>
+            <p>Quer saber quem visita o seu site e o que faz lá? A gente instala as ferramentas certas para você enxergar isso, sem precisar entender de planilha.</p>
+            <ul>
+              <li>Google Analytics 4 e Google Tag Manager</li>
+              <li>Meta Pixel e configuração de eventos e conversões</li>
+              <li>Microsoft Clarity com mapas de calor</li>
+              <li>Dashboards e relatórios</li>
+            </ul>
+            <div class="service-foot">
+              <span class="service-price">A partir de R$ 400<small>Serviço conforme escopo.</small></span>
+              <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20mensura%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir orçamento</a>
             </div>
-            <div>
-              <p class="solution-price">Orçamento sob consulta<small>Varia conforme objetivo e verba de mídia.</small></p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-num">03</span>
+            <h3>Tráfego Pago</h3>
+            <p>Às vezes o site precisa de gente chegando. A gente monta campanhas no Google e no Instagram para levar as pessoas certas até você. O investimento é conversado de acordo com o seu objetivo.</p>
+            <div class="service-foot">
+              <span class="service-price">Orçamento sob consulta<small>Varia conforme objetivo e verba de mídia.</small></span>
+              <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20tr%C3%A1fego%20pago." target="_blank" rel="noopener">Pedir orçamento</a>
             </div>
           </article>
         </div>
