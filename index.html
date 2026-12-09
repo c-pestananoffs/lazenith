@@ -945,9 +945,9 @@
   
     .extra-plus { width:auto; height:auto; border-radius:0; background:none; color:var(--accent-text); display:inline-block; font-size:30px; font-weight:500; line-height:1; flex-shrink:0; }
     /* FAIXA CURVA: nasce na borda do hero e sobe com a seção Soluções */
-    .solutions { position: relative; }
-    .curve-top { position: absolute; left: 0; top: 0; width: 100%; height: 120px; display: block; pointer-events: none; z-index: 0; }
-    .solutions > .wrap { position: relative; z-index: 1; }
+    .curve-stage { position: relative; height: 150vh; background: var(--midnight); }
+    .curve-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    .curve-svg { display: block; width: 100%; height: 100%; }
   </style>
 </head>
 <body>
@@ -1003,17 +1003,23 @@
 
     </section>
 
+    <!-- TRANSIÇÃO: faixa roxa sobe e cobre a tela antes de Soluções -->
+    <div class="curve-stage" aria-hidden="true">
+      <div class="curve-sticky">
+        <svg class="curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="lz-curve-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#6417B5" />
+              <stop offset="1" stop-color="#550CA3" />
+            </linearGradient>
+          </defs>
+          <path class="curve-path" fill="url(#lz-curve-grad)" d="M 0 0 H 100 V 0 Q 50 0 0 0 Z" />
+        </svg>
+      </div>
+    </div>
+
     <!-- 02 · SOLUÇÕES -->
     <section class="solutions section-dark" id="solucoes">
-      <svg class="curve-top" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="lz-curve-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#6417B5" />
-            <stop offset="1" stop-color="#550CA3" />
-          </linearGradient>
-        </defs>
-        <path class="curve-path" fill="url(#lz-curve-grad)" d="M 0 0 H 100 V 0 Q 50 0 0 0 Z" />
-      </svg>
       <div class="wrap">
         <div class="section-head reveal">
           <div>
@@ -1495,28 +1501,27 @@
     })();
   </script>
   <script>
-    // Faixa curva: cresce conforme a seção Soluções sobe na tela
+    // Faixa roxa: sobe de baixo, cobre a tela e depois Soluções aparece
     (function () {
-      const sec = document.getElementById('solucoes');
-      const svg = sec && sec.querySelector('.curve-top');
-      if (!svg) return;
+      const stage = document.querySelector('.curve-stage');
+      if (!stage) return;
       if (!window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        svg.remove();
+        stage.remove();
         return;
       }
       gsap.registerPlugin(ScrollTrigger);
-      const path = svg.querySelector('.curve-path');
+      const path = stage.querySelector('.curve-path');
       const shape = { y: 0, c: 0 };
       const draw = () => {
         path.setAttribute('d', `M 0 0 H 100 V ${shape.y} Q 50 ${shape.c} 0 ${shape.y} Z`);
       };
       draw();
       gsap.to(shape, {
-        y: 60,
-        c: 112,
+        y: 110,
+        c: 120,
         ease: 'none',
         onUpdate: draw,
-        scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1 }
+        scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom bottom', scrub: 1 }
       });
     })();
   </script>
