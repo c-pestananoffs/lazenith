@@ -954,7 +954,10 @@
     .extra-card.flip:focus-visible .flip-face { box-shadow: 0 0 0 2px var(--accent-text); }
     .flip-face { grid-area:1 / 1; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:16px; padding:20px; display:flex; gap:14px; align-items:flex-start; background:rgba(255,255,255,0.03); box-shadow: 0 14px 30px -18px rgba(0,0,0,.6); }
     .flip-back { transform: rotateY(180deg); background: rgba(100,23,181,0.22); align-items:center; }
-    .extra-card.flip .flip-hint { display:block; margin-top:6px; font-size:13px; color:var(--grey); }
+    .extra-card.flip .flip-face { position:relative; }
+    .extra-card.flip .flip-desc { display:block; margin-top:6px; font-size:13px; line-height:1.45; color:var(--grey); padding-right:28px; }
+    .extra-card.flip .flip-arrow { position:absolute; right:18px; bottom:16px; font-size:14px; color:var(--accent-text); transition: transform .25s ease; }
+    .extra-card.flip:hover .flip-arrow { transform: translateX(3px); }
     .extra-card.flip .flip-price { display:block; margin-top:4px; font-size:22px; color:var(--offwhite); font-weight:500; }
     .extra-card.flip .flip-back h4 { margin-bottom:0; }
     @media (prefers-reduced-motion: reduce) { .extra-card.flip { animation:none; } .extra-card.flip .flip-inner { transition:none; } }
@@ -1092,9 +1095,9 @@
         <div class="section-head reveal">
           <div>
             <span class="eyebrow">Soluções</span>
-            <h2 class="title">Por onde a gente <em>pode começar?</em></h2>
+            <h2 class="title">Por onde <em>podemos começar?</em></h2>
           </div>
-          <p class="lead">Cada serviço cuida de uma parte da sua presença digital. Você escolhe por onde quer começar e, se fizer sentido, vai somando depois.</p>
+          <p class="lead">Cada serviço atende a uma necessidade específica da estrutura digital do seu negócio. Você pode começar pelo que faz mais sentido para seus objetivos e ampliar essa estrutura conforme suas necessidades evoluem.</p>
         </div>
 
         <div class="service-grid">
@@ -1104,7 +1107,7 @@
             <p>Uma página que apresenta você, explica o que você faz e facilita o contato. Pensada para o celular, porque é lá que a maioria das pessoas te encontra.</p>
             <ul><li>Criação de páginas e seções</li><li>Otimização de layouts para celular</li><li>Integração de formulários</li></ul>
             <div class="service-foot">
-              <span class="service-price">A partir de R$ 1.500<small>Valor conforme escopo e estrutura do projeto.</small></span>
+              <span class="service-price">A partir de R$ 1.200<small>Valor conforme escopo e estrutura do projeto.</small></span>
               <a class="service-btn primary" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20um%20site." target="_blank" rel="noopener">Pedir orçamento</a>
             </div>
           </article>
@@ -1114,7 +1117,7 @@
             <p>Quer saber quem visita o seu site e o que faz lá? A gente instala as ferramentas certas para você enxergar isso.</p>
             <ul><li>Google Analytics 4 e Tag Manager</li><li>Meta Pixel e eventos de conversão</li><li>Microsoft Clarity com mapas de calor</li><li>Dashboards e relatórios</li></ul>
             <div class="service-foot">
-              <span class="service-price">A partir de R$ 400<small>Serviço conforme escopo.</small></span>
+              <span class="service-price">A partir de R$ 350<small>Serviço conforme escopo.</small></span>
               <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20mensura%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir orçamento</a>
             </div>
           </article>
@@ -1132,12 +1135,12 @@
 
         <div class="extras-head reveal"><h3>Complemente seu projeto</h3><p>Estes são serviços de apoio. Se algum fizer sentido, a gente calcula junto.</p></div>
         <div class="extras-grid reveal">
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>SEO Local</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>SEO Local</h4><span class="flip-price">R$ 500</span></div></div></div></div>
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Perfil da Empresa no Google</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>Perfil da Empresa no Google</h4><span class="flip-price">R$ 350</span></div></div></div></div>
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Conformidade LGPD</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>Conformidade LGPD</h4><span class="flip-price">R$ 400</span></div></div></div></div>
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Site bilíngue PT/EN</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>Site bilíngue PT/EN</h4><span class="flip-price">R$ 500</span></div></div></div></div>
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Dashboard de métricas</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>Dashboard de métricas</h4><span class="flip-price">R$ 400</span></div></div></div></div>
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Relatório mensal</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>Relatório mensal</h4><span class="flip-price">A partir de R$ 250/mês</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>SEO Local</h4><span class="flip-desc">Apareça nas buscas de quem procura seu serviço na sua região.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>SEO Local</h4><span class="flip-price">R$ 300</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Perfil da Empresa no Google</h4><span class="flip-desc">Sua empresa aparece no Google Maps, com fotos, horário e contato.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>Perfil da Empresa no Google</h4><span class="flip-price">R$ 150</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Conformidade LGPD</h4><span class="flip-desc">Site adequado à lei de proteção de dados, com aviso de cookies e política de privacidade.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>Conformidade LGPD</h4><span class="flip-price">R$ 250</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Site bilíngue PT/EN</h4><span class="flip-desc">Seu site também em inglês, para atender clientes de fora.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>Site bilíngue PT/EN</h4><span class="flip-price">R$ 400</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Dashboard de métricas</h4><span class="flip-desc">Painel simples para acompanhar visitas e contatos do site.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>Dashboard de métricas</h4><span class="flip-price">R$ 350</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Relatório mensal</h4><span class="flip-desc">Resumo do que aconteceu no site no mês e o que dá para melhorar.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>Relatório mensal</h4><span class="flip-price">A partir de R$ 250/mês</span></div></div></div></div>
         </div>
       </div>
     </section>
