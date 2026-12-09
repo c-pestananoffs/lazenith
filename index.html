@@ -962,6 +962,19 @@
     .curve-stage { position: relative; height: 150vh; background: var(--midnight); }
     .curve-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
     .curve-svg { display: block; width: 100%; height: 100%; }
+    .showcase { position:relative; height:100vh; height:100svh; overflow:hidden; background:var(--midnight); color:var(--offwhite); }
+    .showcase-stage { position:absolute; inset:0; perspective:1200px; transform-style:preserve-3d; }
+    .s-card { position:absolute; left:50%; top:50%; width:clamp(200px,26vw,360px); aspect-ratio:4/3; border-radius:16px; background:linear-gradient(160deg,#1c2a44,#18223a); border:1px solid rgba(100,23,181,.45); box-shadow:0 30px 60px -30px rgba(0,0,0,.7); display:flex; flex-direction:column; justify-content:flex-end; padding:18px; color:var(--grey); font-size:13px; will-change:transform,opacity; }
+    .s-card strong { color:var(--offwhite); font-weight:500; font-size:15px; margin-bottom:4px; }
+    .showcase-line { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); margin:0; text-align:center; font-family:var(--serif); font-size:clamp(28px,4vw,52px); opacity:0; pointer-events:none; }
+    .showcase-offer { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; opacity:0; }
+    .showcase-offer .offer-card { max-width:1000px; width:100%; }
+    .showcase-offer .offer-note { text-align:center; margin-left:auto; margin-right:auto; }
+    .showcase.static-mode { height:auto; overflow:visible; padding:var(--section) 0; }
+    .showcase.static-mode .showcase-stage { position:static; }
+    .showcase.static-mode .s-card, .showcase.static-mode .showcase-line { display:none; }
+    .showcase.static-mode .showcase-offer { position:static; opacity:1; padding:0; }
+    @media (max-width: 760px) { .s-card { width:54vw; } }
     .solutions .wrap {
       --p: 125%;
       -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--p) - 25%), transparent var(--p));
@@ -1094,27 +1107,42 @@
     </section>
 
     <!-- 03 · PORTFÓLIO -->
-    <section class="portfolio" id="projetos">
-      <div class="wrap">
-        <span class="eyebrow reveal">Projetos</span>
-        <h2 class="title reveal">Um exemplo de como isso <em>funciona na prática.</em></h2>
-        <p class="lead reveal">Esse é o site do Daniel Noffs, personal trainer que precisava apresentar melhor o próprio trabalho.</p>
-
-        <article class="case reveal">
-          <div class="case-media">
+    <!-- 03 · PROJETOS (cards que entram conforme a rolagem, depois a oferta) -->
+    <section class="showcase" id="projetos">
+      <div class="showcase-stage">
+          <div class="s-card" data-i="0"><strong>LP fictícia 1</strong><span>Inserir imagem depois · Consultoria</span></div>
+          <div class="s-card" data-i="1"><strong>LP fictícia 2</strong><span>Inserir imagem depois · Personal trainer</span></div>
+          <div class="s-card" data-i="2"><strong>LP fictícia 3</strong><span>Inserir imagem depois · Nutrição</span></div>
+          <div class="s-card" data-i="3"><strong>LP fictícia 4</strong><span>Inserir imagem depois · Fotografia</span></div>
+          <div class="s-card" data-i="4"><strong>LP fictícia 5</strong><span>Inserir imagem depois · Manicure</span></div>
+          <div class="s-card" data-i="5"><strong>LP fictícia 6</strong><span>Inserir imagem depois · Terapia</span></div>
+        <p class="showcase-line">Cada tela dessas pode ser a sua.</p>
+        <div class="showcase-offer">
+          <div class="offer-card">
+          <div>
+            <div class="offer-kicker">LaZenith Studio · Condição especial</div>
+            <div class="offer-price"><small>R$</small>500,00</div>
+            <span class="offer-badge">Oferta de lançamento · até 31/12/2026</span>
+            <h2 class="offer-title">Quer dar o <em>primeiro passo?</em></h2>
+            <p class="offer-text">Você leva uma landing page profissional com a mensuração já instalada, para acompanhar os resultados desde o primeiro dia. É uma forma de começar sem pagar caro por algo que ainda não sabe se vai dar certo.</p>
+            <ul class="offer-list">
+              <li><i class="fas fa-check"></i>Desenvolvimento de landing page responsiva.</li>
+              <li><i class="fas fa-check"></i>Configuração do Google Analytics 4.</li>
+              <li><i class="fas fa-check"></i>Configuração do Meta Pixel.</li>
+              <li><i class="fas fa-check"></i>Configuração de eventos de mensuração.</li>
+              <li><i class="fas fa-check"></i>Microsoft Clarity com mapas de calor.</li>
+            </ul>
+            <a href="#contato" class="btn btn-lime" data-open-contact>Quero minha landing page</a>
           </div>
 
-          <div class="case-info">
-            <span class="tag">Projeto publicado</span>
-            <h3>Daniel Noffs</h3>
-            <div class="role">Personal Trainer</div>
-            <p>Aqui a gente apresentou os serviços e os planos, e deixou o caminho até o contato bem simples. A mensuração também está instalada, para acompanhar o que acontece no site.</p>
-            <p class="case-tags">Website · UX/UI Design · Desenvolvimento · Mensuração</p>
-            <a class="case-link" href="https://danielnoffs.com.br/" target="_blank" rel="noopener">Conhecer projeto <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </article>
-
-        <p class="portfolio-closing reveal">Todo projeto começa com uma conversa. Que tal a próxima ser a sua?</p>
+          <aside class="offer-side">
+            <h3>Por que este valor?</h3>
+            <p>Estou abrindo com um preço de lançamento para conquistar os primeiros clientes. Depois, a landing page parte de R$ 1.500.</p>
+            <p class="regular">O preço comercial das landing pages começa em R$ 1.500.</p>
+          </aside>
+        </div>
+          <p class="offer-note">Domínio contratado separadamente, a partir de R$ 40, conforme extensão e período de registro escolhido. Hospedagem e outros custos externos, quando necessários, são apresentados separadamente.</p>
+        </div>
       </div>
     </section>
 
@@ -1138,36 +1166,6 @@
     </section>
 
     <!-- 05 · OFERTA DE LANÇAMENTO -->
-    <section class="offer section-dark" id="oferta">
-      <div class="wrap">
-        <div class="offer-card reveal">
-          <div>
-            <div class="offer-kicker">LaZenith Studio · Condição especial</div>
-            <div class="offer-price"><small>R$</small>500,00</div>
-            <span class="offer-badge">Oferta de lançamento · até 31/12/2026</span>
-            <h2 class="offer-title">Quer dar o <em>primeiro passo?</em></h2>
-            <p class="offer-text">Você leva uma landing page profissional com a mensuração já instalada, para acompanhar os resultados desde o primeiro dia. É uma forma de começar sem pagar caro por algo que ainda não sabe se vai dar certo.</p>
-            <ul class="offer-list">
-              <li><i class="fas fa-check"></i>Desenvolvimento de landing page responsiva.</li>
-              <li><i class="fas fa-check"></i>Configuração do Google Analytics 4.</li>
-              <li><i class="fas fa-check"></i>Configuração do Meta Pixel.</li>
-              <li><i class="fas fa-check"></i>Configuração de eventos de mensuração.</li>
-              <li><i class="fas fa-check"></i>Microsoft Clarity com mapas de calor.</li>
-            </ul>
-            <a href="#contato" class="btn btn-lime" data-open-contact>Quero minha landing page</a>
-          </div>
-
-          <aside class="offer-side">
-            <h3>Por que este valor?</h3>
-            <p>Estou abrindo com um preço de lançamento para conquistar os primeiros clientes. Depois, a landing page parte de R$ 1.500.</p>
-            <p class="regular">O preço comercial das landing pages começa em R$ 1.500.</p>
-          </aside>
-        </div>
-
-        <p class="offer-note">Domínio contratado separadamente, a partir de R$ 40, conforme extensão e período de registro escolhido. Hospedagem e outros custos externos, quando necessários, são apresentados separadamente.</p>
-      </div>
-    </section>
-
     <!-- 06 · COMO FUNCIONA -->
     <section class="process" id="como-funciona">
       <div class="wrap">
@@ -1567,6 +1565,38 @@
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
       });
+    })();
+  </script>
+  <script>
+    // Projetos: cards entram um a um conforme a rolagem, depois a oferta aparece no mesmo lugar
+    (function () {
+      const sec = document.getElementById('projetos');
+      if (!sec) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!window.gsap || !window.ScrollTrigger || reduce) { sec.classList.add('static-mode'); return; }
+      gsap.registerPlugin(ScrollTrigger);
+      const cards = gsap.utils.toArray('.s-card', sec);
+      const line = sec.querySelector('.showcase-line');
+      const offer = sec.querySelector('.showcase-offer');
+      const fromX = ['-70vw','70vw','-60vw','60vw','-80vw','80vw'];
+      const fromY = ['-40vh','-40vh','40vh','40vh','0vh','0vh'];
+      const toX   = ['-1.5vw','1vw','-0.5vw','1.5vw','-1vw','0.5vw'];
+      const toY   = ['-1vh','0.5vh','-0.5vh','1vh','0vh','-1.5vh'];
+      const toR   = [-4, 3, -2, 5, -3, 2];
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: sec, start: 'top top', end: '+=350%', pin: true, scrub: 1, anticipatePin: 1 }
+      });
+      cards.forEach((c, i) => {
+        tl.fromTo(c,
+          { xPercent: -50, yPercent: -50, x: fromX[i], y: fromY[i], scale: 0.5, rotationX: -60, rotationY: i % 2 ? 40 : -40, z: -600, opacity: 0 },
+          { x: toX[i], y: toY[i], rotation: toR[i], scale: 1, rotationX: 0, rotationY: 0, z: i * 2, opacity: 1, duration: 1, ease: 'power2.out' },
+          i * 0.7);
+      });
+      tl.to({}, { duration: 1.2 });
+      tl.to(cards, { scale: 0.6, opacity: 0, duration: 1.2, stagger: 0.06, ease: 'power1.in' });
+      tl.to(line, { opacity: 1, duration: 0.8 });
+      tl.to(line, { opacity: 0, duration: 0.6 });
+      tl.fromTo(offer, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1.2, ease: 'power2.out' }, '<');
     })();
   </script>
   <script src="/lz-analytics.js" defer></script>
