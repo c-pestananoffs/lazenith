@@ -496,23 +496,20 @@
     .process { padding: var(--section) 0; }
     .process-head { text-align: center; margin: 0 auto clamp(56px, 7vw, 88px); max-width: 720px; }
     .process-head .title { margin-bottom: 0; }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line-light); }
-    .step { padding: 36px 28px 0 0; position: relative; }
-    .step + .step { padding-left: 28px; border-left: 1px solid var(--line-light); }
-    .step-num { font-family: var(--serif); font-style: italic; font-size: 52px; line-height: 1; margin-bottom: 22px; }
-    .step h3 { font-weight: 600; font-size: 17px; margin-bottom: 10px; letter-spacing: 0.01em; }
-    .step p { font-size: 15px; opacity: 0.78; }
-    .step::before {
-      content: "";
-      position: absolute;
-      top: -5px;
-      left: 0;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--midnight);
-    }
-    .step + .step::before { left: 28px; }
+    .process-head { text-align: left; margin: 0 0 clamp(48px, 6vw, 72px); max-width: none; }
+    .process-timeline { position: relative; height: 64px; margin: 0 0 6px; }
+    .process-timeline svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .process-timeline .tl-line { fill: none; stroke: #6417B5; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .process-timeline .tl-arc { fill: none; stroke: rgba(179,157,240,.75); stroke-width: 1.5; stroke-dasharray: 5 6; vector-effect: non-scaling-stroke; }
+    .tl-dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #6417B5; box-shadow: 0 0 0 4px rgba(100,23,181,.25), 0 0 18px rgba(100,23,181,.9); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .step { position: relative; margin: 0 11px; padding: 26px 24px 24px; border-radius: 20px; display: flex; flex-direction: column; background: linear-gradient(160deg, rgba(40,28,70,.55), rgba(18,14,32,.75)); border: 1px solid rgba(100,23,181,.45); box-shadow: 0 0 40px -18px rgba(100,23,181,.85), inset 0 1px 0 rgba(255,255,255,.04); }
+    .step-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+    .step-num { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #7B3FE4, #550CA3); color: #F4F3EE; font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1; box-shadow: 0 8px 22px -8px rgba(100,23,181,.9); }
+    .step-icon { font-size: 36px; color: #B39DF0; }
+    .step h3 { font-weight: 600; font-size: 19px; margin-bottom: 12px; letter-spacing: 0.01em; }
+    .step p { font-size: 15px; line-height: 1.6; opacity: 0.78; margin-bottom: 22px; }
+    .step-tag { margin-top: auto; align-self: flex-start; font-size: 12px; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(179,157,240,.35); color: var(--accent-text); background: rgba(100,23,181,.1); white-space: nowrap; }
 
     /* CONTATO */
     .contact { padding: var(--section) 0; border-top: 1px solid var(--line-light); }
@@ -762,11 +759,9 @@
       .editorial-grid { grid-template-columns: 1fr; }
       .offer-card { grid-template-columns: 1fr; }
       .offer-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line-dark); padding-top: 32px; }
-      .steps { grid-template-columns: 1fr 1fr; }
-      .step:nth-child(3) { padding-left: 0; border-left: 0; }
-      .step:nth-child(3)::before { left: 0; }
-      .step:nth-child(4)::before { left: 28px; }
-      .step:nth-child(n+3) { margin-top: 36px; border-top: 1px solid var(--line-light); }
+      .steps { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+      .process-timeline { display: none; }
+      .step { margin: 0; }
       .contact-grid { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr 1fr; }
     }
@@ -786,11 +781,8 @@
       .case-media { min-height: 0; flex-direction: column; align-items: center; }
       .mock-mobile { position: relative; right: auto; bottom: auto; margin-top: 18px; width: 40%; }
       .offer-card { padding: 32px 24px; }
-      .steps { grid-template-columns: 1fr; }
-      .step, .step + .step { padding: 28px 0 0 0; border-left: 0; }
-      .step + .step::before, .step::before { left: 0; }
-      .step:nth-child(n+3) { margin-top: 0; border-top: 0; }
-      .step + .step { border-top: 0; }
+      .steps { grid-template-columns: 1fr; row-gap: 18px; }
+      .step { margin: 0; }
       .contact-form { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; }
       .btn-submit { width: 100%; justify-content: center; }
@@ -1200,26 +1192,54 @@
           <h2 class="title">Como a gente trabalha, <em>do começo ao ar.</em></h2>
         </div>
 
+        <div class="process-timeline" aria-hidden="true">
+          <svg viewBox="0 0 100 56" preserveAspectRatio="none">
+            <path class="tl-arc" d="M12.5 28 Q25 4 37.5 28"/>
+            <path class="tl-line" d="M37.5 28 L62.5 28"/>
+            <path class="tl-arc" d="M62.5 28 Q75 4 87.5 28"/>
+          </svg>
+          <span class="tl-dot" style="left:12.5%"></span>
+          <span class="tl-dot" style="left:37.5%"></span>
+          <span class="tl-dot" style="left:62.5%"></span>
+          <span class="tl-dot" style="left:87.5%"></span>
+        </div>
+
         <div class="steps">
           <div class="step reveal">
-            <div class="step-num">01</div>
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <i class="fa-solid fa-comments step-icon" aria-hidden="true"></i>
+            </div>
             <h3>Entendimento</h3>
             <p>Primeiro a gente conversa para entender o que você faz, quem são seus clientes e o que espera do site.</p>
+            <span class="step-tag">01 • Briefing &amp; Alinhamento</span>
           </div>
           <div class="step reveal">
-            <div class="step-num">02</div>
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <i class="fa-solid fa-sitemap step-icon" aria-hidden="true"></i>
+            </div>
             <h3>Planejamento</h3>
             <p>Com isso, desenhamos a estrutura, a estratégia e o visual que combinam com o seu jeito de trabalhar.</p>
+            <span class="step-tag">02 • Estrutura &amp; UX</span>
           </div>
           <div class="step reveal">
-            <div class="step-num">03</div>
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <i class="fa-solid fa-laptop-code step-icon" aria-hidden="true"></i>
+            </div>
             <h3>Desenvolvimento</h3>
             <p>Aí é a mão na massa. A página ganha forma e você acompanha cada etapa, podendo opinar no caminho.</p>
+            <span class="step-tag">03 • Código &amp; Interface</span>
           </div>
           <div class="step reveal">
-            <div class="step-num">04</div>
+            <div class="step-top">
+              <span class="step-num">04</span>
+              <i class="fa-solid fa-rocket step-icon" aria-hidden="true"></i>
+            </div>
             <h3>Publicação</h3>
             <p>No fim, deixamos tudo configurado, publicamos e te explicamos os próximos passos.</p>
+            <span class="step-tag">04 • Lançamento &amp; No Ar</span>
           </div>
         </div>
       </div>
