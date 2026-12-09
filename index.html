@@ -967,7 +967,7 @@
     .curve-svg { display: block; width: 100%; height: 100%; }
     .showcase { position:relative; height:100vh; height:100svh; overflow:hidden; background:var(--midnight); color:var(--offwhite); }
     .showcase-stage { position:absolute; inset:0; perspective:1200px; transform-style:preserve-3d; }
-    .s-card { position:absolute; left:50%; top:50%; width:clamp(200px,26vw,360px); aspect-ratio:4/3; border-radius:16px; background:linear-gradient(160deg,#1c2a44,#18223a); border:1px solid rgba(100,23,181,.45); box-shadow:0 30px 60px -30px rgba(0,0,0,.7); display:flex; flex-direction:column; justify-content:flex-end; padding:18px; color:var(--grey); font-size:13px; will-change:transform,opacity; }
+    .s-card { position:absolute; left:50%; top:50%; width:clamp(260px,32vw,480px); aspect-ratio:4/3; border-radius:16px; background:linear-gradient(160deg,#1c2a44,#18223a); border:1px solid rgba(100,23,181,.45); box-shadow:0 30px 60px -30px rgba(0,0,0,.7); display:flex; flex-direction:column; justify-content:flex-end; padding:18px; color:var(--grey); font-size:13px; will-change:transform,opacity; }
     .s-card strong { color:var(--offwhite); font-weight:500; font-size:15px; margin-bottom:4px; }
     .showcase-line { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); margin:0; text-align:center; font-family:var(--serif); font-size:clamp(28px,4vw,52px); opacity:0; pointer-events:none; }
     .showcase-offer { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; opacity:0; }
@@ -1013,13 +1013,15 @@
     .showcase.static-mode .showcase-stage { position:static; }
     .showcase.static-mode .s-card, .showcase.static-mode .showcase-line { display:none; }
     .showcase.static-mode .showcase-offer { position:static; opacity:1; padding:0; }
-    @media (max-width: 760px) { .s-card { width:54vw; } }
+    @media (max-width: 760px) { .s-card { width:46vw; min-width:160px; padding:14px; } .s-card strong { font-size:13px; } .s-card { font-size:12px; } }
     .solutions .wrap {
       --p: 125%;
       -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--p) - 25%), transparent var(--p));
       mask-image: linear-gradient(to bottom, #000 calc(var(--p) - 25%), transparent var(--p));
     }
-  </style>
+      /* Fundo da sessão dos cards animados (back_cards.jpeg) */
+    .showcase { background: var(--midnight) url('img/back_cards.jpeg') center / cover no-repeat; }
+</style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -1155,7 +1157,7 @@
           <div class="s-card" data-i="3"><strong>LP fictícia 4</strong><span>Inserir imagem depois · Fotografia</span></div>
           <div class="s-card" data-i="4"><strong>LP fictícia 5</strong><span>Inserir imagem depois · Manicure</span></div>
           <div class="s-card" data-i="5"><strong>LP fictícia 6</strong><span>Inserir imagem depois · Terapia</span></div>
-        <p class="showcase-line">Cada tela dessas pode ser a sua.</p>
+        <p class="showcase-line">Seu próximo site começa aqui.</p>
         <div class="showcase-offer">
           <div class="offer-card">
             <div class="offer-top">
