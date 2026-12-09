@@ -293,13 +293,14 @@
       padding: 15px 34px;
       border-radius: 999px;
       background: var(--lime);
-      color: var(--midnight);
+      color: #F4F3EE;
       font-size: 15px;
       font-weight: 500;
       transition: background .25s ease, transform .25s ease;
     }
-    .slide-link:hover { background: #e3f78f; transform: translateY(-2px); }
-    .slide-seal { margin-top: 16px; font-size: 13px; color: var(--grey); }
+    .slide-link:hover { background: #7B3FE4; color: #F4F3EE; transform: translateY(-2px); }
+    .slide-cta { display: inline-flex; flex-direction: column; align-items: center; }
+    .slide-seal { margin-top: 14px; font-size: 12px; color: var(--grey); text-align: center; }
 
     .carousel-arrow {
       position: absolute;
@@ -822,7 +823,7 @@
       .slide-content { margin: 0; max-width: none; padding-bottom: 0; padding-top: 28px; }
       .slide h1, .slide h2 { font-size: clamp(28px, 7.4vw, 36px); margin-bottom: 16px; }
       .slide-link { width: 100%; min-width: 0; }
-      .slide-seal { text-align: left; }
+      .slide-seal { text-align: center; }
     }
 
     /* LAYOUT DO TOPO: imagem ocupa a tela toda, logo à esquerda e menu à direita */
@@ -975,8 +976,10 @@
           <span class="slide-badge"><i class="fas fa-chart-line"></i> Landing page + analytics</span>
           <h1>Sua empresa no digital <em>por R$ 500</em></h1>
           <p class="slide-sub">Landing page profissional + mapa de calor para entender quem visita seu site. Só até 31/12.</p>
-          <a href="#contato" class="slide-link" data-open-contact>Quero minha landing page</a>
-          <p class="slide-seal">Oferta de lançamento · até 31/12/2026</p>
+          <div class="slide-cta">
+            <a href="#contato" class="slide-link" data-open-contact>Quero minha landing page</a>
+            <p class="slide-seal">Oferta de lançamento · até 31/12/2026</p>
+          </div>
         </div>
       </div>
 
