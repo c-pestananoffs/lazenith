@@ -946,7 +946,8 @@
     .extra-plus { width:auto; height:auto; border-radius:0; background:none; color:var(--accent-text); display:inline-block; font-size:30px; font-weight:500; line-height:1; flex-shrink:0; }
     /* FAIXA CURVA: nasce na borda do hero e sobe com a seção Soluções */
     .solutions { position: relative; }
-    .curve-top { position: absolute; left: 0; top: -120px; width: 100%; height: 120px; display: block; pointer-events: none; }
+    .curve-top { position: absolute; left: 0; top: 0; width: 100%; height: 120px; display: block; pointer-events: none; z-index: 0; }
+    .solutions > .wrap { position: relative; z-index: 1; }
   </style>
 </head>
 <body>
@@ -1011,7 +1012,7 @@
             <stop offset="1" stop-color="#550CA3" />
           </linearGradient>
         </defs>
-        <path class="curve-path" fill="url(#lz-curve-grad)" d="M 0 100 V 100 Q 50 100 100 100 V 100 z" />
+        <path class="curve-path" fill="url(#lz-curve-grad)" d="M 0 0 H 100 V 0 Q 50 0 0 0 Z" />
       </svg>
       <div class="wrap">
         <div class="section-head reveal">
@@ -1505,14 +1506,14 @@
       }
       gsap.registerPlugin(ScrollTrigger);
       const path = svg.querySelector('.curve-path');
-      const shape = { y: 100, c: 100 };
+      const shape = { y: 0, c: 0 };
       const draw = () => {
-        path.setAttribute('d', `M 0 100 V ${shape.y} Q 50 ${shape.c} 100 ${shape.y} V 100 z`);
+        path.setAttribute('d', `M 0 0 H 100 V ${shape.y} Q 50 ${shape.c} 0 ${shape.y} Z`);
       };
       draw();
       gsap.to(shape, {
-        y: 28,
-        c: -18,
+        y: 60,
+        c: 112,
         ease: 'none',
         onUpdate: draw,
         scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1 }
