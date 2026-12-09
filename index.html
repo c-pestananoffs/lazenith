@@ -244,9 +244,13 @@
     .slide.active { opacity: 1; visibility: visible; }
     .slide-media {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 40%;
       background: url('img/hero.webp') 72% center / cover no-repeat;
-      transform: scale(1.03);
+      transform: none;
+      background-color: var(--midnight);
     }
     .slide-video {
       position: absolute;
@@ -259,7 +263,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(16, 25, 37, 0.94) 0%, rgba(16, 25, 37, 0.78) 36%, rgba(16, 25, 37, 0.08) 72%, rgba(16, 25, 37, 0) 100%);
+      background: linear-gradient(90deg, rgba(16, 25, 37, 1) 0%, rgba(16, 25, 37, 0.6) 20%, rgba(16, 25, 37, 0) 45%);
     }
     .slide-content {
       position: relative;
