@@ -969,6 +969,39 @@
     .showcase-line { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); margin:0; text-align:center; font-family:var(--serif); font-size:clamp(28px,4vw,52px); opacity:0; pointer-events:none; }
     .showcase-offer { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; opacity:0; }
     .showcase-offer .offer-card { max-width:1000px; width:100%; }
+    .showcase-offer { overflow:auto; }
+    .showcase-offer .offer-card { background: linear-gradient(160deg, rgba(24,34,58,.92), rgba(16,25,37,.96)); border:1px solid rgba(100,23,181,.55); box-shadow: 0 0 60px -18px rgba(100,23,181,.7); padding:36px 40px; border-radius:22px; display:block; }
+    .offer-top { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; padding-bottom:24px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .offer-old { color:var(--grey); font-size:18px; }
+    .offer-old s { text-decoration-thickness:2px; }
+    .showcase-offer .offer-price { font-size:clamp(64px,8vw,104px); line-height:1; font-weight:600; background: linear-gradient(180deg,#f3e9ff 0%,#b39df0 60%,#6417b5 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter: drop-shadow(0 0 22px rgba(100,23,181,.6)); margin-top:6px; }
+    .showcase-offer .offer-price small { font-size:.4em; vertical-align:top; margin-right:6px; }
+    .showcase-offer .offer-badge { border:1px solid rgba(179,157,240,.6); color:var(--accent-text); border-radius:999px; padding:8px 16px; font-size:13px; background:rgba(100,23,181,.12); white-space:nowrap; }
+    .offer-body { display:grid; grid-template-columns: 1.2fr 1fr; gap:36px; padding-top:28px; }
+    .showcase-offer .offer-title { font-size:clamp(28px,3vw,40px); }
+    .showcase-offer .offer-text { font-size:15px; color:var(--grey); }
+    .showcase-offer .offer-cta { margin-top:18px; }
+    .offer-micro { font-size:13px; color:var(--grey); margin-top:14px; }
+    .showcase-offer .offer-side { background: rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:24px; }
+    .offer-tag { display:inline-block; font-size:12px; color:var(--grey); border:1px solid rgba(255,255,255,.15); border-radius:999px; padding:4px 10px; margin-bottom:12px; }
+    .showcase-offer .offer-side h3 { font-size:20px; margin-bottom:10px; }
+    .showcase-offer .offer-side p { font-size:14px; }
+    .showcase-offer .offer-note { display:none; }
+    @media (max-width: 760px) { .offer-body { grid-template-columns:1fr; } .showcase-offer .offer-card { padding:26px 22px; } }
+    .showcase-offer .offer-card { padding:clamp(18px,3vh,28px) clamp(22px,3vw,36px); }
+    .offer-top { padding-bottom:clamp(12px,2vh,20px); }
+    .offer-body { padding-top:clamp(14px,2.5vh,24px); gap:clamp(20px,3vw,32px); }
+    .showcase-offer .offer-price { font-size:clamp(48px,7.5vh,88px); }
+    .showcase-offer .offer-title { font-size:clamp(24px,3.6vh,36px); margin-bottom:8px; }
+    .showcase-offer .offer-text { font-size:14px; line-height:1.5; margin-bottom:0; }
+    .showcase-offer .offer-list { margin-top:12px; }
+    .showcase-offer .offer-list li { margin-bottom:6px; font-size:14px; }
+    .showcase-offer .offer-cta { margin-top:clamp(10px,2vh,18px); padding:12px 26px; }
+    .offer-micro { margin-top:10px; font-size:12px; }
+    .showcase-offer .offer-side { padding:clamp(16px,2.5vh,22px); }
+    .showcase-offer .offer-side p { font-size:13px; margin-bottom:8px; }
+    .showcase-offer .offer-side h3 { font-size:clamp(17px,2.4vh,20px); }
+    @media (max-height: 760px) { .showcase-offer .offer-side p.regular { display:none; } }
     .showcase-offer .offer-note { text-align:center; margin-left:auto; margin-right:auto; }
     .showcase.static-mode { height:auto; overflow:visible; padding:var(--section) 0; }
     .showcase.static-mode .showcase-stage { position:static; }
@@ -1119,29 +1152,36 @@
         <p class="showcase-line">Cada tela dessas pode ser a sua.</p>
         <div class="showcase-offer">
           <div class="offer-card">
-          <div>
-            <div class="offer-kicker">LaZenith Studio · Condição especial</div>
-            <div class="offer-price"><small>R$</small>500,00</div>
-            <span class="offer-badge">Oferta de lançamento · até 31/12/2026</span>
-            <h2 class="offer-title">Quer dar o <em>primeiro passo?</em></h2>
-            <p class="offer-text">Você leva uma landing page profissional com a mensuração já instalada, para acompanhar os resultados desde o primeiro dia. É uma forma de começar sem pagar caro por algo que ainda não sabe se vai dar certo.</p>
-            <ul class="offer-list">
-              <li><i class="fas fa-check"></i>Desenvolvimento de landing page responsiva.</li>
-              <li><i class="fas fa-check"></i>Configuração do Google Analytics 4.</li>
-              <li><i class="fas fa-check"></i>Configuração do Meta Pixel.</li>
-              <li><i class="fas fa-check"></i>Configuração de eventos de mensuração.</li>
-              <li><i class="fas fa-check"></i>Microsoft Clarity com mapas de calor.</li>
-            </ul>
-            <a href="#contato" class="btn btn-lime" data-open-contact>Quero minha landing page</a>
+            <div class="offer-top">
+              <div>
+                <div class="offer-old">De <s>R$ 1.500,00</s></div>
+                <div class="offer-price"><small>R$</small>500,00</div>
+              </div>
+              <span class="offer-badge">&#10024; Oferta de lançamento · até 31/12/2026</span>
+            </div>
+            <div class="offer-body">
+              <div>
+                <h2 class="offer-title">Quer dar o <em>primeiro passo?</em></h2>
+                <p class="offer-text">Você leva uma landing page profissional com a mensuração já instalada, para acompanhar os resultados desde o primeiro dia. É uma forma de começar sem pagar caro por algo que ainda não sabe se vai dar certo.</p>
+                <ul class="offer-list">
+                  <li><i class="fas fa-check"></i>Desenvolvimento de landing page responsiva.</li>
+                  <li><i class="fas fa-check"></i>Configuração do Google Analytics 4.</li>
+                  <li><i class="fas fa-check"></i>Configuração do Meta Pixel.</li>
+                  <li><i class="fas fa-check"></i>Configuração de eventos de mensuração.</li>
+                  <li><i class="fas fa-check"></i>Microsoft Clarity com mapas de calor.</li>
+                </ul>
+                <a href="#contato" class="btn btn-lime offer-cta" data-open-contact>Quero minha landing page &rarr;</a>
+                <p class="offer-micro">Sem mensalidades &bull; Entrega rápida &bull; Fale direto comigo</p>
+              </div>
+              <aside class="offer-side">
+                <span class="offer-tag">Pergunta frequente</span>
+                <h3>Por que este valor?</h3>
+                <p>Estou abrindo com um preço de lançamento para conquistar os primeiros clientes. Depois, a landing page parte de R$ 1.500.</p>
+                <p class="regular">O preço comercial das landing pages começa em R$ 1.500.</p>
+                <p class="regular">*Domínio pago à parte, a partir de R$ 40,00/ano.</p>
+              </aside>
+            </div>
           </div>
-
-          <aside class="offer-side">
-            <h3>Por que este valor?</h3>
-            <p>Estou abrindo com um preço de lançamento para conquistar os primeiros clientes. Depois, a landing page parte de R$ 1.500.</p>
-            <p class="regular">O preço comercial das landing pages começa em R$ 1.500.</p>
-          </aside>
-        </div>
-          <p class="offer-note">Domínio contratado separadamente, a partir de R$ 40, conforme extensão e período de registro escolhido. Hospedagem e outros custos externos, quando necessários, são apresentados separadamente.</p>
         </div>
       </div>
     </section>
