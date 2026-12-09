@@ -644,13 +644,18 @@
 
     /* RODAPÉ */
     footer { background: var(--midnight); color: var(--offwhite); padding: 72px 0 36px; }
-    .footer-top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line-dark); }
+    .footer-top { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line-dark); }
     .footer-brand img { height: 44px; width: auto; margin-bottom: 22px; }
     .footer-brand p { font-family: var(--serif); font-size: 20px; font-style: italic; opacity: 0.85; max-width: 26ch; }
     footer h4 { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); font-weight: 500; margin-bottom: 18px; }
     footer ul { list-style: none; display: grid; gap: 10px; font-size: 15px; }
     footer ul a { opacity: 0.85; }
     footer ul a:hover { color: var(--accent-text); }
+    .footer-contact h4 { color: var(--accent-text); font-size: 13px; }
+    .footer-contact p { font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.35; opacity: 0.9; margin: 0 0 24px; max-width: 26ch; }
+    .footer-icons { display: flex; gap: 14px; }
+    .footer-icons a, .footer-icons button { width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(179,157,240,.5); background: rgba(100,23,181,.14); color: var(--accent-text); display: grid; place-items: center; font-size: 22px; text-decoration: none; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease; }
+    .footer-icons a:hover, .footer-icons button:hover { background: var(--accent-text); color: var(--midnight); border-color: var(--accent-text); transform: translateY(-2px); }
     .footer-bottom {
       display: flex;
       flex-wrap: wrap;
@@ -1255,7 +1260,6 @@
 
           <div class="contact-icons">
             <a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            <a href="https://www.instagram.com/lazenith.studio/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
             <button type="button" class="contact-icon-btn" id="open-contact" aria-haspopup="dialog" aria-controls="contact-modal" aria-label="Abrir formulário de contato" title="Formulário de contato"><i class="fas fa-comment-dots"></i></button>
           </div>
 
@@ -1323,16 +1327,6 @@
           <p>LaZenith Studio · Design, tecnologia e soluções digitais.</p>
         </div>
 
-        <nav>
-          <h4>Navegação</h4>
-          <ul>
-            <li><a href="#inicio">Início</a></li>
-            <li><a href="#solucoes">Soluções</a></li>
-            <li><a href="#projetos">Projetos</a></li>
-            <li><a href="#como-funciona">Como funciona</a></li>
-            <li><a href="#contato">Contato</a></li>
-          </ul>
-        </nav>
 
         <div>
           <h4>Serviços</h4>
@@ -1343,12 +1337,13 @@
           </ul>
         </div>
 
-        <div>
+        <div class="footer-contact">
           <h4>Contato</h4>
-          <ul>
-            <li><a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="https://www.instagram.com/lazenith.studio/" target="_blank" rel="noopener">Instagram</a></li>
-          </ul>
+          <p>Fale direto comigo, do jeito que for mais fácil para você.</p>
+          <div class="footer-icons">
+            <a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <button type="button" data-open-contact aria-label="Abrir formulário de contato" title="Formulário de contato"><i class="fas fa-comment-dots"></i></button>
+          </div>
         </div>
       </div>
 
