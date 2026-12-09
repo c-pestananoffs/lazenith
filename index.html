@@ -943,6 +943,21 @@
     .extra-plus { width:30px; height:30px; border-radius:50%; background:var(--lime); color:#F4F3EE; display:grid; place-items:center; font-size:20px; font-weight:600; flex-shrink:0; }
   
     .extra-plus { width:auto; height:auto; border-radius:0; background:none; color:var(--accent-text); display:inline-block; font-size:30px; font-weight:500; line-height:1; flex-shrink:0; }
+    .extra-card.flip { display:block; padding:0; border:none; background:none; perspective:900px; cursor:pointer; outline:none; animation: extraFloat 5s ease-in-out infinite; }
+    .extra-card.flip:nth-child(2n) { animation-delay:-1.6s; }
+    .extra-card.flip:nth-child(3n) { animation-delay:-3.2s; }
+    @keyframes extraFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .extra-card.flip .flip-inner { display:grid; transform-style:preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .extra-card.flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .extra-card.flip:active .flip-inner { transform: scale(.96); }
+    .extra-card.flip.is-flipped:active .flip-inner { transform: rotateY(180deg) scale(.96); }
+    .extra-card.flip:focus-visible .flip-face { box-shadow: 0 0 0 2px var(--accent-text); }
+    .flip-face { grid-area:1 / 1; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:16px; padding:20px; display:flex; gap:14px; align-items:flex-start; background:rgba(255,255,255,0.03); box-shadow: 0 14px 30px -18px rgba(0,0,0,.6); }
+    .flip-back { transform: rotateY(180deg); background: rgba(100,23,181,0.22); align-items:center; }
+    .extra-card.flip .flip-hint { display:block; margin-top:6px; font-size:13px; color:var(--grey); }
+    .extra-card.flip .flip-price { display:block; margin-top:4px; font-size:22px; color:var(--offwhite); font-weight:500; }
+    .extra-card.flip .flip-back h4 { margin-bottom:0; }
+    @media (prefers-reduced-motion: reduce) { .extra-card.flip { animation:none; } .extra-card.flip .flip-inner { transition:none; } }
     /* FAIXA CURVA: nasce na borda do hero e sobe com a seção Soluções */
     .curve-stage { position: relative; height: 150vh; background: var(--midnight); }
     .curve-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
@@ -1068,12 +1083,12 @@
 
         <div class="extras-head reveal"><h3>Complemente seu projeto</h3><p>Estes são serviços de apoio. Se algum fizer sentido, a gente calcula junto.</p></div>
         <div class="extras-grid reveal">
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>SEO Local</h4><span>R$ 500</span></div></div>
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Perfil da Empresa no Google</h4><span>R$ 350</span></div></div>
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Conformidade LGPD</h4><span>R$ 400</span></div></div>
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Site bilíngue PT/EN</h4><span>R$ 500</span></div></div>
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Dashboard de métricas</h4><span>R$ 400</span></div></div>
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Relatório mensal</h4><span>A partir de R$ 250/mês</span></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>SEO Local</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>SEO Local</h4><span class="flip-price">R$ 500</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Perfil da Empresa no Google</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>Perfil da Empresa no Google</h4><span class="flip-price">R$ 350</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Conformidade LGPD</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>Conformidade LGPD</h4><span class="flip-price">R$ 400</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Site bilíngue PT/EN</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>Site bilíngue PT/EN</h4><span class="flip-price">R$ 500</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Dashboard de métricas</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>Dashboard de métricas</h4><span class="flip-price">R$ 400</span></div></div></div></div>
+            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Relatório mensal</h4><span class="flip-hint">Toque para ver o valor</span></div></div><div class="flip-face flip-back"><div><h4>Relatório mensal</h4><span class="flip-price">A partir de R$ 250/mês</span></div></div></div></div>
         </div>
       </div>
     </section>
@@ -1536,6 +1551,21 @@
         '--p': '125%',
         ease: 'none',
         scrollTrigger: { trigger: '#solucoes', start: 'top 85%', end: 'top 25%', scrub: 1 }
+      });
+    })();
+  </script>
+  <script>
+    // Serviços de apoio: o card vira ao clicar e mostra o valor no verso
+    (function () {
+      document.querySelectorAll('.extra-card.flip').forEach(card => {
+        const toggle = () => {
+          const on = card.classList.toggle('is-flipped');
+          card.setAttribute('aria-pressed', on ? 'true' : 'false');
+        };
+        card.addEventListener('click', toggle);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
       });
     })();
   </script>
