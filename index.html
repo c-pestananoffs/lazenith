@@ -909,8 +909,8 @@
     .service-foot { margin-top:auto; display:flex; flex-direction:column; gap:14px; padding-top:14px; }
     .service-price { color:var(--accent-text); font-size:15px; }
     .service-price small { display:block; color:var(--grey); font-size:13px; margin-top:4px; }
-    .service-btn { display:inline-block; text-align:center; padding:12px 18px; border:1px solid var(--lime); color:var(--accent-text); border-radius:999px; text-decoration:none; font-size:14px; }
-    .service-btn:hover { background:var(--lime); color:#F4F3EE; }
+    .service-btn { display:inline-block; text-align:center; padding:12px 18px; border:1px solid var(--lime); color:var(--accent-text); border-radius:999px; text-decoration:none; font-size:14px; transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease; }
+    .service-btn:hover { background:#B39DF0; border-color:#B39DF0; color:var(--midnight); transform: translateY(-2px); }
     @media (max-width: 900px) { .service-grid { grid-template-columns: 1fr; } }
   
     .solutions .section-head { grid-template-columns: 1fr; gap: 22px; align-items: start; }
@@ -924,7 +924,7 @@
     .service-badge { font-size:12px; border:1px solid var(--lime); color:var(--accent-text); border-radius:999px; padding:6px 12px; }
     .service-card.featured { border-color:var(--accent-text); }
     .service-btn.primary { background:var(--lime); color:#F4F3EE; border-color:var(--lime); }
-    .service-btn.primary:hover { background:var(--offwhite); border-color:var(--offwhite); color:var(--midnight); }
+    .service-btn.primary:hover { background:#B39DF0; border-color:#B39DF0; color:var(--midnight); transform: translateY(-2px); }
     .extras-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; margin:56px 0 22px; }
     .extras-head h3 { font-family:var(--serif); font-weight:500; font-size:28px; }
     .extras-head p { opacity:.7; font-size:15px; }
@@ -947,6 +947,11 @@
     .curve-stage { position: relative; height: 150vh; background: var(--midnight); }
     .curve-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
     .curve-svg { display: block; width: 100%; height: 100%; }
+    .solutions .wrap {
+      --p: 125%;
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--p) - 25%), transparent var(--p));
+      mask-image: linear-gradient(to bottom, #000 calc(var(--p) - 25%), transparent var(--p));
+    }
   </style>
 </head>
 <body>
@@ -1518,6 +1523,19 @@
         ease: 'none',
         onUpdate: draw,
         scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom bottom', scrub: 1 }
+      });
+    })();
+  </script>
+  <script>
+    // Soluções surge com degradê transparente conforme a rolagem
+    (function () {
+      const wrap = document.querySelector('#solucoes .wrap');
+      if (!wrap || !window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo(wrap, { '--p': '0%' }, {
+        '--p': '125%',
+        ease: 'none',
+        scrollTrigger: { trigger: '#solucoes', start: 'top 85%', end: 'top 25%', scrub: 1 }
       });
     })();
   </script>
