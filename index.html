@@ -944,6 +944,9 @@
     .extra-plus { width:30px; height:30px; border-radius:50%; background:var(--lime); color:#F4F3EE; display:grid; place-items:center; font-size:20px; font-weight:600; flex-shrink:0; }
   
     .extra-plus { width:auto; height:auto; border-radius:0; background:none; color:var(--accent-text); display:inline-block; font-size:30px; font-weight:500; line-height:1; flex-shrink:0; }
+    /* FAIXA CURVA: nasce na borda do hero e sobe com a seção Soluções */
+    .solutions { position: relative; }
+    .curve-top { position: absolute; left: 0; top: -120px; width: 100%; height: 120px; display: block; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -1001,6 +1004,15 @@
 
     <!-- 02 · SOLUÇÕES -->
     <section class="solutions section-dark" id="solucoes">
+      <svg class="curve-top" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="lz-curve-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#6417B5" />
+            <stop offset="1" stop-color="#550CA3" />
+          </linearGradient>
+        </defs>
+        <path class="curve-path" fill="url(#lz-curve-grad)" d="M 0 100 V 100 Q 50 100 100 100 V 100 z" />
+      </svg>
       <div class="wrap">
         <div class="section-head reveal">
           <div>
@@ -1479,6 +1491,32 @@
       });
 
       window.addEventListener('load', () => ScrollTrigger.refresh());
+    })();
+  </script>
+  <script>
+    // Faixa curva: cresce conforme a seção Soluções sobe na tela
+    (function () {
+      const sec = document.getElementById('solucoes');
+      const svg = sec && sec.querySelector('.curve-top');
+      if (!svg) return;
+      if (!window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        svg.remove();
+        return;
+      }
+      gsap.registerPlugin(ScrollTrigger);
+      const path = svg.querySelector('.curve-path');
+      const shape = { y: 100, c: 100 };
+      const draw = () => {
+        path.setAttribute('d', `M 0 100 V ${shape.y} Q 50 ${shape.c} 100 ${shape.y} V 100 z`);
+      };
+      draw();
+      gsap.to(shape, {
+        y: 28,
+        c: -18,
+        ease: 'none',
+        onUpdate: draw,
+        scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1 }
+      });
     })();
   </script>
   <script src="/lz-analytics.js" defer></script>
