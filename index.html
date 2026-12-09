@@ -1019,8 +1019,9 @@
       -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--p) - 25%), transparent var(--p));
       mask-image: linear-gradient(to bottom, #000 calc(var(--p) - 25%), transparent var(--p));
     }
-      /* Fundo da sessão dos cards animados (back_cards.jpeg) */
-    .showcase { background: var(--midnight) url('img/back_cards.jpeg') center / cover no-repeat; }
+      /* Fundo do site a partir da segunda sessão (background.jpeg). A sessão 1 (hero) fica sem a imagem. */
+    .bg-continuo { background: var(--midnight) url('img/background.jpeg') center / cover no-repeat; }
+    .curve-stage, .solutions, .showcase, .process, .contact { background: transparent; }
 </style>
 </head>
 <body>
@@ -1077,7 +1078,8 @@
     </section>
 
     <!-- TRANSIÇÃO: faixa roxa sobe e cobre a tela antes de Soluções -->
-    <div class="curve-stage" aria-hidden="true">
+    <div class="bg-continuo">
+  <div class="curve-stage" aria-hidden="true">
       <div class="curve-sticky">
         <svg class="curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
           <defs>
@@ -1289,6 +1291,7 @@
       </div>
     </section>
 
+  </div>
   </main>
 
   <!-- RODAPÉ -->
