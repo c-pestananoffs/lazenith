@@ -1019,6 +1019,10 @@
       /* Fundo do site a partir da segunda sessão (background.jpeg). A sessão 1 (hero) fica sem a imagem. */
     .bg-continuo { background: var(--midnight) url('img/background.jpeg') center / cover no-repeat; }
     .curve-stage, .solutions, .showcase, .process, .contact { background: transparent; }
+    .s-card { overflow:hidden; }
+    .s-card .s-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+    .s-card::after { content:""; position:absolute; inset:0; border-radius:16px; background:linear-gradient(180deg, rgba(16,25,37,0) 45%, rgba(16,25,37,.9) 100%); pointer-events:none; z-index:0; }
+    .s-card strong, .s-card span { position:relative; z-index:1; }
 </style>
 </head>
 <body>
@@ -1150,12 +1154,12 @@
     <!-- 03 · PROJETOS (cards que entram conforme a rolagem, depois a oferta) -->
     <section class="showcase" id="projetos">
       <div class="showcase-stage">
-          <div class="s-card" data-i="0"><strong>LP fictícia 1</strong><span>Inserir imagem depois · Consultoria</span></div>
-          <div class="s-card" data-i="1"><strong>LP fictícia 2</strong><span>Inserir imagem depois · Personal trainer</span></div>
-          <div class="s-card" data-i="2"><strong>LP fictícia 3</strong><span>Inserir imagem depois · Nutrição</span></div>
-          <div class="s-card" data-i="3"><strong>LP fictícia 4</strong><span>Inserir imagem depois · Fotografia</span></div>
-          <div class="s-card" data-i="4"><strong>LP fictícia 5</strong><span>Inserir imagem depois · Manicure</span></div>
-          <div class="s-card" data-i="5"><strong>LP fictícia 6</strong><span>Inserir imagem depois · Terapia</span></div>
+          <div class="s-card" data-i="0"><img class="s-img" src="img/projeto-1.webp" alt="Exemplo de landing page: Personal trainer" loading="lazy" width="1200" height="900"><strong>LP fictícia 1</strong><span>Personal trainer</span></div>
+          <div class="s-card" data-i="1"><img class="s-img" src="img/projeto-2.webp" alt="Exemplo de landing page: Alianças e joias" loading="lazy" width="1200" height="900"><strong>LP fictícia 2</strong><span>Alianças e joias</span></div>
+          <div class="s-card" data-i="2"><img class="s-img" src="img/projeto-3.webp" alt="Exemplo de landing page: Pet shop" loading="lazy" width="1200" height="900"><strong>LP fictícia 3</strong><span>Pet shop</span></div>
+          <div class="s-card" data-i="3"><img class="s-img" src="img/projeto-4.webp" alt="Exemplo de landing page: Oficina automotiva" loading="lazy" width="1200" height="900"><strong>LP fictícia 4</strong><span>Oficina automotiva</span></div>
+          <div class="s-card" data-i="4"><img class="s-img" src="img/projeto-5.webp" alt="Exemplo de landing page: Terapia" loading="lazy" width="1200" height="900"><strong>LP fictícia 5</strong><span>Terapia</span></div>
+          <div class="s-card" data-i="5"><img class="s-img" src="img/projeto-6.webp" alt="Exemplo de landing page: Inglês para crianças" loading="lazy" width="1200" height="900"><strong>LP fictícia 6</strong><span>Inglês para crianças</span></div>
         <p class="showcase-line">Seu próximo site começa aqui.</p>
         <div class="showcase-offer">
           <div class="offer-card">
