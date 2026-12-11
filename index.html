@@ -56,7 +56,8 @@
     :root {
       --midnight: #101925;
       --midnight-soft: #18223a;
-      --lime: #D5EF72;
+      --lime: #6417B5;
+      --accent-text: #B39DF0;
       --offwhite: #F4F3EE;
       --grey: #929AA4;
       --line-dark: rgba(244, 243, 238, 0.14);
@@ -105,7 +106,7 @@
 
     .section-dark { background: var(--midnight); color: var(--offwhite); }
     .section-dark .eyebrow { color: var(--grey); }
-    .section-dark .title em { color: var(--lime); }
+    .section-dark .title em { color: var(--accent-text); }
 
     .btn {
       display: inline-flex;
@@ -120,7 +121,7 @@
       transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-lime { background: var(--lime); color: var(--midnight); }
+    .btn-lime { background: var(--lime); color: #F4F3EE; }
     .btn-lime:hover { background: #e3f78f; }
     .btn-ghost { border-color: var(--line-dark); color: var(--offwhite); }
     .btn-ghost:hover { border-color: var(--offwhite); }
@@ -130,7 +131,7 @@
     /* TOPO */
     .top-strip {
       background: var(--midnight);
-      color: var(--lime);
+      color: var(--accent-text);
       font-size: 11px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -243,9 +244,12 @@
     .slide.active { opacity: 1; visibility: visible; }
     .slide-media {
       position: absolute;
-      inset: 0;
-      background: url('img/hero.webp') 72% center / cover no-repeat;
-      transform: scale(1.03);
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 40%;
+      transform: none;
+      background-color: var(--midnight);
     }
     .slide-video {
       position: absolute;
@@ -258,7 +262,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(16, 25, 37, 0.94) 0%, rgba(16, 25, 37, 0.78) 36%, rgba(16, 25, 37, 0.08) 72%, rgba(16, 25, 37, 0) 100%);
+      background: linear-gradient(90deg, rgba(16, 25, 37, 1) 0%, rgba(16, 25, 37, 0.6) 20%, rgba(16, 25, 37, 0) 45%);
     }
     .slide-content {
       position: relative;
@@ -278,7 +282,7 @@
       margin-bottom: 22px;
     }
     .slide h1 em,
-    .slide h2 em { font-style: normal; font-weight: 500; color: var(--lime); }
+    .slide h2 em { font-style: normal; font-weight: 500; color: var(--accent-text); }
     .slide-sub { font-size: clamp(15px, 1.3vw, 17px); opacity: 0.92; max-width: 40ch; margin-bottom: 30px; line-height: 1.55; }
     .slide-link {
       display: inline-flex;
@@ -288,13 +292,14 @@
       padding: 15px 34px;
       border-radius: 999px;
       background: var(--lime);
-      color: var(--midnight);
+      color: #F4F3EE;
       font-size: 15px;
       font-weight: 500;
       transition: background .25s ease, transform .25s ease;
     }
-    .slide-link:hover { background: #e3f78f; transform: translateY(-2px); }
-    .slide-seal { margin-top: 16px; font-size: 13px; color: var(--grey); }
+    .slide-link:hover { background: #7B3FE4; color: #F4F3EE; transform: translateY(-2px); }
+    .slide-cta { display: inline-flex; flex-direction: column; align-items: center; }
+    .slide-seal { margin-top: 14px; font-size: 12px; color: var(--grey); text-align: center; }
 
     .carousel-arrow {
       position: absolute;
@@ -352,13 +357,13 @@
       border-bottom: 1px solid var(--line-dark);
       align-items: start;
     }
-    .solution-num { font-family: var(--serif); font-size: 44px; font-style: italic; color: var(--lime); line-height: 1; }
+    .solution-num { font-family: var(--serif); font-size: 44px; font-style: italic; color: var(--accent-text); line-height: 1; }
     .solution h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin-bottom: 12px; }
     .solution p { opacity: 0.82; max-width: 52ch; }
     .solution ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
     .solution li { font-size: 15px; opacity: 0.82; padding-left: 22px; position: relative; }
     .solution li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 1px; background: var(--lime); }
-    .solution-price { font-size: 14px; color: var(--lime); margin-top: 16px; letter-spacing: 0.02em; }
+    .solution-price { font-size: 14px; color: var(--accent-text); margin-top: 16px; letter-spacing: 0.02em; }
     .solution-price small { color: var(--grey); display: block; margin-top: 4px; font-size: 13px; }
 
     .extras {
@@ -373,7 +378,7 @@
     .extra:nth-child(3n) { border-right: 0; }
     .extra:nth-last-child(-n+3) { border-bottom: 0; }
     .extra h4 { font-weight: 500; font-size: 16px; margin-bottom: 6px; }
-    .extra span { font-size: 14px; color: var(--lime); }
+    .extra span { font-size: 14px; color: var(--accent-text); }
     .extras-note { margin-top: 20px; font-size: 13px; color: var(--grey); }
 
     /* PORTFÓLIO */
@@ -464,19 +469,19 @@
       letter-spacing: -0.02em;
     }
     .offer-price small { font-size: 0.32em; font-weight: 400; letter-spacing: 0; opacity: 0.75; vertical-align: middle; margin-right: 8px; }
-    .offer-kicker { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lime); }
+    .offer-kicker { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-text); }
     .offer-title { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; margin-bottom: 20px; }
-    .offer-title em { font-style: italic; color: var(--lime); font-weight: 400; }
+    .offer-title em { font-style: italic; color: var(--accent-text); font-weight: 400; }
     .offer-text { opacity: 0.82; margin-bottom: 26px; max-width: 46ch; }
     .offer-list { list-style: none; display: grid; gap: 12px; margin-bottom: 28px; }
     .offer-list li { display: flex; gap: 12px; font-size: 15px; }
-    .offer-list i { color: var(--lime); margin-top: 5px; font-size: 13px; }
+    .offer-list i { color: var(--accent-text); margin-top: 5px; font-size: 13px; }
     .offer-badge {
       display: inline-block;
       font-size: 12px;
       letter-spacing: 0.08em;
       border: 1px solid var(--lime);
-      color: var(--lime);
+      color: var(--accent-text);
       border-radius: 999px;
       padding: 7px 16px;
       margin-bottom: 26px;
@@ -491,23 +496,20 @@
     .process { padding: var(--section) 0; }
     .process-head { text-align: center; margin: 0 auto clamp(56px, 7vw, 88px); max-width: 720px; }
     .process-head .title { margin-bottom: 0; }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line-light); }
-    .step { padding: 36px 28px 0 0; position: relative; }
-    .step + .step { padding-left: 28px; border-left: 1px solid var(--line-light); }
-    .step-num { font-family: var(--serif); font-style: italic; font-size: 52px; line-height: 1; margin-bottom: 22px; }
-    .step h3 { font-weight: 600; font-size: 17px; margin-bottom: 10px; letter-spacing: 0.01em; }
-    .step p { font-size: 15px; opacity: 0.78; }
-    .step::before {
-      content: "";
-      position: absolute;
-      top: -5px;
-      left: 0;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--midnight);
-    }
-    .step + .step::before { left: 28px; }
+    .process-head { text-align: left; margin: 0 0 clamp(48px, 6vw, 72px); max-width: none; }
+    .process-timeline { position: relative; height: 64px; margin: 0 0 6px; }
+    .process-timeline svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .process-timeline .tl-line { fill: none; stroke: #6417B5; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .process-timeline .tl-arc { fill: none; stroke: rgba(179,157,240,.75); stroke-width: 1.5; stroke-dasharray: 5 6; vector-effect: non-scaling-stroke; }
+    .tl-dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #6417B5; box-shadow: 0 0 0 4px rgba(100,23,181,.25), 0 0 18px rgba(100,23,181,.9); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .step { position: relative; margin: 0 11px; padding: 26px 24px 24px; border-radius: 20px; display: flex; flex-direction: column; background: linear-gradient(160deg, rgba(40,28,70,.55), rgba(18,14,32,.75)); border: 1px solid rgba(100,23,181,.45); box-shadow: 0 0 40px -18px rgba(100,23,181,.85), inset 0 1px 0 rgba(255,255,255,.04); }
+    .step-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+    .step-num { font-family: var(--serif); font-style: italic; font-size: 64px; line-height: 1; color: var(--accent-text); }
+    .step-icon { font-size: 36px; color: #B39DF0; }
+    .step h3 { font-weight: 600; font-size: 19px; margin-bottom: 12px; letter-spacing: 0.01em; }
+    .step p { font-size: 15px; line-height: 1.6; opacity: 0.78; margin-bottom: 22px; }
+    .step-tag { margin-top: auto; align-self: flex-start; font-size: 12px; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(179,157,240,.35); color: var(--accent-text); background: rgba(100,23,181,.1); white-space: nowrap; }
 
     /* CONTATO */
     .contact { padding: var(--section) 0; border-top: 1px solid var(--line-light); }
@@ -642,13 +644,19 @@
 
     /* RODAPÉ */
     footer { background: var(--midnight); color: var(--offwhite); padding: 72px 0 36px; }
-    .footer-top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line-dark); }
+    .footer-top { display: grid; grid-template-columns: 1.3fr 1.2fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line-dark); }
     .footer-brand img { height: 44px; width: auto; margin-bottom: 22px; }
-    .footer-brand p { font-family: var(--serif); font-size: 20px; font-style: italic; opacity: 0.85; max-width: 26ch; }
+    .footer-brand p { font-family: var(--sans); font-style: normal; font-size: 15px; line-height: 1.5; opacity: 0.75; max-width: 34ch; }
     footer h4 { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); font-weight: 500; margin-bottom: 18px; }
     footer ul { list-style: none; display: grid; gap: 10px; font-size: 15px; }
     footer ul a { opacity: 0.85; }
-    footer ul a:hover { color: var(--lime); }
+    footer ul a:hover { color: var(--accent-text); }
+    .footer-contact h4 { color: var(--accent-text); font-size: 13px; margin-bottom: 14px; }
+    .footer-contact p { font-family: var(--sans); font-style: normal; font-size: 15px; line-height: 1.5; opacity: 0.75; margin: 0 0 20px; max-width: 34ch; }
+    .footer-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(179,157,240,.28); background: rgba(255,255,255,.03); color: var(--offwhite); font-family: inherit; font-size: 13px; text-decoration: none; cursor: pointer; transition: background .25s ease, border-color .25s ease, transform .25s ease; }
+    .footer-btn i { color: var(--accent-text); }
+    .footer-btn:hover { background: rgba(179,157,240,.12); border-color: rgba(179,157,240,.55); transform: translateY(-2px); }
     .footer-bottom {
       display: flex;
       flex-wrap: wrap;
@@ -659,7 +667,7 @@
       color: var(--grey);
     }
     .footer-bottom a { color: var(--grey); text-decoration: underline; text-underline-offset: 3px; }
-    .footer-bottom a:hover { color: var(--lime); }
+    .footer-bottom a:hover { color: var(--accent-text); }
 
     /* WHATSAPP FLUTUANTE */
     .whatsapp-float {
@@ -707,7 +715,7 @@
       height: 56px;
       border-radius: 50%;
       background: var(--midnight);
-      color: var(--lime);
+      color: var(--accent-text);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -757,11 +765,9 @@
       .editorial-grid { grid-template-columns: 1fr; }
       .offer-card { grid-template-columns: 1fr; }
       .offer-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line-dark); padding-top: 32px; }
-      .steps { grid-template-columns: 1fr 1fr; }
-      .step:nth-child(3) { padding-left: 0; border-left: 0; }
-      .step:nth-child(3)::before { left: 0; }
-      .step:nth-child(4)::before { left: 28px; }
-      .step:nth-child(n+3) { margin-top: 36px; border-top: 1px solid var(--line-light); }
+      .steps { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+      .process-timeline { display: none; }
+      .step { margin: 0; }
       .contact-grid { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr 1fr; }
     }
@@ -781,11 +787,8 @@
       .case-media { min-height: 0; flex-direction: column; align-items: center; }
       .mock-mobile { position: relative; right: auto; bottom: auto; margin-top: 18px; width: 40%; }
       .offer-card { padding: 32px 24px; }
-      .steps { grid-template-columns: 1fr; }
-      .step, .step + .step { padding: 28px 0 0 0; border-left: 0; }
-      .step + .step::before, .step::before { left: 0; }
-      .step:nth-child(n+3) { margin-top: 0; border-top: 0; }
-      .step + .step { border-top: 0; }
+      .steps { grid-template-columns: 1fr; row-gap: 18px; }
+      .step { margin: 0; }
       .contact-form { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; }
       .btn-submit { width: 100%; justify-content: center; }
@@ -817,7 +820,7 @@
       .slide-content { margin: 0; max-width: none; padding-bottom: 0; padding-top: 28px; }
       .slide h1, .slide h2 { font-size: clamp(28px, 7.4vw, 36px); margin-bottom: 16px; }
       .slide-link { width: 100%; min-width: 0; }
-      .slide-seal { text-align: left; }
+      .slide-seal { text-align: center; }
     }
 
     /* LAYOUT DO TOPO: imagem ocupa a tela toda, logo à esquerda e menu à direita */
@@ -856,7 +859,21 @@
       opacity: 1;
       text-shadow: 0 1px 14px rgba(0, 0, 0, 0.28);
     }
-    .nav-links a:hover { opacity: 0.7; }
+    .nav-links a { position: relative; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 1px;
+      background: var(--accent-text);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform .3s ease;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { transform: scaleX(1); }
     .hamburger { display: none; position: relative; left: auto; top: auto; transform: none; margin-left: auto; color: var(--offwhite); order: 2; }
     .nav-mobile { order: 9; width: 100%; color: var(--midnight); background: var(--offwhite); }
     .nav-mobile a { color: var(--midnight); }
@@ -877,21 +894,21 @@
       .slide-content { padding-top: 28px; }
     }
   
-    .slide-badge { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--lime); color:var(--lime); border-radius:999px; padding:8px 16px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:22px; }
+    .slide-badge { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--lime); color:var(--accent-text); border-radius:999px; padding:8px 16px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:22px; }
   
     .service-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; margin-top:40px; }
     .service-card { border:1px solid var(--line-dark); padding:30px; display:flex; flex-direction:column; gap:14px; }
-    .service-num { font-family:var(--serif); font-style:italic; font-size:40px; color:var(--lime); line-height:1; }
+    .service-num { font-family:var(--serif); font-style:italic; font-size:40px; color:var(--accent-text); line-height:1; }
     .service-card h3 { font-family:var(--serif); font-weight:500; font-size:28px; line-height:1.1; }
     .service-card p, .service-card li { opacity:.82; line-height:1.6; font-size:15px; }
     .service-card ul { list-style:none; display:grid; gap:6px; }
     .service-card li { padding-left:18px; position:relative; }
     .service-card li::before { content:""; position:absolute; left:0; top:0.7em; width:10px; height:1px; background:var(--lime); }
     .service-foot { margin-top:auto; display:flex; flex-direction:column; gap:14px; padding-top:14px; }
-    .service-price { color:var(--lime); font-size:15px; }
+    .service-price { color:var(--accent-text); font-size:15px; }
     .service-price small { display:block; color:var(--grey); font-size:13px; margin-top:4px; }
-    .service-btn { display:inline-block; text-align:center; padding:12px 18px; border:1px solid var(--lime); color:var(--lime); border-radius:999px; text-decoration:none; font-size:14px; }
-    .service-btn:hover { background:var(--lime); color:var(--midnight); }
+    .service-btn { display:inline-block; text-align:center; padding:12px 18px; border:1px solid var(--lime); color:var(--accent-text); border-radius:999px; text-decoration:none; font-size:14px; transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease; }
+    .service-btn:hover { background:#B39DF0; border-color:#B39DF0; color:var(--midnight); transform: translateY(-2px); }
     @media (max-width: 900px) { .service-grid { grid-template-columns: 1fr; } }
   
     .solutions .section-head { grid-template-columns: 1fr; gap: 22px; align-items: start; }
@@ -902,33 +919,163 @@
     .extras .extra span { color: var(--grey); font-size: 14px; }
   
     .service-top { display:flex; justify-content:space-between; align-items:center; }
-    .service-badge { font-size:12px; border:1px solid var(--lime); color:var(--lime); border-radius:999px; padding:6px 12px; }
-    .service-card.featured { border-color:var(--lime); }
-    .service-btn.primary { background:var(--lime); color:var(--midnight); border-color:var(--lime); }
-    .service-btn.primary:hover { background:var(--offwhite); border-color:var(--offwhite); color:var(--midnight); }
+    .service-badge { font-size:12px; border:1px solid var(--lime); color:var(--accent-text); border-radius:999px; padding:6px 12px; }
+    .service-card.featured { border-color:var(--accent-text); }
+    .service-btn.primary { background:var(--lime); color:#F4F3EE; border-color:var(--lime); }
+    .service-btn.primary:hover { background:#B39DF0; border-color:#B39DF0; color:var(--midnight); transform: translateY(-2px); }
     .extras-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; margin:56px 0 22px; }
     .extras-head h3 { font-family:var(--serif); font-weight:500; font-size:28px; }
     .extras-head p { opacity:.7; font-size:15px; }
     .extras-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
     .extra-card { border:1px solid var(--line-dark); border-radius:14px; padding:20px; display:flex; gap:14px; align-items:flex-start; }
-    .extra-plus { color:var(--lime); font-size:20px; line-height:1; }
+    .extra-plus { color:var(--accent-text); font-size:20px; line-height:1; }
     .extra-card h4 { font-size:16px; font-weight:500; margin-bottom:4px; }
     .extra-card span { color:var(--grey); font-size:14px; }
     @media (max-width: 900px) { .extras-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .extras-grid { grid-template-columns: 1fr; } }
   
-    .service-card { border:none; background:rgba(255,255,255,0.03); border-radius:18px; padding:32px; }
-    .service-card.featured { border:none; background:rgba(213,239,114,0.07); }
+    .service-card { border:1px solid rgba(179,157,240,0.2); background:linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025)); border-radius:18px; padding:32px; box-shadow: 0 18px 40px -26px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,0.05); }
+    .service-card.featured { border:1px solid rgba(179,157,240,0.38); background:linear-gradient(160deg, rgba(100,23,181,0.16), rgba(255,255,255,0.03)); }
     .service-btn { border-radius:999px; }
     .extra-card { border:none; background:rgba(255,255,255,0.03); border-radius:16px; }
-    .extra-plus { width:30px; height:30px; border-radius:50%; background:var(--lime); color:var(--midnight); display:grid; place-items:center; font-size:20px; font-weight:600; flex-shrink:0; }
+    .extra-plus { width:30px; height:30px; border-radius:50%; background:var(--lime); color:#F4F3EE; display:grid; place-items:center; font-size:20px; font-weight:600; flex-shrink:0; }
   
-    .extra-plus { width:auto; height:auto; border-radius:0; background:none; color:var(--lime); display:inline-block; font-size:30px; font-weight:500; line-height:1; flex-shrink:0; }
-  </style>
+    .extra-plus { width:auto; height:auto; border-radius:0; background:none; color:var(--accent-text); display:inline-block; font-size:30px; font-weight:500; line-height:1; flex-shrink:0; }
+    .extra-card.flip { display:block; padding:0; border:none; background:none; perspective:900px; cursor:pointer; outline:none; animation: extraFloat 5s ease-in-out infinite; }
+    .extra-card.flip:nth-child(2n) { animation-delay:-1.6s; }
+    .extra-card.flip:nth-child(3n) { animation-delay:-3.2s; }
+    @keyframes extraFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .extra-card.flip .flip-inner { display:grid; transform-style:preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .extra-card.flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .extra-card.flip:active .flip-inner { transform: scale(.96); }
+    .extra-card.flip.is-flipped:active .flip-inner { transform: rotateY(180deg) scale(.96); }
+    .extra-card.flip:focus-visible .flip-face { box-shadow: 0 0 0 2px var(--accent-text); }
+    .flip-face { grid-area:1 / 1; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:16px; padding:20px; display:flex; gap:14px; align-items:flex-start; background:rgba(255,255,255,0.03); box-shadow: 0 14px 30px -18px rgba(0,0,0,.6); }
+    .flip-back { transform: rotateY(180deg); background: rgba(100,23,181,0.22); align-items:center; }
+    .extra-card.flip .flip-face { position:relative; }
+    .extra-card.flip .flip-desc { display:block; margin-top:6px; font-size:13px; line-height:1.45; color:var(--grey); padding-right:28px; }
+    .extra-card.flip .flip-arrow { position:absolute; right:18px; bottom:16px; font-size:14px; color:var(--accent-text); transition: transform .25s ease; }
+    .extra-card.flip:hover .flip-arrow { transform: translateX(3px); }
+    .extra-card.flip .flip-price { display:block; margin-top:4px; font-size:22px; color:var(--offwhite); font-weight:500; }
+    .extra-card.flip .flip-back h4 { margin-bottom:0; }
+    @media (prefers-reduced-motion: reduce) { .extra-card.flip { animation:none; } .extra-card.flip .flip-inner { transition:none; } }
+    /* FAIXA CURVA: nasce na borda do hero e sobe com a seção Soluções */
+    .curve-stage { position: relative; height: 150vh; background: var(--midnight); }
+    .curve-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    .curve-svg { display: block; width: 100%; height: 100%; }
+    .showcase { position:relative; height:100vh; height:100svh; overflow:hidden; background:var(--midnight); color:var(--offwhite); }
+    .showcase-stage { position:absolute; inset:0; perspective:1200px; transform-style:preserve-3d; }
+    .s-card { position:absolute; left:50%; top:50%; width:clamp(260px,32vw,480px); aspect-ratio:4/3; border-radius:16px; background:linear-gradient(160deg,#1c2a44,#18223a); border:1px solid rgba(100,23,181,.45); box-shadow:0 30px 60px -30px rgba(0,0,0,.7); display:flex; flex-direction:column; justify-content:flex-end; padding:18px; color:var(--grey); font-size:13px; will-change:transform,opacity; }
+    .s-card strong { color:var(--offwhite); font-weight:500; font-size:15px; margin-bottom:4px; }
+    .showcase-line { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); margin:0; text-align:center; font-family:var(--serif); font-size:clamp(28px,4vw,52px); opacity:0; pointer-events:none; }
+    .showcase-offer { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; opacity:0; }
+    .showcase-offer .offer-card { max-width:1000px; width:100%; }
+    .showcase-offer { overflow:auto; }
+    .showcase-offer .offer-card { background: linear-gradient(160deg, rgba(24,34,58,.92), rgba(16,25,37,.96)); border:1px solid rgba(100,23,181,.55); box-shadow: 0 0 60px -18px rgba(100,23,181,.7); padding:36px 40px; border-radius:22px; display:block; }
+    .offer-top { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; padding-bottom:24px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .offer-old { color:var(--grey); font-size:18px; }
+    .offer-old s { text-decoration-thickness:2px; }
+    .showcase-offer .offer-price { font-size:clamp(64px,8vw,104px); line-height:1; font-weight:600; background: linear-gradient(180deg,#f3e9ff 0%,#b39df0 60%,#6417b5 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter: drop-shadow(0 0 22px rgba(100,23,181,.6)); margin-top:6px; }
+    .showcase-offer .offer-price small { font-size:.4em; vertical-align:top; margin-right:6px; }
+    .showcase-offer .offer-badge { border:1px solid rgba(179,157,240,.6); color:var(--accent-text); border-radius:999px; padding:8px 16px; font-size:13px; background:rgba(100,23,181,.12); white-space:nowrap; }
+    .offer-body { display:grid; grid-template-columns: 1fr 1fr; gap:36px; padding-top:28px; align-items:center; }
+    .showcase-offer .offer-title { font-size:clamp(28px,3vw,40px); }
+    .showcase-offer .offer-text { font-size:15px; color:var(--grey); }
+    .showcase-offer .offer-cta { margin-top:18px; }
+    .offer-micro { font-size:13px; color:var(--grey); margin-top:14px; }
+    .showcase-offer .offer-side { background: rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:24px; }
+    .offer-tag { display:inline-block; font-size:12px; color:var(--grey); border:1px solid rgba(255,255,255,.15); border-radius:999px; padding:4px 10px; margin-bottom:12px; }
+    .showcase-offer .offer-side h3 { font-size:20px; margin-bottom:10px; }
+    .showcase-offer .offer-side p { font-size:14px; }
+    .showcase-offer .offer-note { display:none; }
+    @media (max-width: 760px) { .offer-body { grid-template-columns:1fr; } .showcase-offer .offer-card { padding:26px 22px; } }
+    .showcase-offer .offer-card { padding:clamp(18px,3vh,28px) clamp(22px,3vw,36px); }
+    .offer-top { padding-bottom:clamp(12px,2vh,20px); }
+    .offer-body { padding-top:clamp(14px,2.5vh,24px); gap:clamp(20px,3vw,32px); }
+    .showcase-offer .offer-price { font-size:clamp(48px,7.5vh,88px); }
+    .showcase-offer .offer-title { font-size:clamp(24px,3.6vh,36px); margin-bottom:8px; }
+    .showcase-offer .offer-text { font-size:14px; line-height:1.5; margin-bottom:0; }
+    .showcase-offer .offer-list { margin-top:12px; }
+    .showcase-offer .offer-list li { margin-bottom:6px; font-size:14px; }
+    .showcase-offer .offer-cta { margin-top:clamp(10px,2vh,18px); padding:12px 26px; }
+    .offer-micro { margin-top:10px; font-size:12px; }
+    .showcase-offer .offer-side { padding:clamp(16px,2.5vh,22px); }
+    .showcase-offer .offer-side p { font-size:13px; margin-bottom:8px; }
+    .showcase-offer .offer-side h3 { font-size:clamp(17px,2.4vh,20px); }
+    @media (max-height: 760px) { .showcase-offer .offer-side p.regular { display:none; } }
+    .offer-visual { margin:0; width:100%; aspect-ratio: 1.56; display:flex; align-items:center; justify-content:center; }
+    .offer-visual img { display:block; width:118%; max-width:none; height:auto; object-fit:contain; transform: translateX(-7%); filter: drop-shadow(0 0 16px rgba(100,23,181,.35)); }
+    @media (max-width: 760px) { .offer-body { grid-template-columns:1fr; } .offer-visual { display:none; } }
+    .showcase-offer .offer-note { text-align:center; margin-left:auto; margin-right:auto; }
+    .showcase.static-mode { height:auto; overflow:visible; padding:var(--section) 0; }
+    .showcase.static-mode .showcase-stage { position:static; }
+    .showcase.static-mode .s-card, .showcase.static-mode .showcase-line { display:none; }
+    .showcase.static-mode .showcase-offer { position:static; opacity:1; padding:0; }
+    @media (max-width: 760px) { .s-card { width:46vw; min-width:160px; padding:14px; } .s-card strong { font-size:13px; } .s-card { font-size:12px; } }
+    .solutions .wrap {
+      --p: 125%;
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--p) - 25%), transparent var(--p));
+      mask-image: linear-gradient(to bottom, #000 calc(var(--p) - 25%), transparent var(--p));
+    }
+      /* Fundo do site a partir da segunda sessão (background.jpeg). A sessão 1 (hero) fica sem a imagem. */
+    .bg-continuo { background: var(--midnight) url('img/background.jpeg') center / cover no-repeat; }
+    .curve-stage, .solutions, .showcase, .process, .contact { background: transparent; }
+    .s-card { overflow:hidden; }
+    .s-card .s-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+    .s-card::after { content:""; position:absolute; inset:0; border-radius:16px; background:linear-gradient(180deg, rgba(16,25,37,0) 45%, rgba(16,25,37,.9) 100%); pointer-events:none; z-index:0; }
+    .s-card strong, .s-card span { position:relative; z-index:1; }
+    .launch-bar { position: relative; z-index: 60; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0 var(--pad); background: #E9CB86; color: #101925; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+    @media (max-width: 680px) { .launch-bar { font-size: 11px; letter-spacing: 0.04em; } .site-header { top: 40px; } }
+    .hero-alt { display:inline-block; margin-top:14px; color: var(--accent-text); font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+    .slide-guar { margin-top:16px; font-size:13px; color: var(--grey); }
+    .pra-quem, .cta-final { background: transparent; color: var(--offwhite); }
+    .pra-quem { padding: var(--section) 0; }
+    .pra-quem-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; margin-top:40px; }
+    .pra-card { border-radius:18px; padding:28px; background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025)); border:1px solid rgba(179,157,240,0.2); }
+    .pra-card h3 { font-size:17px; font-weight:600; margin-bottom:12px; }
+    .pra-card p { font-size:15px; line-height:1.6; opacity:.78; }
+    .pra-card .pra-dor { color: var(--accent-text); }
+    .cta-final { padding: var(--section) 0; text-align:center; }
+    .cta-final .title { margin: 0 auto 18px; }
+    .cta-final .lead { margin: 0 auto 30px; max-width: 46ch; opacity:.8; }
+    .process-info { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; margin-top:48px; }
+    .process-info div { padding:22px; border-radius:16px; border:1px solid rgba(179,157,240,.2); background: rgba(255,255,255,.03); }
+    .process-info strong { display:block; font-weight:600; margin-bottom:6px; }
+    .process-info span { font-size:14px; opacity:.75; }
+    .extras-simple { margin-top:56px; }
+    .extras-simple h3 { font-family: var(--serif); font-weight:500; font-size:28px; margin-bottom:16px; }
+    .extras-simple ul { list-style:none; }
+    .extras-simple li { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.1); font-size:15px; }
+    .extras-simple li small { display:block; color: var(--grey); font-size:13px; margin-top:4px; }
+    .extras-simple li strong { color: var(--accent-text); font-weight:500; white-space:nowrap; }
+    .footer-note { font-size:13px; color: var(--grey); margin-top:14px; }
+    .s-card .s-tag { position:absolute; top:12px; left:12px; z-index:2; font-size:11px; padding:5px 10px; border-radius:999px; background: rgba(16,25,37,.75); color: var(--accent-text); border:1px solid rgba(179,157,240,.4); }
+    @media (max-width: 900px) { .pra-quem-grid, .process-info { grid-template-columns: 1fr; } }
+    .offer-band { padding: var(--section) 0; background: transparent; color: var(--offwhite); }
+    .offer-band .offer-card { background: linear-gradient(160deg, rgba(24,34,58,.92), rgba(16,25,37,.96)); border:1px solid rgba(100,23,181,.55); box-shadow: 0 0 60px -18px rgba(100,23,181,.7); padding:36px 40px; border-radius:22px; display:block; }
+    .offer-band .offer-price { font-size:clamp(64px,8vw,104px); line-height:1; font-weight:600; background: linear-gradient(180deg,#f3e9ff 0%,#b39df0 60%,#6417b5 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter: drop-shadow(0 0 22px rgba(100,23,181,.6)); margin-top:6px; }
+    .offer-band .offer-price small { font-size:.4em; vertical-align:top; margin-right:6px; }
+    .offer-band .offer-badge { border:1px solid rgba(179,157,240,.6); color:var(--accent-text); border-radius:999px; padding:8px 16px; font-size:13px; background:rgba(100,23,181,.12); white-space:nowrap; }
+    .quem-faz { padding: var(--section) 0; color: var(--offwhite); background: transparent; }
+    .quem-grid { display:grid; grid-template-columns: minmax(220px,0.8fr) 1.2fr; gap: clamp(28px,5vw,64px); align-items:center; }
+    .quem-foto { margin:0; }
+    .quem-foto-box { aspect-ratio: 4/5; border-radius:18px; border:1px dashed rgba(179,157,240,.5); background: rgba(255,255,255,.03); display:flex; align-items:center; justify-content:center; color: var(--accent-text); font-size:13px; letter-spacing:.12em; text-transform:uppercase; }
+    .quem-texto p { font-size:16px; line-height:1.7; opacity:.85; margin-top:18px; max-width:56ch; }
+    @media (max-width: 900px) { .quem-grid { grid-template-columns:1fr; } .offer-band .offer-card { padding:26px 22px; } }
+    .faq { padding: var(--section) 0; color: var(--offwhite); background: transparent; }
+    .faq-list { margin-top: 40px; max-width: 860px; display:grid; gap:12px; }
+    .faq-item { border:1px solid rgba(179,157,240,.2); border-radius:14px; background: rgba(255,255,255,.03); padding: 0 22px; }
+    .faq-item summary { cursor:pointer; list-style:none; padding:20px 0; font-weight:600; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary::after { content:"+"; color: var(--accent-text); font-size:22px; line-height:1; }
+    .faq-item[open] summary::after { content:"\2212"; }
+    .faq-item p { padding: 0 0 20px; font-size:15px; line-height:1.7; opacity:.82; }
+</style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
 
+  <div class="launch-bar" role="note">Lançamento: página por R$ 500 até 31/12</div>
   <header class="site-header" id="nav">
     <div class="header-top">
       <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile">
@@ -946,7 +1093,6 @@
       <li><a href="#solucoes">Soluções</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
-      <li><a href="#contato">Contato</a></li>
     </ul>
 
     <ul class="nav-mobile" id="nav-mobile">
@@ -954,7 +1100,6 @@
       <li><a href="#solucoes">Soluções</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
-      <li><a href="#contato">Contato</a></li>
     </ul>
   </header>
 
@@ -965,53 +1110,200 @@
 
       <!-- Slide 1: promoção de lançamento -->
       <div class="slide active" data-slide="0">
-        <div class="slide-media"><video class="slide-video" muted autoplay loop playsinline preload="metadata" poster="img/hero.webp" aria-hidden="true"><source src="img/video/promo.mp4" type="video/mp4"></video></div>
+        <div class="slide-media"><video class="slide-video" muted autoplay loop playsinline preload="metadata" aria-hidden="true"><source src="img/video/hero-banner.mp4" type="video/mp4"></video></div>
         <div class="slide-content">
-          <span class="slide-badge"><i class="fas fa-chart-line"></i> Landing page + analytics</span>
-          <h1>Sua empresa no digital <em>por R$ 500</em></h1>
-          <p class="slide-sub">Landing page profissional + mapa de calor para entender quem visita seu site. Só até 31/12.</p>
-          <a href="#contato" class="slide-link" data-open-contact>Quero minha landing page</a>
-          <p class="slide-seal">Oferta de lançamento · até 31/12/2026</p>
+          <span class="slide-badge"><i class="fab fa-whatsapp"></i> Página própria no ar</span>
+          <h1>Seu negócio com página própria, <em>pronta para receber clientes no WhatsApp.</em></h1>
+          <p class="slide-sub">Landing page feita para o celular, com botão direto para o seu WhatsApp. Oferta de lançamento: R$ 500 até 31/12.</p>
+          <div class="slide-cta">
+            <a href="https://wa.me/5511978332614?text=Oi%2C%20vi%20o%20site%20e%20quero%20a%20p%C3%A1gina%20de%20R%24%20500." class="slide-link" target="_blank" rel="noopener">Quero minha página no WhatsApp</a>
+            <a href="#" class="hero-alt" data-open-contact>Prefiro enviar uma mensagem</a>
+            <p class="slide-guar">Entrada de 50% para começar · Entrega em 7 a 10 dias úteis · Atendimento em todo o Brasil</p>
+            <p class="slide-seal">Oferta de lançamento · até 31/12/2026</p>
+          </div>
         </div>
       </div>
 
     </section>
 
+    <!-- TRANSIÇÃO: faixa roxa sobe e cobre a tela antes de Soluções -->
+    <div class="bg-continuo">
+  <div class="curve-stage" aria-hidden="true">
+      <div class="curve-sticky">
+        <svg class="curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="lz-curve-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#2E0A5E" />
+              <stop offset="1" stop-color="#2A0853" />
+            </linearGradient>
+          </defs>
+          <path class="curve-path" fill="url(#lz-curve-grad)" d="M 0 0 H 100 V 0 Q 50 0 0 0 Z" />
+        </svg>
+      </div>
+    </div>
+
     <!-- 02 · SOLUÇÕES -->
+    <section class="pra-quem" id="pra-quem">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Pra quem é</span>
+            <h2 class="title">Se algum desses problemas <em>é seu, a página resolve.</em></h2>
+          </div>
+        </div>
+        <div class="pra-quem-grid">
+          <article class="pra-card reveal"><h3 class="pra-dor">Só tenho Instagram e perco cliente que pesquisa no Google</h3><p>Sua página mostra o que você faz e facilita o contato de quem procura você pelo celular.</p></article>
+          <article class="pra-card reveal"><h3 class="pra-dor">Respondo a mesma pergunta o dia todo no WhatsApp</h3><p>A página explica o seu trabalho e responde as dúvidas mais comuns antes do cliente chamar.</p></article>
+          <article class="pra-card reveal"><h3 class="pra-dor">Não sei se o que eu posto traz cliente</h3><p>Com a mensuração instalada, você passa a ver de onde chegam as visitas e os contatos.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer-band" id="oferta">
+      <div class="wrap">
+          <div class="offer-card">
+            <div class="offer-top">
+              <div>
+                <div class="offer-old">Preço de lançamento</div>
+                <div class="offer-price"><small>R$</small>500,00</div>
+              </div>
+              <span class="offer-badge">&#10024; Oferta de lançamento · até 31/12/2026</span>
+            </div>
+            <div class="offer-body">
+              <div>
+                <h2 class="offer-title">Quer dar o <em>primeiro passo?</em></h2>
+                <p class="offer-text">Você leva uma landing page profissional com a mensuração já instalada, para acompanhar os resultados desde o primeiro dia. É uma forma de começar sem pagar caro por algo que ainda não sabe se vai dar certo.</p>
+                <ul class="offer-list">
+                  <li><i class="fas fa-check"></i>Desenvolvimento de landing page responsiva.</li>
+                  <li><i class="fas fa-check"></i>Configuração do Google Analytics 4.</li>
+                  <li><i class="fas fa-check"></i>Configuração do Meta Pixel.</li>
+                  <li><i class="fas fa-check"></i>Configuração de eventos de mensuração.</li>
+                  <li><i class="fas fa-check"></i>Microsoft Clarity com mapas de calor.</li>
+                </ul>
+                <a href="#contato" class="btn btn-lime offer-cta" data-open-contact>Quero minha landing page &rarr;</a>
+                <p class="offer-micro">Pagamento único &bull; Entrega em 7 a 10 dias úteis &bull; Fale direto comigo</p>
+                <p class="offer-micro">*Domínio pago à parte, a partir de R$ 40,00/ano.</p>
+              </div>
+              <figure class="offer-visual"><img src="img/imgpromo.png" alt="Exemplo de landing page com a oferta de lançamento da LaZenith" loading="lazy"></figure>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="showcase" id="projetos">
+      <div class="showcase-stage">
+          <div class="s-card" data-i="0"><img class="s-img" src="img/projeto-1.webp" alt="Exemplo de landing page: Personal trainer" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+          <div class="s-card" data-i="1"><img class="s-img" src="img/projeto-2.webp" alt="Exemplo de landing page: Salão de beleza" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+          <div class="s-card" data-i="2"><img class="s-img" src="img/projeto-3.webp" alt="Exemplo de landing page: Pet shop" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+          <div class="s-card" data-i="3"><img class="s-img" src="img/projeto-4.webp" alt="Exemplo de landing page: Oficina automotiva" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+          <div class="s-card" data-i="4"><img class="s-img" src="img/projeto-5.webp" alt="Exemplo de landing page: Terapia" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+          <div class="s-card" data-i="5"><img class="s-img" src="img/projeto-6.webp" alt="Exemplo de landing page: Restaurante e delivery" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+        <p class="showcase-line">Exemplos criados para mostrar o estilo de cada segmento.</p>
+      </div>
+    </section>
+
+    <!-- 05 · OFERTA DE LANÇAMENTO -->
+    <!-- 06 · COMO FUNCIONA -->
+    <section class="process section-dark" id="como-funciona">
+      <div class="wrap">
+        <div class="process-head reveal">
+          <span class="eyebrow">Como funciona</span>
+          <h2 class="title">Como a gente trabalha, <em>do começo ao ar.</em></h2>
+        </div>
+
+        <div class="process-timeline" aria-hidden="true">
+          <svg viewBox="0 0 100 56" preserveAspectRatio="none">
+            <path class="tl-arc" d="M12.5 28 Q25 4 37.5 28"/>
+            <path class="tl-line" d="M37.5 28 L62.5 28"/>
+            <path class="tl-arc" d="M62.5 28 Q75 4 87.5 28"/>
+          </svg>
+          <span class="tl-dot" style="left:12.5%"></span>
+          <span class="tl-dot" style="left:37.5%"></span>
+          <span class="tl-dot" style="left:62.5%"></span>
+          <span class="tl-dot" style="left:87.5%"></span>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <i class="fa-solid fa-comments step-icon" aria-hidden="true"></i>
+            </div>
+            <h3>Entendimento</h3>
+            <p>Primeiro a gente conversa para entender o que você faz, quem são seus clientes e o que espera do site.</p>
+            <span class="step-tag">01 • Briefing &amp; Alinhamento</span>
+          </div>
+          <div class="step reveal">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <i class="fa-solid fa-sitemap step-icon" aria-hidden="true"></i>
+            </div>
+            <h3>Planejamento</h3>
+            <p>Com isso, desenhamos a estrutura, a estratégia e o visual que combinam com o seu jeito de trabalhar.</p>
+            <span class="step-tag">02 • Estrutura &amp; UX</span>
+          </div>
+          <div class="step reveal">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <i class="fa-solid fa-laptop-code step-icon" aria-hidden="true"></i>
+            </div>
+            <h3>Desenvolvimento</h3>
+            <p>Aí é a mão na massa. A página ganha forma e você acompanha cada etapa, podendo opinar no caminho.</p>
+            <span class="step-tag">03 • Código &amp; Interface</span>
+          </div>
+          <div class="step reveal">
+            <div class="step-top">
+              <span class="step-num">04</span>
+              <i class="fa-solid fa-rocket step-icon" aria-hidden="true"></i>
+            </div>
+            <h3>Publicação</h3>
+            <p>No fim, deixamos tudo configurado, publicamos e te explicamos os próximos passos.</p>
+            <span class="step-tag">04 • Lançamento &amp; No Ar</span>
+          </div>
+        </div>
+        <div class="process-info reveal">
+          <div><strong>No ar em 7 a 10 dias úteis</strong><span>Prazo para a sua página ficar pronta.</span></div>
+          <div><strong>Entrada de 50% para começar</strong><span>Forma de pagamento do projeto.</span></div>
+          <div><strong>O que você me envia</strong><span>Logo, fotos, textos, horário de atendimento e endereço.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · CONTATO -->
     <section class="solutions section-dark" id="solucoes">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow">Soluções</span>
-            <h2 class="title">Por onde a gente <em>pode começar?</em></h2>
+            <span class="eyebrow">Quer ir além?</span>
+            <h2 class="title">Por onde <em>podemos começar?</em></h2>
           </div>
-          <p class="lead">Cada serviço cuida de uma parte da sua presença digital. Você escolhe por onde quer começar e, se fizer sentido, vai somando depois.</p>
+          <p class="lead">Cada serviço atende a uma necessidade específica da estrutura digital do seu negócio. Você pode começar pelo que faz mais sentido para seus objetivos e ampliar essa estrutura conforme suas necessidades evoluem.</p>
         </div>
 
         <div class="service-grid">
           <article class="service-card reveal featured">
             <div class="service-top"><span class="service-num">01</span><span class="service-badge">Ponto de partida</span></div>
-            <h3>Sites &amp; Landing Pages</h3>
+            <h3>Site completo</h3>
             <p>Uma página que apresenta você, explica o que você faz e facilita o contato. Pensada para o celular, porque é lá que a maioria das pessoas te encontra.</p>
             <ul><li>Criação de páginas e seções</li><li>Otimização de layouts para celular</li><li>Integração de formulários</li></ul>
             <div class="service-foot">
-              <span class="service-price">A partir de R$ 1.500<small>Valor conforme escopo e estrutura do projeto.</small></span>
+              <span class="service-price">A partir de R$ 1.200<small>Valor conforme escopo e estrutura do projeto.</small></span>
               <a class="service-btn primary" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20um%20site." target="_blank" rel="noopener">Pedir orçamento</a>
             </div>
           </article>
           <article class="service-card reveal">
             <div class="service-top"><span class="service-num">02</span></div>
-            <h3>Mensuração &amp; Inteligência Digital</h3>
+            <h3>Saber de onde vêm seus clientes</h3>
             <p>Quer saber quem visita o seu site e o que faz lá? A gente instala as ferramentas certas para você enxergar isso.</p>
             <ul><li>Google Analytics 4 e Tag Manager</li><li>Meta Pixel e eventos de conversão</li><li>Microsoft Clarity com mapas de calor</li><li>Dashboards e relatórios</li></ul>
             <div class="service-foot">
-              <span class="service-price">A partir de R$ 400<small>Serviço conforme escopo.</small></span>
+              <span class="service-price">A partir de R$ 350<small>Serviço conforme escopo.</small></span>
               <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20mensura%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir orçamento</a>
             </div>
           </article>
           <article class="service-card reveal">
             <div class="service-top"><span class="service-num">03</span></div>
-            <h3>Tráfego Pago</h3>
+            <h3>Anúncios no Google e Instagram</h3>
             <p>Às vezes o site precisa de gente chegando. A gente monta campanhas no Google e no Instagram para levar as pessoas certas até você.</p>
             <ul><li>Planejamento e otimização de campanhas</li><li>Criação e monitoramento de campanhas</li><li>Monitoramento de públicos</li></ul>
             <div class="service-foot">
@@ -1021,147 +1313,84 @@
           </article>
         </div>
 
-        <div class="extras-head reveal"><h3>Complemente seu projeto</h3><p>Estes são serviços de apoio. Se algum fizer sentido, a gente calcula junto.</p></div>
-        <div class="extras-grid reveal">
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>SEO Local</h4><span>R$ 500</span></div></div>
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Perfil da Empresa no Google</h4><span>R$ 350</span></div></div>
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Conformidade LGPD</h4><span>R$ 400</span></div></div>
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Site bilíngue PT/EN</h4><span>R$ 500</span></div></div>
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Dashboard de métricas</h4><span>R$ 400</span></div></div>
-            <div class="extra-card"><span class="extra-plus">+</span><div><h4>Relatório mensal</h4><span>A partir de R$ 250/mês</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 · PORTFÓLIO -->
-    <section class="portfolio" id="projetos">
-      <div class="wrap">
-        <span class="eyebrow reveal">Projetos</span>
-        <h2 class="title reveal">Um exemplo de como isso <em>funciona na prática.</em></h2>
-        <p class="lead reveal">Esse é o site do Daniel Noffs, personal trainer que precisava apresentar melhor o próprio trabalho.</p>
-
-        <article class="case reveal">
-          <div class="case-media">
-            <img class="mock-desktop" src="img/portfolio-desktop.webp" alt="Mockup de desktop do site do Daniel Noffs" width="1400" height="788" loading="lazy">
-            <img class="mock-mobile" src="img/portfolio-mobile.webp" alt="Mockup de celular do site do Daniel Noffs" width="800" height="436" loading="lazy">
-          </div>
-
-          <div class="case-info">
-            <span class="tag">Projeto publicado</span>
-            <h3>Daniel Noffs</h3>
-            <div class="role">Personal Trainer</div>
-            <p>Aqui a gente apresentou os serviços e os planos, e deixou o caminho até o contato bem simples. A mensuração também está instalada, para acompanhar o que acontece no site.</p>
-            <p class="case-tags">Website · UX/UI Design · Desenvolvimento · Mensuração</p>
-            <a class="case-link" href="https://danielnoffs.com.br/" target="_blank" rel="noopener">Conhecer projeto <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </article>
-
-        <p class="portfolio-closing reveal">Todo projeto começa com uma conversa. Que tal a próxima ser a sua?</p>
-      </div>
-    </section>
-
-    <!-- 04 · DIFERENCIAIS -->
-    <section class="editorial">
-      <div class="wrap editorial-grid">
-        <div class="editorial-media reveal">
-          <img src="img/IdentidadeVisual.png" alt="Detalhe de composição visual da LaZenith" loading="lazy">
-        </div>
-        <div class="reveal">
-          <span class="eyebrow">Diferenciais</span>
-          <h2 class="title">Por que um site bonito <em>também precisa funcionar?</em></h2>
-          <p>Um site bonito que ninguém entende não traz cliente. Por isso cada escolha, da forma como a página se organiza até a ordem das informações, tem um motivo. Clareza, funcionalidade e estratégia andam juntas aqui.</p>
-          <ul class="pillars">
-            <li><strong>Design estratégico</strong><span>Cada tela existe para cumprir um objetivo.</span></li>
-            <li><strong>Experiência do usuário</strong><span>Navegação simples e caminhos claros.</span></li>
-            <li><strong>Tecnologia aplicada</strong><span>Código limpo, rápido e responsivo.</span></li>
-            <li><strong>Decisões orientadas por dados</strong><span>Mensuração instalada desde o início.</span></li>
+        <div class="extras-simple reveal">
+          <h3>Complemente seu projeto</h3>
+          <ul>
+            <li><span>SEO Local<small>Apareça nas buscas de quem procura seu serviço na sua região.</small></span><strong>R$ 300</strong></li>
+            <li><span>Perfil da Empresa no Google<small>Sua empresa aparece no Google Maps, com fotos, horário e contato.</small></span><strong>R$ 150</strong></li>
+            <li><span>Conformidade LGPD<small>Site adequado à lei de proteção de dados, com aviso de cookies e política de privacidade.</small></span><strong>R$ 250</strong></li>
+            <li><span>Site bilíngue PT/EN<small>Seu site também em inglês, para atender clientes de fora.</small></span><strong>R$ 400</strong></li>
+            <li><span>Relatório mensal<small>Resumo do que aconteceu no site no mês e o que dá para melhorar.</small></span><strong>A partir de R$ 250/mês</strong></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 05 · OFERTA DE LANÇAMENTO -->
-    <section class="offer section-dark" id="oferta">
+    <!-- 03 · PORTFÓLIO -->
+    <!-- 03 · PROJETOS (cards que entram conforme a rolagem, depois a oferta) -->
+
+    <section class="quem-faz" id="quem-faz">
+      <div class="wrap quem-grid">
+        <figure class="quem-foto reveal"><div class="quem-foto-box"><span>Foto em breve</span></div></figure>
+        <div class="quem-texto reveal">
+          <span class="eyebrow">Quem faz</span>
+          <h2 class="title">Quem está por trás da <em>LaZenith</em></h2>
+          <p>Sou a profissional por trás da LaZenith. Acredito que todo negócio, independentemente do seu tamanho, merece uma presença digital profissional, capaz de transmitir confiança e mostrar o valor do que oferece.</p>
+          <p>Meu trabalho é entender a realidade de cada negócio e transformar suas necessidades em Landing Pages estratégicas, com design, clareza e foco em resultados. Tudo pensado para ajudar pequenos negócios e profissionais autônomos a conquistar seu espaço no digital.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
       <div class="wrap">
-        <div class="offer-card reveal">
+        <div class="section-head reveal">
           <div>
-            <div class="offer-kicker">LaZenith Studio · Condição especial</div>
-            <div class="offer-price"><small>R$</small>500,00</div>
-            <span class="offer-badge">Oferta de lançamento · até 31/12/2026</span>
-            <h2 class="offer-title">Quer dar o <em>primeiro passo?</em></h2>
-            <p class="offer-text">Você leva uma landing page profissional com a mensuração já instalada, para acompanhar os resultados desde o primeiro dia. É uma forma de começar sem pagar caro por algo que ainda não sabe se vai dar certo.</p>
-            <ul class="offer-list">
-              <li><i class="fas fa-check"></i>Desenvolvimento de landing page responsiva.</li>
-              <li><i class="fas fa-check"></i>Configuração do Google Analytics 4.</li>
-              <li><i class="fas fa-check"></i>Configuração do Meta Pixel.</li>
-              <li><i class="fas fa-check"></i>Configuração de eventos de mensuração.</li>
-              <li><i class="fas fa-check"></i>Microsoft Clarity com mapas de calor.</li>
-            </ul>
-            <a href="#contato" class="btn btn-lime" data-open-contact>Quero minha landing page</a>
+            <span class="eyebrow">Perguntas frequentes</span>
+            <h2 class="title">Antes de <em>começar</em></h2>
           </div>
-
-          <aside class="offer-side">
-            <h3>Por que este valor?</h3>
-            <p>Estou abrindo com um preço de lançamento para conquistar os primeiros clientes. Depois, a landing page parte de R$ 1.500.</p>
-            <p class="regular">O preço comercial das landing pages começa em R$ 1.500.</p>
-          </aside>
         </div>
-
-        <p class="offer-note">Domínio contratado separadamente, a partir de R$ 40, conforme extensão e período de registro escolhido. Hospedagem e outros custos externos, quando necessários, são apresentados separadamente.</p>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Existe mensalidade para ter a Landing Page?</summary>
+            <p>Não. A Landing Page não tem mensalidade obrigatória. Você paga o projeto e o site fica no ar. Acompanhamento, criação de novas seções, reformulações, novas páginas, campanhas e produção de conteúdo são orçados à parte, somente se você precisar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quem hospeda o site? A hospedagem está incluída?</summary>
+            <p>A publicação é feita no GitHub Pages, uma plataforma que oferece hospedagem gratuita para sites estáticos, dentro dos limites e condições do serviço. Se o projeto precisar de outra infraestrutura, os custos aparecem separados no orçamento.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O domínio está incluído?</summary>
+            <p>Na oferta de lançamento, o domínio (.com.br) é pago à parte, a partir de R$ 40,00 por ano. Ele fica registrado no seu CPF ou CNPJ, e a renovação fica sob a sua responsabilidade.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vocês emitem nota fiscal?</summary>
+            <p>Sim. A LaZenith Studio é uma empresa formalizada e emite nota fiscal dos serviços contratados, conforme a legislação vigente.</p>
+          </details>
+          <details class="faq-item">
+            <summary>A página aparece no Google?</summary>
+            <p>A Landing Page tem configurações básicas de SEO e pode receber a configuração inicial do Google Search Console e do Google Analytics 4, conforme o escopo contratado. Também solicitamos a indexação ao Google. Esse processo não garante prazo para aparecer nos resultados nem posições específicas.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quantas alterações estão inclusas depois da entrega?</summary>
+            <p>O projeto inclui até 2 rodadas de ajustes após a apresentação da primeira versão, desde que estejam dentro do escopo aprovado. Mudanças estruturais, novas funcionalidades ou pedidos que ampliem o projeto são orçados à parte.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Os 7 a 10 dias úteis dependem do material do cliente?</summary>
+            <p>Sim. O prazo começa após a confirmação do pagamento inicial, do briefing preenchido e do recebimento dos materiais, como textos, logotipo, imagens e dados de contato. Se algum material faltar, a gente alinha alternativas. Atrasos no envio de informações ou aprovações podem impactar o prazo de entrega.</p>
+          </details>
+        </div>
       </div>
     </section>
 
-    <!-- 06 · COMO FUNCIONA -->
-    <section class="process" id="como-funciona">
+    <section class="cta-final" id="fale-conosco">
       <div class="wrap">
-        <div class="process-head reveal">
-          <span class="eyebrow">Como funciona</span>
-          <h2 class="title">Como a gente trabalha, <em>do começo ao ar.</em></h2>
-        </div>
-
-        <div class="steps">
-          <div class="step reveal">
-            <div class="step-num">01</div>
-            <h3>Entendimento</h3>
-            <p>Primeiro a gente conversa para entender o que você faz, quem são seus clientes e o que espera do site.</p>
-          </div>
-          <div class="step reveal">
-            <div class="step-num">02</div>
-            <h3>Planejamento</h3>
-            <p>Com isso, desenhamos a estrutura, a estratégia e o visual que combinam com o seu jeito de trabalhar.</p>
-          </div>
-          <div class="step reveal">
-            <div class="step-num">03</div>
-            <h3>Desenvolvimento</h3>
-            <p>Aí é a mão na massa. A página ganha forma e você acompanha cada etapa, podendo opinar no caminho.</p>
-          </div>
-          <div class="step reveal">
-            <div class="step-num">04</div>
-            <h3>Publicação</h3>
-            <p>No fim, deixamos tudo configurado, publicamos e te explicamos os próximos passos.</p>
-          </div>
-        </div>
+        <h2 class="title reveal">Vamos colocar seu negócio <em>no ar?</em></h2>
+        <p class="lead reveal">Chame no WhatsApp e a gente combina o próximo passo.</p>
+        <a class="btn btn-lime reveal" href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener">Chamar no WhatsApp &rarr;</a>
       </div>
     </section>
 
-    <!-- 07 · CONTATO -->
-    <section class="contact" id="contato">
-      <div class="wrap contact-grid">
-        <div class="contact-info reveal">
-          <span class="eyebrow">Contato</span>
-          <h2 class="title">Me conta o que <em>você precisa.</em></h2>
-          <p class="lead">Não precisa saber termos técnicos. Escreva do seu jeito que a gente entende e te responde com a melhor opção.</p>
-
-          <div class="contact-icons">
-            <a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            <a href="https://www.instagram.com/lazenith.studio/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
-            <button type="button" class="contact-icon-btn" id="open-contact" aria-haspopup="dialog" aria-controls="contact-modal" aria-label="Abrir formulário de contato" title="Formulário de contato"><i class="fas fa-comment-dots"></i></button>
-          </div>
-
-
-          <p class="contact-note">Atendemos clientes de forma remota, em todo o Brasil.</p>
-        </div>
-
+    <!-- Formulário de contato (modal), aberto pelos botões do site -->
         <div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
           <div class="contact-modal-box">
             <button type="button" class="contact-modal-close" id="close-contact" aria-label="Fechar formulário">&times;</button>
@@ -1207,9 +1436,9 @@
         </form>
           </div>
         </div>
-      </div>
-    </section>
 
+
+  </div>
   </main>
 
   <!-- RODAPÉ -->
@@ -1219,34 +1448,18 @@
         <div class="footer-brand">
           <img src="img/logo-light.png" alt="LaZenith Studio" width="560" height="363" loading="lazy">
           <p>LaZenith Studio · Design, tecnologia e soluções digitais.</p>
+          <p class="footer-note">Santo André, SP · atendimento em todo o Brasil</p>
         </div>
 
-        <nav>
-          <h4>Navegação</h4>
-          <ul>
-            <li><a href="#inicio">Início</a></li>
-            <li><a href="#solucoes">Soluções</a></li>
-            <li><a href="#projetos">Projetos</a></li>
-            <li><a href="#como-funciona">Como funciona</a></li>
-            <li><a href="#contato">Contato</a></li>
-          </ul>
-        </nav>
 
-        <div>
-          <h4>Serviços</h4>
-          <ul>
-            <li><a href="#solucoes">Sites &amp; Landing Pages</a></li>
-            <li><a href="#solucoes">Mensuração &amp; Inteligência Digital</a></li>
-            <li><a href="#solucoes">Tráfego Pago</a></li>
-          </ul>
-        </div>
 
-        <div>
+        <div class="footer-contact">
           <h4>Contato</h4>
-          <ul>
-            <li><a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="https://www.instagram.com/lazenith.studio/" target="_blank" rel="noopener">Instagram</a></li>
-          </ul>
+          <div class="footer-btns">
+            <a class="footer-btn" href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chamar no WhatsApp</a>
+            <button type="button" class="footer-btn" data-open-contact><i class="fas fa-comment-dots"></i> Enviar mensagem</button>
+          </div>
+          <p class="footer-note">Atendimento: segunda a sexta, das 9h às 18h</p>
         </div>
       </div>
 
@@ -1457,6 +1670,89 @@
       });
 
       window.addEventListener('load', () => ScrollTrigger.refresh());
+    })();
+  </script>
+  <script>
+    // Faixa roxa: sobe de baixo, cobre a tela e depois Soluções aparece
+    (function () {
+      const stage = document.querySelector('.curve-stage');
+      if (!stage) return;
+      if (!window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        stage.remove();
+        return;
+      }
+      gsap.registerPlugin(ScrollTrigger);
+      const path = stage.querySelector('.curve-path');
+      const shape = { y: 0, c: 0 };
+      const draw = () => {
+        path.setAttribute('d', `M 0 0 H 100 V ${shape.y} Q 50 ${shape.c} 0 ${shape.y} Z`);
+      };
+      draw();
+      gsap.to(shape, {
+        y: 110,
+        c: 120,
+        ease: 'none',
+        onUpdate: draw,
+        scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom bottom', scrub: 1 }
+      });
+    })();
+  </script>
+  <script>
+    // Soluções surge com degradê transparente conforme a rolagem
+    (function () {
+      const wrap = document.querySelector('#solucoes .wrap');
+      if (!wrap || !window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo(wrap, { '--p': '0%' }, {
+        '--p': '125%',
+        ease: 'none',
+        scrollTrigger: { trigger: '#solucoes', start: 'top 85%', end: 'top 25%', scrub: 1 }
+      });
+    })();
+  </script>
+  <script>
+    // Serviços de apoio: o card vira ao clicar e mostra o valor no verso
+    (function () {
+      document.querySelectorAll('.extra-card.flip').forEach(card => {
+        const toggle = () => {
+          const on = card.classList.toggle('is-flipped');
+          card.setAttribute('aria-pressed', on ? 'true' : 'false');
+        };
+        card.addEventListener('click', toggle);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    // Projetos: cards entram um a um conforme a rolagem
+    (function () {
+      const sec = document.getElementById('projetos');
+      if (!sec) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!window.gsap || !window.ScrollTrigger || reduce) { sec.classList.add('static-mode'); return; }
+      gsap.registerPlugin(ScrollTrigger);
+      const cards = gsap.utils.toArray('.s-card', sec);
+      const line = sec.querySelector('.showcase-line');
+      const fromX = ['-70vw','70vw','-60vw','60vw','-80vw','80vw'];
+      const fromY = ['-40vh','-40vh','40vh','40vh','0vh','0vh'];
+      const toX   = ['-1.5vw','1vw','-0.5vw','1.5vw','-1vw','0.5vw'];
+      const toY   = ['-1vh','0.5vh','-0.5vh','1vh','0vh','-1.5vh'];
+      const toR   = [-4, 3, -2, 5, -3, 2];
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: sec, start: 'top top', end: '+=350%', pin: true, scrub: 1, anticipatePin: 1 }
+      });
+      cards.forEach((c, i) => {
+        tl.fromTo(c,
+          { xPercent: -50, yPercent: -50, x: fromX[i], y: fromY[i], scale: 0.5, rotationX: -60, rotationY: i % 2 ? 40 : -40, z: -600, opacity: 0 },
+          { x: toX[i], y: toY[i], rotation: toR[i], scale: 1, rotationX: 0, rotationY: 0, z: i * 2, opacity: 1, duration: 1, ease: 'power2.out' },
+          i * 0.7);
+      });
+      tl.to({}, { duration: 1.2 });
+      tl.to(cards, { scale: 0.6, opacity: 0, duration: 1.2, stagger: 0.06, ease: 'power1.in' });
+      tl.to(line, { opacity: 1, duration: 0.8 });
+      tl.to(line, { opacity: 0, duration: 0.6 });
     })();
   </script>
   <script src="/lz-analytics.js" defer></script>
