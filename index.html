@@ -644,18 +644,19 @@
 
     /* RODAPÉ */
     footer { background: var(--midnight); color: var(--offwhite); padding: 72px 0 36px; }
-    .footer-top { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line-dark); }
+    .footer-top { display: grid; grid-template-columns: 1.3fr 1.2fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line-dark); }
     .footer-brand img { height: 44px; width: auto; margin-bottom: 22px; }
-    .footer-brand p { font-family: var(--serif); font-size: 20px; font-style: italic; opacity: 0.85; max-width: 26ch; }
+    .footer-brand p { font-family: var(--sans); font-style: normal; font-size: 15px; line-height: 1.5; opacity: 0.75; max-width: 34ch; }
     footer h4 { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); font-weight: 500; margin-bottom: 18px; }
     footer ul { list-style: none; display: grid; gap: 10px; font-size: 15px; }
     footer ul a { opacity: 0.85; }
     footer ul a:hover { color: var(--accent-text); }
-    .footer-contact h4 { color: var(--accent-text); font-size: 13px; }
-    .footer-contact p { font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.35; opacity: 0.9; margin: 0 0 24px; max-width: 26ch; }
-    .footer-icons { display: flex; gap: 14px; }
-    .footer-icons a, .footer-icons button { width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(179,157,240,.5); background: rgba(100,23,181,.14); color: var(--accent-text); display: grid; place-items: center; font-size: 22px; text-decoration: none; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease; }
-    .footer-icons a:hover, .footer-icons button:hover { background: var(--accent-text); color: var(--midnight); border-color: var(--accent-text); transform: translateY(-2px); }
+    .footer-contact h4 { color: var(--accent-text); font-size: 13px; margin-bottom: 14px; }
+    .footer-contact p { font-family: var(--sans); font-style: normal; font-size: 15px; line-height: 1.5; opacity: 0.75; margin: 0 0 20px; max-width: 34ch; }
+    .footer-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(179,157,240,.28); background: rgba(255,255,255,.03); color: var(--offwhite); font-family: inherit; font-size: 13px; text-decoration: none; cursor: pointer; transition: background .25s ease, border-color .25s ease, transform .25s ease; }
+    .footer-btn i { color: var(--accent-text); }
+    .footer-btn:hover { background: rgba(179,157,240,.12); border-color: rgba(179,157,240,.55); transform: translateY(-2px); }
     .footer-bottom {
       display: flex;
       flex-wrap: wrap;
@@ -1023,11 +1024,58 @@
     .s-card .s-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
     .s-card::after { content:""; position:absolute; inset:0; border-radius:16px; background:linear-gradient(180deg, rgba(16,25,37,0) 45%, rgba(16,25,37,.9) 100%); pointer-events:none; z-index:0; }
     .s-card strong, .s-card span { position:relative; z-index:1; }
+    .launch-bar { position: relative; z-index: 60; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0 var(--pad); background: #E9CB86; color: #101925; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+    @media (max-width: 680px) { .launch-bar { font-size: 11px; letter-spacing: 0.04em; } .site-header { top: 40px; } }
+    .hero-alt { display:inline-block; margin-top:14px; color: var(--accent-text); font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+    .slide-guar { margin-top:16px; font-size:13px; color: var(--grey); }
+    .pra-quem, .cta-final { background: transparent; color: var(--offwhite); }
+    .pra-quem { padding: var(--section) 0; }
+    .pra-quem-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; margin-top:40px; }
+    .pra-card { border-radius:18px; padding:28px; background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025)); border:1px solid rgba(179,157,240,0.2); }
+    .pra-card h3 { font-size:17px; font-weight:600; margin-bottom:12px; }
+    .pra-card p { font-size:15px; line-height:1.6; opacity:.78; }
+    .pra-card .pra-dor { color: var(--accent-text); }
+    .cta-final { padding: var(--section) 0; text-align:center; }
+    .cta-final .title { margin: 0 auto 18px; }
+    .cta-final .lead { margin: 0 auto 30px; max-width: 46ch; opacity:.8; }
+    .process-info { display:grid; grid-template-columns: repeat(3,1fr); gap:18px; margin-top:48px; }
+    .process-info div { padding:22px; border-radius:16px; border:1px solid rgba(179,157,240,.2); background: rgba(255,255,255,.03); }
+    .process-info strong { display:block; font-weight:600; margin-bottom:6px; }
+    .process-info span { font-size:14px; opacity:.75; }
+    .extras-simple { margin-top:56px; }
+    .extras-simple h3 { font-family: var(--serif); font-weight:500; font-size:28px; margin-bottom:16px; }
+    .extras-simple ul { list-style:none; }
+    .extras-simple li { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.1); font-size:15px; }
+    .extras-simple li small { display:block; color: var(--grey); font-size:13px; margin-top:4px; }
+    .extras-simple li strong { color: var(--accent-text); font-weight:500; white-space:nowrap; }
+    .footer-note { font-size:13px; color: var(--grey); margin-top:14px; }
+    .s-card .s-tag { position:absolute; top:12px; left:12px; z-index:2; font-size:11px; padding:5px 10px; border-radius:999px; background: rgba(16,25,37,.75); color: var(--accent-text); border:1px solid rgba(179,157,240,.4); }
+    @media (max-width: 900px) { .pra-quem-grid, .process-info { grid-template-columns: 1fr; } }
+    .offer-band { padding: var(--section) 0; background: transparent; color: var(--offwhite); }
+    .offer-band .offer-card { background: linear-gradient(160deg, rgba(24,34,58,.92), rgba(16,25,37,.96)); border:1px solid rgba(100,23,181,.55); box-shadow: 0 0 60px -18px rgba(100,23,181,.7); padding:36px 40px; border-radius:22px; display:block; }
+    .offer-band .offer-price { font-size:clamp(64px,8vw,104px); line-height:1; font-weight:600; background: linear-gradient(180deg,#f3e9ff 0%,#b39df0 60%,#6417b5 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter: drop-shadow(0 0 22px rgba(100,23,181,.6)); margin-top:6px; }
+    .offer-band .offer-price small { font-size:.4em; vertical-align:top; margin-right:6px; }
+    .offer-band .offer-badge { border:1px solid rgba(179,157,240,.6); color:var(--accent-text); border-radius:999px; padding:8px 16px; font-size:13px; background:rgba(100,23,181,.12); white-space:nowrap; }
+    .quem-faz { padding: var(--section) 0; color: var(--offwhite); background: transparent; }
+    .quem-grid { display:grid; grid-template-columns: minmax(220px,0.8fr) 1.2fr; gap: clamp(28px,5vw,64px); align-items:center; }
+    .quem-foto { margin:0; }
+    .quem-foto-box { aspect-ratio: 4/5; border-radius:18px; border:1px dashed rgba(179,157,240,.5); background: rgba(255,255,255,.03); display:flex; align-items:center; justify-content:center; color: var(--accent-text); font-size:13px; letter-spacing:.12em; text-transform:uppercase; }
+    .quem-texto p { font-size:16px; line-height:1.7; opacity:.85; margin-top:18px; max-width:56ch; }
+    @media (max-width: 900px) { .quem-grid { grid-template-columns:1fr; } .offer-band .offer-card { padding:26px 22px; } }
+    .faq { padding: var(--section) 0; color: var(--offwhite); background: transparent; }
+    .faq-list { margin-top: 40px; max-width: 860px; display:grid; gap:12px; }
+    .faq-item { border:1px solid rgba(179,157,240,.2); border-radius:14px; background: rgba(255,255,255,.03); padding: 0 22px; }
+    .faq-item summary { cursor:pointer; list-style:none; padding:20px 0; font-weight:600; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary::after { content:"+"; color: var(--accent-text); font-size:22px; line-height:1; }
+    .faq-item[open] summary::after { content:"\2212"; }
+    .faq-item p { padding: 0 0 20px; font-size:15px; line-height:1.7; opacity:.82; }
 </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
 
+  <div class="launch-bar" role="note">Lançamento: página por R$ 500 até 31/12</div>
   <header class="site-header" id="nav">
     <div class="header-top">
       <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile">
@@ -1045,7 +1093,6 @@
       <li><a href="#solucoes">Soluções</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
-      <li><a href="#contato">Contato</a></li>
     </ul>
 
     <ul class="nav-mobile" id="nav-mobile">
@@ -1053,7 +1100,6 @@
       <li><a href="#solucoes">Soluções</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
-      <li><a href="#contato">Contato</a></li>
     </ul>
   </header>
 
@@ -1066,11 +1112,13 @@
       <div class="slide active" data-slide="0">
         <div class="slide-media"><video class="slide-video" muted autoplay loop playsinline preload="metadata" aria-hidden="true"><source src="img/video/hero-banner.mp4" type="video/mp4"></video></div>
         <div class="slide-content">
-          <span class="slide-badge"><i class="fas fa-chart-line"></i> Landing page + analytics</span>
-          <h1>Sua empresa no digital <em>por R$ 500</em></h1>
-          <p class="slide-sub">Landing page profissional + mapa de calor para entender quem visita seu site. Só até 31/12.</p>
+          <span class="slide-badge"><i class="fab fa-whatsapp"></i> Página própria no ar</span>
+          <h1>Seu negócio com página própria, <em>pronta para receber clientes no WhatsApp.</em></h1>
+          <p class="slide-sub">Landing page feita para o celular, com botão direto para o seu WhatsApp. Oferta de lançamento: R$ 500 até 31/12.</p>
           <div class="slide-cta">
-            <a href="#contato" class="slide-link" data-open-contact>Quero minha landing page</a>
+            <a href="https://wa.me/5511978332614?text=Oi%2C%20vi%20o%20site%20e%20quero%20a%20p%C3%A1gina%20de%20R%24%20500." class="slide-link" target="_blank" rel="noopener">Quero minha página no WhatsApp</a>
+            <a href="#" class="hero-alt" data-open-contact>Prefiro enviar uma mensagem</a>
+            <p class="slide-guar">Entrada de 50% para começar · Entrega em 7 a 10 dias úteis · Atendimento em todo o Brasil</p>
             <p class="slide-seal">Oferta de lançamento · até 31/12/2026</p>
           </div>
         </div>
@@ -1085,8 +1133,8 @@
         <svg class="curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
           <defs>
             <linearGradient id="lz-curve-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#6417B5" />
-              <stop offset="1" stop-color="#550CA3" />
+              <stop offset="0" stop-color="#2E0A5E" />
+              <stop offset="1" stop-color="#2A0853" />
             </linearGradient>
           </defs>
           <path class="curve-path" fill="url(#lz-curve-grad)" d="M 0 0 H 100 V 0 Q 50 0 0 0 Z" />
@@ -1095,77 +1143,28 @@
     </div>
 
     <!-- 02 · SOLUÇÕES -->
-    <section class="solutions section-dark" id="solucoes">
+    <section class="pra-quem" id="pra-quem">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow">Soluções</span>
-            <h2 class="title">Por onde <em>podemos começar?</em></h2>
+            <span class="eyebrow">Pra quem é</span>
+            <h2 class="title">Se algum desses problemas <em>é seu, a página resolve.</em></h2>
           </div>
-          <p class="lead">Cada serviço atende a uma necessidade específica da estrutura digital do seu negócio. Você pode começar pelo que faz mais sentido para seus objetivos e ampliar essa estrutura conforme suas necessidades evoluem.</p>
         </div>
-
-        <div class="service-grid">
-          <article class="service-card reveal featured">
-            <div class="service-top"><span class="service-num">01</span><span class="service-badge">Ponto de partida</span></div>
-            <h3>Sites &amp; Landing Pages</h3>
-            <p>Uma página que apresenta você, explica o que você faz e facilita o contato. Pensada para o celular, porque é lá que a maioria das pessoas te encontra.</p>
-            <ul><li>Criação de páginas e seções</li><li>Otimização de layouts para celular</li><li>Integração de formulários</li></ul>
-            <div class="service-foot">
-              <span class="service-price">A partir de R$ 1.200<small>Valor conforme escopo e estrutura do projeto.</small></span>
-              <a class="service-btn primary" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20um%20site." target="_blank" rel="noopener">Pedir orçamento</a>
-            </div>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-top"><span class="service-num">02</span></div>
-            <h3>Mensuração &amp; Inteligência Digital</h3>
-            <p>Quer saber quem visita o seu site e o que faz lá? A gente instala as ferramentas certas para você enxergar isso.</p>
-            <ul><li>Google Analytics 4 e Tag Manager</li><li>Meta Pixel e eventos de conversão</li><li>Microsoft Clarity com mapas de calor</li><li>Dashboards e relatórios</li></ul>
-            <div class="service-foot">
-              <span class="service-price">A partir de R$ 350<small>Serviço conforme escopo.</small></span>
-              <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20mensura%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir orçamento</a>
-            </div>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-top"><span class="service-num">03</span></div>
-            <h3>Tráfego Pago</h3>
-            <p>Às vezes o site precisa de gente chegando. A gente monta campanhas no Google e no Instagram para levar as pessoas certas até você.</p>
-            <ul><li>Planejamento e otimização de campanhas</li><li>Criação e monitoramento de campanhas</li><li>Monitoramento de públicos</li></ul>
-            <div class="service-foot">
-              <span class="service-price">Orçamento sob consulta<small>Varia conforme objetivo e verba de mídia.</small></span>
-              <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20tr%C3%A1fego%20pago." target="_blank" rel="noopener">Pedir orçamento</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="extras-head reveal"><h3>Complemente seu projeto</h3><p>Estes são serviços de apoio. Se algum fizer sentido, a gente calcula junto.</p></div>
-        <div class="extras-grid reveal">
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>SEO Local</h4><span class="flip-desc">Apareça nas buscas de quem procura seu serviço na sua região.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>SEO Local</h4><span class="flip-price">R$ 300</span></div></div></div></div>
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Perfil da Empresa no Google</h4><span class="flip-desc">Sua empresa aparece no Google Maps, com fotos, horário e contato.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>Perfil da Empresa no Google</h4><span class="flip-price">R$ 150</span></div></div></div></div>
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Conformidade LGPD</h4><span class="flip-desc">Site adequado à lei de proteção de dados, com aviso de cookies e política de privacidade.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>Conformidade LGPD</h4><span class="flip-price">R$ 250</span></div></div></div></div>
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Site bilíngue PT/EN</h4><span class="flip-desc">Seu site também em inglês, para atender clientes de fora.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>Site bilíngue PT/EN</h4><span class="flip-price">R$ 400</span></div></div></div></div>
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Dashboard de métricas</h4><span class="flip-desc">Painel simples para acompanhar visitas e contatos do site.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>Dashboard de métricas</h4><span class="flip-price">R$ 350</span></div></div></div></div>
-            <div class="extra-card flip" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner"><div class="flip-face flip-front"><span class="extra-plus">+</span><div><h4>Relatório mensal</h4><span class="flip-desc">Resumo do que aconteceu no site no mês e o que dá para melhorar.</span></div><i class="fas fa-arrow-right flip-arrow" aria-hidden="true"></i></div><div class="flip-face flip-back"><div><h4>Relatório mensal</h4><span class="flip-price">A partir de R$ 250/mês</span></div></div></div></div>
+        <div class="pra-quem-grid">
+          <article class="pra-card reveal"><h3 class="pra-dor">Só tenho Instagram e perco cliente que pesquisa no Google</h3><p>Sua página mostra o que você faz e facilita o contato de quem procura você pelo celular.</p></article>
+          <article class="pra-card reveal"><h3 class="pra-dor">Respondo a mesma pergunta o dia todo no WhatsApp</h3><p>A página explica o seu trabalho e responde as dúvidas mais comuns antes do cliente chamar.</p></article>
+          <article class="pra-card reveal"><h3 class="pra-dor">Não sei se o que eu posto traz cliente</h3><p>Com a mensuração instalada, você passa a ver de onde chegam as visitas e os contatos.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- 03 · PORTFÓLIO -->
-    <!-- 03 · PROJETOS (cards que entram conforme a rolagem, depois a oferta) -->
-    <section class="showcase" id="projetos">
-      <div class="showcase-stage">
-          <div class="s-card" data-i="0"><img class="s-img" src="img/projeto-1.webp" alt="Exemplo de landing page: Personal trainer" loading="lazy" width="1200" height="900"><strong>LP fictícia 1</strong><span>Personal trainer</span></div>
-          <div class="s-card" data-i="1"><img class="s-img" src="img/projeto-2.webp" alt="Exemplo de landing page: Alianças e joias" loading="lazy" width="1200" height="900"><strong>LP fictícia 2</strong><span>Alianças e joias</span></div>
-          <div class="s-card" data-i="2"><img class="s-img" src="img/projeto-3.webp" alt="Exemplo de landing page: Pet shop" loading="lazy" width="1200" height="900"><strong>LP fictícia 3</strong><span>Pet shop</span></div>
-          <div class="s-card" data-i="3"><img class="s-img" src="img/projeto-4.webp" alt="Exemplo de landing page: Oficina automotiva" loading="lazy" width="1200" height="900"><strong>LP fictícia 4</strong><span>Oficina automotiva</span></div>
-          <div class="s-card" data-i="4"><img class="s-img" src="img/projeto-5.webp" alt="Exemplo de landing page: Terapia" loading="lazy" width="1200" height="900"><strong>LP fictícia 5</strong><span>Terapia</span></div>
-          <div class="s-card" data-i="5"><img class="s-img" src="img/projeto-6.webp" alt="Exemplo de landing page: Inglês para crianças" loading="lazy" width="1200" height="900"><strong>LP fictícia 6</strong><span>Inglês para crianças</span></div>
-        <p class="showcase-line">Seu próximo site começa aqui.</p>
-        <div class="showcase-offer">
+    <section class="offer-band" id="oferta">
+      <div class="wrap">
           <div class="offer-card">
             <div class="offer-top">
               <div>
-                <div class="offer-old">De <s>R$ 1.500,00</s></div>
+                <div class="offer-old">Preço de lançamento</div>
                 <div class="offer-price"><small>R$</small>500,00</div>
               </div>
               <span class="offer-badge">&#10024; Oferta de lançamento · até 31/12/2026</span>
@@ -1182,13 +1181,24 @@
                   <li><i class="fas fa-check"></i>Microsoft Clarity com mapas de calor.</li>
                 </ul>
                 <a href="#contato" class="btn btn-lime offer-cta" data-open-contact>Quero minha landing page &rarr;</a>
-                <p class="offer-micro">Sem mensalidades &bull; Entrega rápida &bull; Fale direto comigo</p>
+                <p class="offer-micro">Pagamento único &bull; Entrega em 7 a 10 dias úteis &bull; Fale direto comigo</p>
                 <p class="offer-micro">*Domínio pago à parte, a partir de R$ 40,00/ano.</p>
               </div>
               <figure class="offer-visual"><img src="img/imgpromo.png" alt="Exemplo de landing page com a oferta de lançamento da LaZenith" loading="lazy"></figure>
             </div>
           </div>
-        </div>
+      </div>
+    </section>
+
+    <section class="showcase" id="projetos">
+      <div class="showcase-stage">
+          <div class="s-card" data-i="0"><img class="s-img" src="img/projeto-1.webp" alt="Exemplo de landing page: Personal trainer" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+          <div class="s-card" data-i="1"><img class="s-img" src="img/projeto-2.webp" alt="Exemplo de landing page: Salão de beleza" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+          <div class="s-card" data-i="2"><img class="s-img" src="img/projeto-3.webp" alt="Exemplo de landing page: Pet shop" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+          <div class="s-card" data-i="3"><img class="s-img" src="img/projeto-4.webp" alt="Exemplo de landing page: Oficina automotiva" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+          <div class="s-card" data-i="4"><img class="s-img" src="img/projeto-5.webp" alt="Exemplo de landing page: Terapia" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+          <div class="s-card" data-i="5"><img class="s-img" src="img/projeto-6.webp" alt="Exemplo de landing page: Restaurante e delivery" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
+        <p class="showcase-line">Exemplos criados para mostrar o estilo de cada segmento.</p>
       </div>
     </section>
 
@@ -1251,26 +1261,136 @@
             <span class="step-tag">04 • Lançamento &amp; No Ar</span>
           </div>
         </div>
+        <div class="process-info reveal">
+          <div><strong>No ar em 7 a 10 dias úteis</strong><span>Prazo para a sua página ficar pronta.</span></div>
+          <div><strong>Entrada de 50% para começar</strong><span>Forma de pagamento do projeto.</span></div>
+          <div><strong>O que você me envia</strong><span>Logo, fotos, textos, horário de atendimento e endereço.</span></div>
+        </div>
       </div>
     </section>
 
     <!-- 07 · CONTATO -->
-    <section class="contact" id="contato">
-      <div class="wrap contact-grid">
-        <div class="contact-info reveal">
-          <span class="eyebrow">Contato</span>
-          <h2 class="title">Me conta o que <em>você precisa.</em></h2>
-          <p class="lead">Não precisa saber termos técnicos. Escreva do seu jeito que a gente entende e te responde com a melhor opção.</p>
-
-          <div class="contact-icons">
-            <a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            <button type="button" class="contact-icon-btn" id="open-contact" aria-haspopup="dialog" aria-controls="contact-modal" aria-label="Abrir formulário de contato" title="Formulário de contato"><i class="fas fa-comment-dots"></i></button>
+    <section class="solutions section-dark" id="solucoes">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Quer ir além?</span>
+            <h2 class="title">Por onde <em>podemos começar?</em></h2>
           </div>
-
-
-          <p class="contact-note">Atendemos clientes de forma remota, em todo o Brasil.</p>
+          <p class="lead">Cada serviço atende a uma necessidade específica da estrutura digital do seu negócio. Você pode começar pelo que faz mais sentido para seus objetivos e ampliar essa estrutura conforme suas necessidades evoluem.</p>
         </div>
 
+        <div class="service-grid">
+          <article class="service-card reveal featured">
+            <div class="service-top"><span class="service-num">01</span><span class="service-badge">Ponto de partida</span></div>
+            <h3>Site completo</h3>
+            <p>Uma página que apresenta você, explica o que você faz e facilita o contato. Pensada para o celular, porque é lá que a maioria das pessoas te encontra.</p>
+            <ul><li>Criação de páginas e seções</li><li>Otimização de layouts para celular</li><li>Integração de formulários</li></ul>
+            <div class="service-foot">
+              <span class="service-price">A partir de R$ 1.200<small>Valor conforme escopo e estrutura do projeto.</small></span>
+              <a class="service-btn primary" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20um%20site." target="_blank" rel="noopener">Pedir orçamento</a>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-num">02</span></div>
+            <h3>Saber de onde vêm seus clientes</h3>
+            <p>Quer saber quem visita o seu site e o que faz lá? A gente instala as ferramentas certas para você enxergar isso.</p>
+            <ul><li>Google Analytics 4 e Tag Manager</li><li>Meta Pixel e eventos de conversão</li><li>Microsoft Clarity com mapas de calor</li><li>Dashboards e relatórios</li></ul>
+            <div class="service-foot">
+              <span class="service-price">A partir de R$ 350<small>Serviço conforme escopo.</small></span>
+              <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20mensura%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir orçamento</a>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-num">03</span></div>
+            <h3>Anúncios no Google e Instagram</h3>
+            <p>Às vezes o site precisa de gente chegando. A gente monta campanhas no Google e no Instagram para levar as pessoas certas até você.</p>
+            <ul><li>Planejamento e otimização de campanhas</li><li>Criação e monitoramento de campanhas</li><li>Monitoramento de públicos</li></ul>
+            <div class="service-foot">
+              <span class="service-price">Orçamento sob consulta<small>Varia conforme objetivo e verba de mídia.</small></span>
+              <a class="service-btn" href="https://wa.me/5511978332614?text=Quero%20saber%20sobre%20tr%C3%A1fego%20pago." target="_blank" rel="noopener">Pedir orçamento</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="extras-simple reveal">
+          <h3>Complemente seu projeto</h3>
+          <ul>
+            <li><span>SEO Local<small>Apareça nas buscas de quem procura seu serviço na sua região.</small></span><strong>R$ 300</strong></li>
+            <li><span>Perfil da Empresa no Google<small>Sua empresa aparece no Google Maps, com fotos, horário e contato.</small></span><strong>R$ 150</strong></li>
+            <li><span>Conformidade LGPD<small>Site adequado à lei de proteção de dados, com aviso de cookies e política de privacidade.</small></span><strong>R$ 250</strong></li>
+            <li><span>Site bilíngue PT/EN<small>Seu site também em inglês, para atender clientes de fora.</small></span><strong>R$ 400</strong></li>
+            <li><span>Relatório mensal<small>Resumo do que aconteceu no site no mês e o que dá para melhorar.</small></span><strong>A partir de R$ 250/mês</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · PORTFÓLIO -->
+    <!-- 03 · PROJETOS (cards que entram conforme a rolagem, depois a oferta) -->
+
+    <section class="quem-faz" id="quem-faz">
+      <div class="wrap quem-grid">
+        <figure class="quem-foto reveal"><div class="quem-foto-box"><span>Foto em breve</span></div></figure>
+        <div class="quem-texto reveal">
+          <span class="eyebrow">Quem faz</span>
+          <h2 class="title">Quem está por trás da <em>LaZenith</em></h2>
+          <p>Sou a profissional por trás da LaZenith. Acredito que todo negócio, independentemente do seu tamanho, merece uma presença digital profissional, capaz de transmitir confiança e mostrar o valor do que oferece.</p>
+          <p>Meu trabalho é entender a realidade de cada negócio e transformar suas necessidades em Landing Pages estratégicas, com design, clareza e foco em resultados. Tudo pensado para ajudar pequenos negócios e profissionais autônomos a conquistar seu espaço no digital.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Perguntas frequentes</span>
+            <h2 class="title">Antes de <em>começar</em></h2>
+          </div>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Existe mensalidade para ter a Landing Page?</summary>
+            <p>Não. A Landing Page não tem mensalidade obrigatória. Você paga o projeto e o site fica no ar. Acompanhamento, criação de novas seções, reformulações, novas páginas, campanhas e produção de conteúdo são orçados à parte, somente se você precisar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quem hospeda o site? A hospedagem está incluída?</summary>
+            <p>A publicação é feita no GitHub Pages, uma plataforma que oferece hospedagem gratuita para sites estáticos, dentro dos limites e condições do serviço. Se o projeto precisar de outra infraestrutura, os custos aparecem separados no orçamento.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O domínio está incluído?</summary>
+            <p>Na oferta de lançamento, o domínio (.com.br) é pago à parte, a partir de R$ 40,00 por ano. Ele fica registrado no seu CPF ou CNPJ, e a renovação fica sob a sua responsabilidade.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vocês emitem nota fiscal?</summary>
+            <p>Sim. A LaZenith Studio é uma empresa formalizada e emite nota fiscal dos serviços contratados, conforme a legislação vigente.</p>
+          </details>
+          <details class="faq-item">
+            <summary>A página aparece no Google?</summary>
+            <p>A Landing Page tem configurações básicas de SEO e pode receber a configuração inicial do Google Search Console e do Google Analytics 4, conforme o escopo contratado. Também solicitamos a indexação ao Google. Esse processo não garante prazo para aparecer nos resultados nem posições específicas.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quantas alterações estão inclusas depois da entrega?</summary>
+            <p>O projeto inclui até 2 rodadas de ajustes após a apresentação da primeira versão, desde que estejam dentro do escopo aprovado. Mudanças estruturais, novas funcionalidades ou pedidos que ampliem o projeto são orçados à parte.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Os 7 a 10 dias úteis dependem do material do cliente?</summary>
+            <p>Sim. O prazo começa após a confirmação do pagamento inicial, do briefing preenchido e do recebimento dos materiais, como textos, logotipo, imagens e dados de contato. Se algum material faltar, a gente alinha alternativas. Atrasos no envio de informações ou aprovações podem impactar o prazo de entrega.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-final" id="fale-conosco">
+      <div class="wrap">
+        <h2 class="title reveal">Vamos colocar seu negócio <em>no ar?</em></h2>
+        <p class="lead reveal">Chame no WhatsApp e a gente combina o próximo passo.</p>
+        <a class="btn btn-lime reveal" href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener">Chamar no WhatsApp &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Formulário de contato (modal), aberto pelos botões do site -->
         <div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
           <div class="contact-modal-box">
             <button type="button" class="contact-modal-close" id="close-contact" aria-label="Fechar formulário">&times;</button>
@@ -1316,8 +1436,7 @@
         </form>
           </div>
         </div>
-      </div>
-    </section>
+
 
   </div>
   </main>
@@ -1329,25 +1448,18 @@
         <div class="footer-brand">
           <img src="img/logo-light.png" alt="LaZenith Studio" width="560" height="363" loading="lazy">
           <p>LaZenith Studio · Design, tecnologia e soluções digitais.</p>
+          <p class="footer-note">Santo André, SP · atendimento em todo o Brasil</p>
         </div>
 
 
-        <div>
-          <h4>Serviços</h4>
-          <ul>
-            <li><a href="#solucoes">Sites &amp; Landing Pages</a></li>
-            <li><a href="#solucoes">Mensuração &amp; Inteligência Digital</a></li>
-            <li><a href="#solucoes">Tráfego Pago</a></li>
-          </ul>
-        </div>
 
         <div class="footer-contact">
           <h4>Contato</h4>
-          <p>Fale direto comigo, do jeito que for mais fácil para você.</p>
-          <div class="footer-icons">
-            <a href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            <button type="button" data-open-contact aria-label="Abrir formulário de contato" title="Formulário de contato"><i class="fas fa-comment-dots"></i></button>
+          <div class="footer-btns">
+            <a class="footer-btn" href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chamar no WhatsApp</a>
+            <button type="button" class="footer-btn" data-open-contact><i class="fas fa-comment-dots"></i> Enviar mensagem</button>
           </div>
+          <p class="footer-note">Atendimento: segunda a sexta, das 9h às 18h</p>
         </div>
       </div>
 
@@ -1614,7 +1726,7 @@
     })();
   </script>
   <script>
-    // Projetos: cards entram um a um conforme a rolagem, depois a oferta aparece no mesmo lugar
+    // Projetos: cards entram um a um conforme a rolagem
     (function () {
       const sec = document.getElementById('projetos');
       if (!sec) return;
@@ -1623,7 +1735,6 @@
       gsap.registerPlugin(ScrollTrigger);
       const cards = gsap.utils.toArray('.s-card', sec);
       const line = sec.querySelector('.showcase-line');
-      const offer = sec.querySelector('.showcase-offer');
       const fromX = ['-70vw','70vw','-60vw','60vw','-80vw','80vw'];
       const fromY = ['-40vh','-40vh','40vh','40vh','0vh','0vh'];
       const toX   = ['-1.5vw','1vw','-0.5vw','1.5vw','-1vw','0.5vw'];
@@ -1642,7 +1753,6 @@
       tl.to(cards, { scale: 0.6, opacity: 0, duration: 1.2, stagger: 0.06, ease: 'power1.in' });
       tl.to(line, { opacity: 1, duration: 0.8 });
       tl.to(line, { opacity: 0, duration: 0.6 });
-      tl.fromTo(offer, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1.2, ease: 'power2.out' }, '<');
     })();
   </script>
   <script src="/lz-analytics.js" defer></script>
