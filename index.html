@@ -39,13 +39,14 @@
     "telephone": "+5511978332614",
     "email": "lazenithstudio@gmail.com",
     "sameAs": ["https://www.instagram.com/lazenith.studio/"],
-    "priceRange": "R$ 400 - R$ 1.500",
+    "priceRange": "R$ 350 - R$ 1.200",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Soluções digitais",
       "itemListElement": [
-        { "@type": "Offer", "name": "Sites & Landing Pages", "description": "Páginas profissionais, responsivas e estratégicas.", "price": "1500", "priceCurrency": "BRL" },
-        { "@type": "Offer", "name": "Mensuração & Inteligência Digital", "description": "Configuração de GA4, Meta Pixel, eventos e Microsoft Clarity.", "price": "400", "priceCurrency": "BRL" },
+        { "@type": "Offer", "name": "Sites & Landing Pages", "description": "Páginas profissionais, responsivas e estratégicas.", "price": "1200", "priceCurrency": "BRL" },
+        { "@type": "Offer", "name": "Landing page · oferta de lançamento", "description": "Landing page responsiva com GA4, Meta Pixel, eventos e Microsoft Clarity. Pagamento único.", "price": "500", "priceCurrency": "BRL", "priceValidUntil": "2026-12-31" },
+        { "@type": "Offer", "name": "Mensuração & Inteligência Digital", "description": "Configuração de GA4, Meta Pixel, eventos e Microsoft Clarity.", "price": "350", "priceCurrency": "BRL" },
         { "@type": "Offer", "name": "Tráfego Pago", "description": "Planejamento e gestão de campanhas para Google Ads e Meta Ads." }
       ]
     }
@@ -964,7 +965,7 @@
     .curve-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
     .curve-svg { display: block; width: 100%; height: 100%; }
     .showcase { position:relative; height:100vh; height:100svh; overflow:hidden; background:var(--midnight); color:var(--offwhite); }
-    .showcase-stage { position:absolute; inset:0; perspective:1200px; transform-style:preserve-3d; }
+    .showcase-stage { position:absolute; inset:0; perspective:1200px; transform-style:flat; } /* flat: cada card novo fica sempre na frente do anterior, sem reordenar pela profundidade 3D */
     .s-card { position:absolute; left:50%; top:50%; width:clamp(260px,32vw,480px); aspect-ratio:4/3; border-radius:16px; background:linear-gradient(160deg,#1c2a44,#18223a); border:1px solid rgba(100,23,181,.45); box-shadow:0 30px 60px -30px rgba(0,0,0,.7); display:flex; flex-direction:column; justify-content:flex-end; padding:18px; color:var(--grey); font-size:13px; will-change:transform,opacity; }
     .s-card strong { color:var(--offwhite); font-weight:500; font-size:15px; margin-bottom:4px; }
     .showcase-line { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); margin:0; text-align:center; font-family:var(--serif); font-size:clamp(28px,4vw,52px); opacity:0; pointer-events:none; }
@@ -1070,6 +1071,60 @@
     .faq-item summary::after { content:"+"; color: var(--accent-text); font-size:22px; line-height:1; }
     .faq-item[open] summary::after { content:"\2212"; }
     .faq-item p { padding: 0 0 20px; font-size:15px; line-height:1.7; opacity:.82; }
+    /* AJUSTES 12/12: faixa dourada, topo, hero, oferta, projetos, como funciona, divisórias, extras e rodapé */
+    .launch-bar { height: 30px; font-size: 11px; letter-spacing: 0.08em; }
+    .site-header { top: 30px; padding-top: 22px; }
+    .slide-content { padding-top: 170px; }
+    .slide h1, .slide h2 { font-size: clamp(28px, 2.9vw, 42px); }
+    @media (max-width: 1024px) { .site-header { padding-top: 18px; } }
+    @media (max-width: 680px) {
+      .launch-bar { font-size: 10px; letter-spacing: 0.04em; }
+      .site-header { top: 30px; padding-top: 16px; }
+      .slide { padding-top: 132px; }
+      .slide-content { padding-top: 20px; }
+    }
+
+    .offer-band .offer-card { padding: 24px 32px; }
+    .offer-band .offer-top { padding-bottom: 14px; }
+    .offer-band .offer-old { font-size: 14px; }
+    .offer-band .offer-price { font-size: clamp(44px, 5vw, 72px); }
+    .offer-band .offer-badge { font-size: 11px; padding: 5px 12px; letter-spacing: 0.02em; }
+    .offer-band .offer-body { padding-top: 18px; gap: 28px; }
+    .offer-band .offer-title { font-size: clamp(24px, 2.4vw, 34px); margin-bottom: 10px; }
+    .offer-band .offer-text { font-size: 15px; line-height: 1.55; margin-bottom: 14px; }
+    .offer-band .offer-list { gap: 6px; margin-bottom: 18px; }
+    .offer-band .offer-list li { font-size: 14px; }
+    .offer-band .offer-cta { padding: 12px 26px; }
+    .offer-band .offer-micro { font-size: 12px; margin-top: 8px; }
+    .offer-band .offer-visual img { max-height: 340px; width: auto; max-width: 100%; margin: 0 auto; display: block; }
+    @media (max-width: 900px) { .offer-band .offer-card { padding: 22px 20px; } }
+
+    .showcase, .showcase.static-mode { height: auto; overflow: visible; padding: var(--section) 0; }
+    .showcase-head { margin-bottom: 40px; }
+    .showcase-head .title { margin-bottom: 14px; }
+    .showcase .showcase-stage { position: static; inset: auto; perspective: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .showcase .s-card { position: relative; left: auto; top: auto; width: auto; min-width: 0; border: 1px solid var(--line-dark); box-shadow: 0 24px 50px -30px rgba(0,0,0,.7); }
+    .showcase .s-card, .showcase.static-mode .s-card { display: flex; }
+    .showcase .s-card strong { font-size: 15px; }
+    .showcase .s-card span { font-size: 12px; color: var(--grey); }
+    @media (max-width: 900px) { .showcase .showcase-stage { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .showcase .showcase-stage { grid-template-columns: 1fr; } }
+
+    .step { background: rgba(255,255,255,.035); border: 1px solid var(--line-dark); box-shadow: none; }
+    .step-icon { color: var(--grey); }
+    .step-tag { border-color: var(--line-dark); background: rgba(255,255,255,.04); color: var(--grey); }
+    .process-timeline .tl-line { stroke: rgba(179,157,240,.45); }
+    .process-timeline .tl-arc { stroke: rgba(244,243,238,.25); }
+    .tl-dot { background: var(--accent-text); box-shadow: 0 0 0 4px rgba(179,157,240,.12); }
+
+    main section:not(.hero):not(.pra-quem) { position: relative; }
+    main section:not(.hero):not(.pra-quem)::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(100% - var(--pad) * 2, var(--wrap)); height: 1px; background: linear-gradient(90deg, transparent, rgba(179,157,240,.28), transparent); pointer-events: none; }
+
+    .extras-simple ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+    @media (max-width: 760px) { .extras-simple ul { grid-template-columns: 1fr; } }
+
+    .footer-contact .footer-note { margin-top: 20px; }
+    @media (min-width: 681px) { .footer-contact { padding-top: 66px; } }
 </style>
 </head>
 <body>
@@ -1113,11 +1168,10 @@
         <div class="slide-media"><video class="slide-video" muted autoplay loop playsinline preload="metadata" aria-hidden="true"><source src="img/video/hero-banner.mp4" type="video/mp4"></video></div>
         <div class="slide-content">
           <span class="slide-badge"><i class="fab fa-whatsapp"></i> Página própria no ar</span>
-          <h1>Seu negócio com página própria, <em>pronta para receber clientes no WhatsApp.</em></h1>
+          <h1>Sua página própria, <em>com clientes chegando no WhatsApp.</em></h1>
           <p class="slide-sub">Landing page feita para o celular, com botão direto para o seu WhatsApp. Oferta de lançamento: R$ 500 até 31/12.</p>
           <div class="slide-cta">
             <a href="https://wa.me/5511978332614?text=Oi%2C%20vi%20o%20site%20e%20quero%20a%20p%C3%A1gina%20de%20R%24%20500." class="slide-link" target="_blank" rel="noopener">Quero minha página no WhatsApp</a>
-            <a href="#" class="hero-alt" data-open-contact>Prefiro enviar uma mensagem</a>
             <p class="slide-guar">Entrada de 50% para começar · Entrega em 7 a 10 dias úteis · Atendimento em todo o Brasil</p>
             <p class="slide-seal">Oferta de lançamento · até 31/12/2026</p>
           </div>
@@ -1191,14 +1245,20 @@
     </section>
 
     <section class="showcase" id="projetos">
-      <div class="showcase-stage">
-          <div class="s-card" data-i="0"><img class="s-img" src="img/projeto-1.webp" alt="Exemplo de landing page: Personal trainer" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
-          <div class="s-card" data-i="1"><img class="s-img" src="img/projeto-2.webp" alt="Exemplo de landing page: Salão de beleza" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
-          <div class="s-card" data-i="2"><img class="s-img" src="img/projeto-3.webp" alt="Exemplo de landing page: Pet shop" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
-          <div class="s-card" data-i="3"><img class="s-img" src="img/projeto-4.webp" alt="Exemplo de landing page: Oficina automotiva" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
-          <div class="s-card" data-i="4"><img class="s-img" src="img/projeto-5.webp" alt="Exemplo de landing page: Terapia" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
-          <div class="s-card" data-i="5"><img class="s-img" src="img/projeto-6.webp" alt="Exemplo de landing page: Restaurante e delivery" loading="lazy" width="1200" height="900"><span class="s-tag">Projeto conceito · negócio fictício</span></div>
-        <p class="showcase-line">Exemplos criados para mostrar o estilo de cada segmento.</p>
+      <div class="wrap">
+        <div class="showcase-head reveal">
+          <span class="eyebrow">Projetos</span>
+          <h2 class="title">Exemplos de página <em>para cada segmento.</em></h2>
+          <p class="lead">Projetos conceito, com negócios fictícios, para mostrar o estilo que cada tipo de negócio pode ter.</p>
+        </div>
+        <div class="showcase-stage">
+          <div class="s-card"><img class="s-img" src="img/projeto-1.webp" alt="Exemplo de landing page: Personal trainer" loading="lazy" width="1200" height="900"><strong>Personal trainer</strong><span>Projeto conceito · negócio fictício</span></div>
+          <div class="s-card"><img class="s-img" src="img/projeto-2.webp" alt="Exemplo de landing page: Salão de beleza" loading="lazy" width="1200" height="900"><strong>Salão de beleza</strong><span>Projeto conceito · negócio fictício</span></div>
+          <div class="s-card"><img class="s-img" src="img/projeto-3.webp" alt="Exemplo de landing page: Pet shop" loading="lazy" width="1200" height="900"><strong>Pet shop</strong><span>Projeto conceito · negócio fictício</span></div>
+          <div class="s-card"><img class="s-img" src="img/projeto-4.webp" alt="Exemplo de landing page: Oficina automotiva" loading="lazy" width="1200" height="900"><strong>Oficina automotiva</strong><span>Projeto conceito · negócio fictício</span></div>
+          <div class="s-card"><img class="s-img" src="img/projeto-5.webp" alt="Exemplo de landing page: Terapia" loading="lazy" width="1200" height="900"><strong>Terapia</strong><span>Projeto conceito · negócio fictício</span></div>
+          <div class="s-card"><img class="s-img" src="img/projeto-6.webp" alt="Exemplo de landing page: Restaurante e delivery" loading="lazy" width="1200" height="900"><strong>Restaurante e delivery</strong><span>Projeto conceito · negócio fictício</span></div>
+        </div>
       </div>
     </section>
 
@@ -1456,7 +1516,7 @@
         <div class="footer-contact">
           <h4>Contato</h4>
           <div class="footer-btns">
-            <a class="footer-btn" href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chamar no WhatsApp</a>
+            <a class="footer-btn" href="https://wa.me/5511978332614?text=Queria%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
             <button type="button" class="footer-btn" data-open-contact><i class="fas fa-comment-dots"></i> Enviar mensagem</button>
           </div>
           <p class="footer-note">Atendimento: segunda a sexta, das 9h às 18h</p>
@@ -1640,6 +1700,19 @@
         });
       });
 
+      // Projetos: cards sobem suaves, um depois do outro
+      const lzCards = document.querySelectorAll('.showcase .s-card');
+      if (lzCards.length) {
+        gsap.from(lzCards, {
+          y: 40,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.12,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: '.showcase-stage', start: 'top 82%', once: true }
+        });
+      }
+
       // Soluções entram uma após a outra, em ritmo de corte
       document.querySelectorAll('.solution-list').forEach(list => {
         gsap.from(list.querySelectorAll('.solution'), {
@@ -1723,36 +1796,6 @@
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
       });
-    })();
-  </script>
-  <script>
-    // Projetos: cards entram um a um conforme a rolagem
-    (function () {
-      const sec = document.getElementById('projetos');
-      if (!sec) return;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!window.gsap || !window.ScrollTrigger || reduce) { sec.classList.add('static-mode'); return; }
-      gsap.registerPlugin(ScrollTrigger);
-      const cards = gsap.utils.toArray('.s-card', sec);
-      const line = sec.querySelector('.showcase-line');
-      const fromX = ['-70vw','70vw','-60vw','60vw','-80vw','80vw'];
-      const fromY = ['-40vh','-40vh','40vh','40vh','0vh','0vh'];
-      const toX   = ['-1.5vw','1vw','-0.5vw','1.5vw','-1vw','0.5vw'];
-      const toY   = ['-1vh','0.5vh','-0.5vh','1vh','0vh','-1.5vh'];
-      const toR   = [-4, 3, -2, 5, -3, 2];
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: sec, start: 'top top', end: '+=350%', pin: true, scrub: 1, anticipatePin: 1 }
-      });
-      cards.forEach((c, i) => {
-        tl.fromTo(c,
-          { xPercent: -50, yPercent: -50, x: fromX[i], y: fromY[i], scale: 0.5, rotationX: -60, rotationY: i % 2 ? 40 : -40, z: -600, opacity: 0 },
-          { x: toX[i], y: toY[i], rotation: toR[i], scale: 1, rotationX: 0, rotationY: 0, z: i * 2, opacity: 1, duration: 1, ease: 'power2.out' },
-          i * 0.7);
-      });
-      tl.to({}, { duration: 1.2 });
-      tl.to(cards, { scale: 0.6, opacity: 0, duration: 1.2, stagger: 0.06, ease: 'power1.in' });
-      tl.to(line, { opacity: 1, duration: 0.8 });
-      tl.to(line, { opacity: 0, duration: 0.6 });
     })();
   </script>
   <script src="/lz-analytics.js" defer></script>
