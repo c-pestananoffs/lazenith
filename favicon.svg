@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="530" viewBox="0 0 530 530">
+  <title>LaZenith</title>
+  <rect width="530" height="530" fill="#101925"/>
+  <path transform="translate(-46.6 -21.9)" fill="#F4F3EE" stroke="#F4F3EE" stroke-width="21" stroke-linejoin="round" d="M110 180H186V183C172 186 167.5 192 167.5 210V378H200C232 378 252 362 263 333.5L267.5 334 253.5 387.3H110V384C124 381 128.5 375 128.5 358V209C128.5 191 124 186 110 183Z"/>
+  <path transform="translate(-239.9 -21.9)" fill="#721CB6" stroke="#721CB6" stroke-width="21" stroke-linejoin="round" d="M490 170.2H706.5L556 382.5H610C655 382.5 681 364 695.5 331L703 331 691 403.7H473.5L622.5 189.5H575C527 189.5 503 203 485.5 238.2L478.5 237Z"/>
+</svg>
