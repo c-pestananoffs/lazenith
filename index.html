@@ -1153,7 +1153,10 @@
     .showcase-sub { font-size:clamp(15px,1.5vw,19px); line-height:1.5; color:var(--offwhite); opacity:.9; margin:0; }
     #projetos .showcase-bg { -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 48%,rgba(0,0,0,.35) 80%,transparent 100%); mask-image:linear-gradient(180deg,#000 0%,#000 48%,rgba(0,0,0,.35) 80%,transparent 100%); }
     /* Mobile: os mockups ficam agrupados no centro, sem espaços grandes entre as linhas */
-    @media (max-width: 760px) { #projetos .showcase-bg { align-content:center; grid-auto-rows:auto; padding:0 var(--pad); gap:8px; } }
+    @media (max-width: 760px) {
+      #projetos { min-height:auto; }
+      #projetos .showcase-bg { position:relative; inset:auto; grid-template-columns:repeat(2,1fr); grid-auto-rows:auto; align-content:center; gap:10px; padding:88px var(--pad); }
+    }
 </style>
 </head>
 <body>
@@ -1285,7 +1288,7 @@
         <div class="showcase-film"></div>
       </div>
       <div class="wrap">
-        <div class="showcase-head reveal">
+        <div class="showcase-head">
           <h2 class="showcase-big">Projetos</h2>
           <p class="showcase-sub">Exemplos de página para cada segmento.</p>
         </div>
