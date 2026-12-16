@@ -1130,6 +1130,12 @@
 
     .footer-contact .footer-note { margin-top: 20px; }
     @media (min-width: 681px) { .footer-contact { padding-top: 66px; } }
+    .showcase-head { position:relative; z-index:2; }
+    .showcase-bg { position:absolute; inset:0; z-index:0; display:grid; grid-template-columns:repeat(6,1fr); gap:12px; padding:9vh var(--pad) 0; opacity:.3; pointer-events:none; -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 24%,#000 72%,transparent 96%); mask-image:linear-gradient(180deg,transparent 0%,#000 24%,#000 72%,transparent 96%); }
+    .bg-tile { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; filter:grayscale(.35) brightness(.75); }
+    @media (max-width: 760px) { .showcase-bg { grid-template-columns:repeat(3,1fr); gap:8px; padding-top:4vh; } }
+    .offer-band .offer-card { position:relative; overflow:hidden; }
+    .offer-beam { position:absolute; left:0; right:0; top:-20%; height:140px; z-index:3; pointer-events:none; opacity:0; background:linear-gradient(180deg, rgba(179,157,240,0) 0%, rgba(179,157,240,.5) 50%, rgba(100,23,181,0) 100%); filter:blur(3px); }
 </style>
 </head>
 <body>
@@ -1209,9 +1215,9 @@
           </div>
         </div>
         <div class="pra-quem-grid">
-          <article class="pra-card reveal"><h3 class="pra-dor">Só tenho Instagram e perco cliente que pesquisa no Google</h3><p>Sua página mostra o que você faz e facilita o contato de quem procura você pelo celular.</p></article>
-          <article class="pra-card reveal"><h3 class="pra-dor">Respondo a mesma pergunta o dia todo no WhatsApp</h3><p>A página explica o seu trabalho e responde as dúvidas mais comuns antes do cliente chamar.</p></article>
-          <article class="pra-card reveal"><h3 class="pra-dor">Não sei se o que eu posto traz cliente</h3><p>Com a mensuração instalada, você passa a ver de onde chegam as visitas e os contatos.</p></article>
+          <article class="pra-card"><h3 class="pra-dor">Só tenho Instagram e perco cliente que pesquisa no Google</h3><p>Sua página mostra o que você faz e facilita o contato de quem procura você pelo celular.</p></article>
+          <article class="pra-card"><h3 class="pra-dor">Respondo a mesma pergunta o dia todo no WhatsApp</h3><p>A página explica o seu trabalho e responde as dúvidas mais comuns antes do cliente chamar.</p></article>
+          <article class="pra-card"><h3 class="pra-dor">Não sei se o que eu posto traz cliente</h3><p>Com a mensuração instalada, você passa a ver de onde chegam as visitas e os contatos.</p></article>
         </div>
       </div>
     </section>
@@ -1219,6 +1225,7 @@
     <section class="offer-band" id="oferta">
       <div class="wrap">
           <div class="offer-card">
+            <span class="offer-beam" aria-hidden="true"></span>
             <div class="offer-top">
               <div>
                 <div class="offer-old">Preço de lançamento</div>
@@ -1248,6 +1255,26 @@
     </section>
 
     <section class="showcase" id="projetos">
+      <div class="showcase-bg" aria-hidden="true">
+        <img class="bg-tile" src="img/projeto-1.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-2.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-3.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-4.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-5.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-6.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-3.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-4.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-5.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-6.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-1.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-2.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-5.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-6.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-1.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-2.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-3.webp" alt="" loading="lazy" width="1200" height="900">
+        <img class="bg-tile" src="img/projeto-4.webp" alt="" loading="lazy" width="1200" height="900">
+      </div>
       <div class="wrap">
         <div class="showcase-head reveal">
           <span class="eyebrow">Projetos</span>
@@ -1802,5 +1829,32 @@
     })();
   </script>
   <script src="/lz-analytics.js" defer></script>
+  <script>
+    (function () {
+      if (!window.gsap || !window.ScrollTrigger) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Para quem é: os cards surgem conforme a rolagem
+      const praCards = gsap.utils.toArray('.pra-card');
+      if (praCards.length) {
+        gsap.fromTo(praCards,
+          { y: 70, opacity: 0, filter: 'blur(6px)' },
+          { y: 0, opacity: 1, filter: 'blur(0px)', stagger: 0.25, ease: 'none',
+            scrollTrigger: { trigger: '.pra-quem-grid', start: 'top 85%', end: 'bottom 50%', scrub: 1 } });
+      }
+
+      // Preço de lançamento: feixe de luz violeta varre o card e depois ele aparece
+      const offerCard = document.querySelector('.offer-band .offer-card');
+      const beam = document.querySelector('.offer-beam');
+      if (offerCard && beam) {
+        gsap.set(offerCard, { opacity: 0, scale: 0.96, filter: 'blur(10px)' });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: '.offer-band', start: 'top 75%', once: true } });
+        tl.fromTo(beam, { top: '-20%', opacity: 1 }, { top: '105%', duration: 1.2, ease: 'power2.in' })
+          .to(offerCard, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' }, '-=0.35')
+          .to(beam, { opacity: 0, duration: 0.4 }, '<');
+      }
+    })();
+  </script>
 </body>
 </html>
