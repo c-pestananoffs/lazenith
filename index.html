@@ -1149,6 +1149,8 @@
     .showcase-film { background:linear-gradient(180deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.6) 70%, rgba(0,0,0,.92) 100%); }
     /* Ajuste: sem linha divisória no topo da seção de Como funciona, e degradê no fim dos cards de projetos */
     #como-funciona::before { display:none; }
+    .showcase-big { font-family:var(--sans); font-weight:700; font-size:clamp(64px,13vw,184px); line-height:.9; letter-spacing:-.02em; text-transform:uppercase; margin:0 0 16px; color:var(--offwhite); }
+    .showcase-sub { font-size:clamp(15px,1.5vw,19px); line-height:1.5; color:var(--offwhite); opacity:.9; margin:0; }
     #projetos .showcase-bg { -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 48%,rgba(0,0,0,.35) 80%,transparent 100%); mask-image:linear-gradient(180deg,#000 0%,#000 48%,rgba(0,0,0,.35) 80%,transparent 100%); }
 </style>
 </head>
@@ -1282,8 +1284,8 @@
       </div>
       <div class="wrap">
         <div class="showcase-head reveal">
-          <span class="eyebrow">Projetos</span>
-          <h2 class="title">Exemplos de página <em>para cada segmento.</em></h2>
+          <h2 class="showcase-big">Projetos</h2>
+          <p class="showcase-sub">Exemplos de página para cada segmento.</p>
         </div>
       </div>
     </section>
