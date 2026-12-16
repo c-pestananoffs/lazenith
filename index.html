@@ -1142,6 +1142,7 @@
     .showcase-bg .bg-tile { filter:none; }
     .showcase-film { position:absolute; inset:0; background:rgba(24,24,24,.7); }
     @media (max-width: 760px) { .showcase-bg { grid-template-columns:repeat(3,1fr); gap:8px; padding-top:4vh; } }
+    .showcase { height:auto; min-height:100svh; padding: var(--section) 0; overflow:hidden; }
 </style>
 </head>
 <body>
@@ -1281,14 +1282,6 @@
           <span class="eyebrow">Projetos</span>
           <h2 class="title">Exemplos de página <em>para cada segmento.</em></h2>
           <p class="lead">Projetos conceito, com negócios fictícios, para mostrar o estilo que cada tipo de negócio pode ter.</p>
-        </div>
-        <div class="showcase-stage">
-          <div class="s-card"><img class="s-img" src="img/projeto-1.webp" alt="Exemplo de landing page: Personal trainer" loading="lazy" width="1200" height="900"></div>
-          <div class="s-card"><img class="s-img" src="img/projeto-2.webp" alt="Exemplo de landing page: Salão de beleza" loading="lazy" width="1200" height="900"></div>
-          <div class="s-card"><img class="s-img" src="img/projeto-3.webp" alt="Exemplo de landing page: Pet shop" loading="lazy" width="1200" height="900"></div>
-          <div class="s-card"><img class="s-img" src="img/projeto-4.webp" alt="Exemplo de landing page: Oficina automotiva" loading="lazy" width="1200" height="900"></div>
-          <div class="s-card"><img class="s-img" src="img/projeto-5.webp" alt="Exemplo de landing page: Terapia" loading="lazy" width="1200" height="900"></div>
-          <div class="s-card"><img class="s-img" src="img/projeto-6.webp" alt="Exemplo de landing page: Restaurante e delivery" loading="lazy" width="1200" height="900"></div>
         </div>
       </div>
     </section>
@@ -1731,18 +1724,6 @@
         });
       });
 
-      // Projetos: cards sobem suaves, um depois do outro
-      const lzCards = document.querySelectorAll('.showcase .s-card');
-      if (lzCards.length) {
-        gsap.from(lzCards, {
-          y: 40,
-          opacity: 0,
-          duration: 1,
-          stagger: 0.12,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: '.showcase-stage', start: 'top 82%', once: true }
-        });
-      }
 
       // Soluções entram uma após a outra, em ritmo de corte
       document.querySelectorAll('.solution-list').forEach(list => {
