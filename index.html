@@ -1821,13 +1821,13 @@
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       gsap.registerPlugin(ScrollTrigger);
 
-      // Para quem é: os cards surgem conforme a rolagem
+      // Para quem é: os 3 cards surgem juntos ao chegar na seção
       const praCards = gsap.utils.toArray('.pra-card');
       if (praCards.length) {
         gsap.fromTo(praCards,
-          { y: 70, opacity: 0, filter: 'blur(6px)' },
-          { y: 0, opacity: 1, filter: 'blur(0px)', stagger: 0.25, ease: 'none',
-            scrollTrigger: { trigger: '.pra-quem-grid', start: 'top 85%', end: 'bottom 50%', scrub: 1 } });
+          { y: 60, opacity: 0, filter: 'blur(6px)' },
+          { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, ease: 'power3.out',
+            scrollTrigger: { trigger: '.pra-quem-grid', start: 'top 85%', once: true } });
       }
 
       // Preço de lançamento: feixe de luz violeta varre o card e depois ele aparece
