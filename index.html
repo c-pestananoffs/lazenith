@@ -1152,6 +1152,8 @@
     .showcase-big { font-family:var(--sans); font-weight:700; font-size:clamp(64px,13vw,184px); line-height:.9; letter-spacing:-.02em; text-transform:uppercase; margin:0 0 16px; color:var(--offwhite); }
     .showcase-sub { font-size:clamp(15px,1.5vw,19px); line-height:1.5; color:var(--offwhite); opacity:.9; margin:0; }
     #projetos .showcase-bg { -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 48%,rgba(0,0,0,.35) 80%,transparent 100%); mask-image:linear-gradient(180deg,#000 0%,#000 48%,rgba(0,0,0,.35) 80%,transparent 100%); }
+    /* Mobile: os mockups ficam agrupados no centro, sem espaços grandes entre as linhas */
+    @media (max-width: 760px) { #projetos .showcase-bg { align-content:center; grid-auto-rows:auto; padding:0 var(--pad); gap:8px; } }
 </style>
 </head>
 <body>
