@@ -26,7 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500;125,600;125,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -66,8 +66,8 @@
       --grey: #929AA4;
       --line-dark: rgba(244, 243, 238, 0.14);
       --line-light: rgba(16, 25, 37, 0.14);
-      --serif: 'Cormorant Garamond', Georgia, serif;
-      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --wrap: 1180px;
       --pad: clamp(20px, 5vw, 56px);
       --section: clamp(72px, 10vw, 128px);
@@ -1136,6 +1136,8 @@
     @media (max-width: 760px) { .showcase-bg { grid-template-columns:repeat(3,1fr); gap:8px; padding-top:4vh; } }
     .offer-band .offer-card { position:relative; overflow:hidden; }
     .offer-beam { position:absolute; left:0; right:0; top:-20%; height:140px; z-index:3; pointer-events:none; opacity:0; background:linear-gradient(180deg, rgba(179,157,240,0) 0%, rgba(179,157,240,.5) 50%, rgba(100,23,181,0) 100%); filter:blur(3px); }
+    /* Fonte única do site: Archivo expandida (sem itálico, a família não tem) */
+    em, .step-num, .service-num, .solution-num, .case-info .role, .portfolio-closing { font-style: normal !important; }
 </style>
 </head>
 <body>
