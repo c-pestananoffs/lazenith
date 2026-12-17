@@ -1233,7 +1233,7 @@
     <!-- 02 · SOLUÇÕES -->
     <section class="pra-quem" id="pra-quem">
       <div class="wrap">
-        <div class="section-head reveal">
+        <div class="section-head pra-head">
           <div>
             <span class="eyebrow">Pra quem é</span>
             <h2 class="title">Se algum desses problemas <em>é seu, a página resolve.</em></h2>
@@ -1818,13 +1818,20 @@
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       gsap.registerPlugin(ScrollTrigger);
 
-      // Para quem é: os 3 cards surgem juntos ao chegar na seção
+      // Para quem é: título e cards surgem suavemente conforme a rolagem
+      const praHead = document.querySelector('#pra-quem .pra-head');
+      if (praHead) {
+        gsap.fromTo(praHead,
+          { opacity: 0, y: 50, filter: 'blur(8px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', ease: 'none',
+            scrollTrigger: { trigger: '#pra-quem', start: 'top 85%', end: 'top 35%', scrub: 1 } });
+      }
       const praCards = gsap.utils.toArray('.pra-card');
       if (praCards.length) {
         gsap.fromTo(praCards,
-          { y: 60, opacity: 0, filter: 'blur(6px)' },
-          { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, ease: 'power3.out',
-            scrollTrigger: { trigger: '.pra-quem-grid', start: 'top 85%', once: true } });
+          { y: 70, opacity: 0, filter: 'blur(6px)' },
+          { y: 0, opacity: 1, filter: 'blur(0px)', stagger: 0.2, ease: 'none',
+            scrollTrigger: { trigger: '.pra-quem-grid', start: 'top 90%', end: 'bottom 60%', scrub: 1 } });
       }
 
       // Projetos: as telas viram uma após a outra e ficam reveladas
