@@ -1716,13 +1716,10 @@
       // Textos e blocos entram conforme a rolagem
       document.querySelectorAll('.reveal').forEach(el => {
         el.classList.remove('reveal');
-        gsap.from(el, {
-          y: 48,
-          opacity: 0,
-          duration: 1.4,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-        });
+        gsap.fromTo(el,
+          { y: 48, opacity: 0, filter: 'blur(6px)' },
+          { y: 0, opacity: 1, filter: 'blur(0px)', ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 72%', scrub: 1 } });
       });
 
 
