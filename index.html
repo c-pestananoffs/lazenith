@@ -1190,6 +1190,10 @@
     .extras-simple ul.extras-pills li.extra-pill { flex:1 1 0; min-width:0; }
     .extras-simple ul.extras-pills li.extra-pill strong { white-space:normal; }
     @media (max-width: 900px) { .extras-simple ul.extras-pills { flex-wrap:wrap; } .extras-simple ul.extras-pills li.extra-pill { flex:1 1 100%; } }
+      /* Pílulas no formato da referência: cápsula, nome em duas linhas e + roxo no canto inferior direito */
+    .extras-simple ul.extras-pills li.extra-pill { border-radius:40px; padding:16px 22px 12px; }
+    .extra-pill .pill-name { line-height:1.25; font-size:15px; }
+    .extra-pill .pill-plus { font-size:20px; line-height:14px; margin-top:10px; color:var(--accent-text); }
   </style>
 </head>
 <body>
