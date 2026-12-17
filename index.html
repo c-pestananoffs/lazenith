@@ -1188,6 +1188,11 @@
     .extra-pill.is-open small { display:block; }
     .extras-simple ul.extras-pills li.extra-pill small { display:none; margin-top:8px; font-size:13px; line-height:1.45; color:var(--grey); max-width:30ch; }
     .extras-simple ul.extras-pills li.extra-pill.is-open small { display:block; }
+      /* Complementos: desktop em uma linha só, mobile uma pílula por linha */
+    .extras-simple ul.extras-pills { flex-wrap:nowrap; gap:10px; }
+    .extras-simple ul.extras-pills li.extra-pill { flex:1 1 0; min-width:0; }
+    .extras-simple ul.extras-pills li.extra-pill strong { white-space:normal; }
+    @media (max-width: 900px) { .extras-simple ul.extras-pills { flex-wrap:wrap; } .extras-simple ul.extras-pills li.extra-pill { flex:1 1 100%; } }
   </style>
 </head>
 <body>
