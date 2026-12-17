@@ -1181,13 +1181,13 @@
     .extra-pill.is-open .pill-more { display:flex; }
     .extra-pill .pill-more small { font-size:13px; line-height:1.45; color:var(--grey); max-width:30ch; }
     .extra-pill .pill-more strong { font-size:13px; color:var(--accent-text); font-weight:500; white-space:normal; }
-    .extra-pill .pill-plus { display:inline-block; margin-top:3px; font-size:14px; line-height:12px; color:var(--accent-text); font-weight:500; }
+    .extra-pill .pill-plus { display:inline-block; align-self:flex-end; margin-top:6px; font-size:14px; line-height:12px; color:var(--accent-text); font-weight:500; }
     .extra-pill .pill-plus::before { content:'+'; }
     .extra-pill.is-open .pill-plus::before { content:'\2212'; }
     .extra-pill.is-open { border-color:rgba(179,157,240,.6); background:rgba(100,23,181,.12); }
       /* Complementos: desktop em uma linha só, mobile uma pílula por linha */
     .extras-simple ul.extras-pills { flex-wrap:nowrap; gap:10px; }
-    .extras-simple ul.extras-pills li.extra-pill { flex:0 1 auto; min-width:0; }
+    .extras-simple ul.extras-pills li.extra-pill { flex:1 1 0; min-width:0; }
     .extras-simple ul.extras-pills li.extra-pill strong { white-space:normal; }
     @media (max-width: 900px) { .extras-simple ul.extras-pills { flex-wrap:wrap; } .extras-simple ul.extras-pills li.extra-pill { flex:1 1 100%; } }
   </style>
@@ -1442,7 +1442,7 @@
 
         <div class="extras-simple reveal">
           <h3>Complemente seu projeto</h3>
-          <ul class="extras-pills"><li class="extra-pill" tabindex="0"><span class="pill-name">SEO<br>Local</span><span class="pill-more"><small>Apareça nas buscas de quem procura seu serviço na sua região.</small><strong>R$ 300</strong></span><span class="pill-plus" aria-hidden="true"></span></li><li class="extra-pill" tabindex="0"><span class="pill-name">Perfil da Empresa no Google</span><span class="pill-more"><small>Sua empresa aparece no Google Maps, com fotos, horário e contato.</small><strong>R$ 150</strong></span><span class="pill-plus" aria-hidden="true"></span></li><li class="extra-pill" tabindex="0"><span class="pill-name">Conformidade LGPD</span><span class="pill-more"><small>Site adequado à lei de proteção de dados, com aviso de cookies e política de privacidade.</small><strong>R$ 250</strong></span><span class="pill-plus" aria-hidden="true"></span></li><li class="extra-pill" tabindex="0"><span class="pill-name">Site bilíngue PT/EN</span><span class="pill-more"><small>Seu site também em inglês, para atender clientes de fora.</small><strong>R$ 400</strong></span><span class="pill-plus" aria-hidden="true"></span></li><li class="extra-pill" tabindex="0"><span class="pill-name">Relatório mensal</span><span class="pill-more"><small>Resumo do que aconteceu no site no mês e o que dá para melhorar.</small><strong>A partir de R$ 250/mês</strong></span><span class="pill-plus" aria-hidden="true"></span></li></ul>
+          <ul class="extras-pills"><li class="extra-pill" tabindex="0"><span class="pill-name">SEO<br>Local</span><span class="pill-more"><small>Apareça nas buscas de quem procura seu serviço na sua região.</small><strong>R$ 300</strong></span><span class="pill-plus" aria-hidden="true"></span></li><li class="extra-pill" tabindex="0"><span class="pill-name">Perfil da Empresa<br>no Google</span><span class="pill-more"><small>Sua empresa aparece no Google Maps, com fotos, horário e contato.</small><strong>R$ 150</strong></span><span class="pill-plus" aria-hidden="true"></span></li><li class="extra-pill" tabindex="0"><span class="pill-name">Conformidade<br>LGPD</span><span class="pill-more"><small>Site adequado à lei de proteção de dados, com aviso de cookies e política de privacidade.</small><strong>R$ 250</strong></span><span class="pill-plus" aria-hidden="true"></span></li><li class="extra-pill" tabindex="0"><span class="pill-name">Site bilíngue<br>PT/EN</span><span class="pill-more"><small>Seu site também em inglês, para atender clientes de fora.</small><strong>R$ 400</strong></span><span class="pill-plus" aria-hidden="true"></span></li><li class="extra-pill" tabindex="0"><span class="pill-name">Relatório<br>mensal</span><span class="pill-more"><small>Resumo do que aconteceu no site no mês e o que dá para melhorar.</small><strong>A partir de R$ 250/mês</strong></span><span class="pill-plus" aria-hidden="true"></span></li></ul>
         </div>
       </div>
     </section>
