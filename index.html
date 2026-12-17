@@ -1180,10 +1180,9 @@
     .extra-pill .pill-top { display:inline-flex; align-items:center; gap:10px; }
     .extra-pill .pill-name { color:var(--offwhite); }
     .extra-pill strong { font-size:13px; color:var(--accent-text); font-weight:500; white-space:nowrap; }
-    .extra-pill .pill-plus { position:relative; width:14px; height:14px; flex:0 0 14px; }
-    .extra-pill .pill-plus::before, .extra-pill .pill-plus::after { content:''; position:absolute; left:0; top:50%; width:14px; height:1.5px; background:var(--accent-text); transition:transform .25s ease; }
-    .extra-pill .pill-plus::after { transform:rotate(90deg); }
-    .extra-pill.is-open .pill-plus::after { transform:rotate(0deg); }
+    .extra-pill .pill-plus { display:inline-block; width:14px; text-align:center; font-size:16px; line-height:14px; color:var(--accent-text); font-weight:500; }
+    .extra-pill .pill-plus::before { content:'+'; }
+    .extra-pill.is-open .pill-plus::before { content:'\2212'; }
     .extra-pill small { display:none; margin-top:8px; font-size:13px; line-height:1.45; color:var(--grey); max-width:30ch; }
     .extra-pill.is-open { border-color:rgba(179,157,240,.6); background:rgba(100,23,181,.12); }
     .extra-pill.is-open small { display:block; }
