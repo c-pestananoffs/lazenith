@@ -1824,14 +1824,14 @@
         gsap.fromTo(praHead,
           { opacity: 0, y: 50, filter: 'blur(8px)' },
           { opacity: 1, y: 0, filter: 'blur(0px)', ease: 'none',
-            scrollTrigger: { trigger: '#pra-quem', start: 'top 85%', end: 'top 55%', scrub: 1 } });
+            scrollTrigger: { trigger: '#pra-quem', start: 'top 100%', end: 'top 72%', scrub: 1 } });
       }
       const praCards = gsap.utils.toArray('.pra-card');
       if (praCards.length) {
         gsap.fromTo(praCards,
           { y: 70, opacity: 0, filter: 'blur(6px)' },
           { y: 0, opacity: 1, filter: 'blur(0px)', stagger: 0.2, ease: 'none',
-            scrollTrigger: { trigger: '.pra-quem-grid', start: 'top 85%', end: 'top 50%', scrub: 1 } });
+            scrollTrigger: { trigger: '.pra-quem-grid', start: 'top 100%', end: 'top 70%', scrub: 1 } });
       }
 
       // Projetos: as telas viram uma após a outra e ficam reveladas
