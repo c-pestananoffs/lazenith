@@ -1189,11 +1189,13 @@
     .extras-simple ul.extras-pills { flex-wrap:nowrap; gap:10px; }
     .extras-simple ul.extras-pills li.extra-pill { flex:1 1 0; min-width:0; }
     .extras-simple ul.extras-pills li.extra-pill strong { white-space:normal; }
-    @media (max-width: 900px) { .extras-simple ul.extras-pills { flex-wrap:wrap; } .extras-simple ul.extras-pills li.extra-pill { flex:1 1 100%; } }
+    @media (max-width: 640px) { .extras-simple ul.extras-pills { flex-wrap:wrap; } .extras-simple ul.extras-pills li.extra-pill { flex:1 1 100%; } }
       /* Pílulas no formato da referência: cápsula, nome em duas linhas e + roxo no canto inferior direito */
     .extras-simple ul.extras-pills li.extra-pill { border-radius:40px; padding:16px 18px 12px 20px; }
     .extra-pill .pill-name { line-height:1.25; font-size:14px; white-space:nowrap; }
     .extra-pill .pill-plus { font-size:20px; line-height:14px; margin-top:10px; color:var(--accent-text); }
+      /* Pílulas lado a lado também em telas médias, com texto e espaço menores */
+    @media (max-width: 900px) and (min-width: 641px) { .extras-simple ul.extras-pills li.extra-pill { padding:12px 12px 10px 14px; border-radius:32px; } .extra-pill .pill-name { font-size:13px; } .extra-pill .pill-plus { font-size:17px; } }
   </style>
 </head>
 <body>
