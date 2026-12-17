@@ -1203,6 +1203,11 @@
     .extras-simple ul.extras-pills li.extra-pill .pill-more { grid-column:1 / -1; grid-row:2; margin-top:8px; }
       /* Pílulas com a largura do próprio nome: texto e + bem juntos, na mesma linha */
     .extras-simple ul.extras-pills li.extra-pill { flex:0 1 auto; grid-template-columns:auto auto; column-gap:10px; padding:12px 16px 10px 18px; }
+      /* Pílulas com o mesmo tamanho de caixa e texto maior, preenchendo a largura */
+    .extras-simple ul.extras-pills li.extra-pill { flex:1 1 0; min-width:0; grid-template-columns:1fr auto; column-gap:10px; padding:16px 18px 14px 20px; }
+    .extra-pill .pill-name { font-size:17px; line-height:1.25; }
+    .extra-pill .pill-plus { font-size:22px; line-height:1; }
+    @media (max-width: 900px) and (min-width: 641px) { .extra-pill .pill-name { font-size:15px; } .extra-pill .pill-plus { font-size:19px; } .extras-simple ul.extras-pills li.extra-pill { padding:14px 14px 12px 16px; } }
   </style>
 </head>
 <body>
