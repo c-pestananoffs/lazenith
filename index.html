@@ -1209,7 +1209,7 @@
     .extra-pill .pill-plus { font-size:22px; line-height:1; }
     @media (max-width: 900px) and (min-width: 641px) { .extra-pill .pill-name { font-size:15px; } .extra-pill .pill-plus { font-size:19px; } .extras-simple ul.extras-pills li.extra-pill { padding:14px 14px 12px 16px; } }
       /* Grade de 5 colunas iguais: todas as caixas com a mesma largura, que acompanha a caixa com texto mais comprido */
-    .extras-simple ul.extras-pills { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:10px; }
+    .extras-simple ul.extras-pills { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); align-items:start; gap:10px; }
     .extras-simple ul.extras-pills li.extra-pill { width:100%; min-width:0; flex:none; padding:14px 14px 12px 16px; column-gap:8px; }
     .extra-pill .pill-name { font-size:16px; }
     .extra-pill .pill-plus { font-size:20px; }
